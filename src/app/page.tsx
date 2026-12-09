@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import EmailCapture from "@/components/EmailCapture";
+import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "SmallBiz Tools - Free Online Tools for Small Business Owners",
@@ -35,6 +36,14 @@ const tools = [
 export default function Home() {
   return (
     <div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "SmallBiz Tools",
+          "url": "https://smallbiz-tools.vercel.app",
+        }}
+      />
       <section className="bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="max-w-6xl mx-auto px-4 py-16 text-center">
           <h1 className="text-4xl font-bold tracking-tight mb-4">
@@ -65,6 +74,47 @@ export default function Home() {
               </p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-3">Browse by Industry</h2>
+        <p className="text-[var(--muted)] mb-8">
+          Explore detailed guides with real data for your specific industry.
+        </p>
+        <div className="grid md:grid-cols-2 gap-6">
+          <Link
+            href="/profit-margins"
+            className="block border border-[var(--border)] rounded-lg p-8 hover:border-[var(--accent)] hover:shadow-sm transition-all"
+          >
+            <span className="text-xs font-medium text-[var(--accent)] uppercase tracking-wide">
+              100+ Industries
+            </span>
+            <h3 className="text-xl font-semibold mt-2">
+              Profit Margins by Industry
+            </h3>
+            <p className="text-sm text-[var(--muted)] mt-2">
+              Compare average profit margins across 100+ industries. See
+              benchmarks, cost drivers, and actionable tips to improve your
+              profitability.
+            </p>
+          </Link>
+          <Link
+            href="/startup-costs"
+            className="block border border-[var(--border)] rounded-lg p-8 hover:border-[var(--accent)] hover:shadow-sm transition-all"
+          >
+            <span className="text-xs font-medium text-[var(--accent)] uppercase tracking-wide">
+              80+ Businesses
+            </span>
+            <h3 className="text-xl font-semibold mt-2">
+              Startup Costs by Business
+            </h3>
+            <p className="text-sm text-[var(--muted)] mt-2">
+              Find out how much it really costs to start a bakery, salon, food
+              truck, dental practice, and 80+ other businesses. Detailed cost
+              breakdowns included.
+            </p>
+          </Link>
         </div>
       </section>
 

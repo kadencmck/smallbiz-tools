@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { industries, getIndustryBySlug } from "@/data/industries";
+import JsonLd from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return industries.map((industry) => ({
@@ -129,6 +130,29 @@ export default async function IndustryPage({
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": `${industry.name} Profit Margin: Average Margins & Benchmarks`,
+          "description": industry.description,
+          "datePublished": "2026-01-01",
+          "author": {
+            "@type": "Organization",
+            "name": "SmallBiz Tools",
+            "url": "https://smallbiz-tools.vercel.app",
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "SmallBiz Tools",
+            "url": "https://smallbiz-tools.vercel.app",
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://smallbiz-tools.vercel.app/profit-margins/${industry.slug}`,
+          },
+        }}
+      />
       <nav className="mb-8 text-sm text-gray-500">
         <Link href="/profit-margins" className="hover:text-blue-600">
           Profit Margins by Industry

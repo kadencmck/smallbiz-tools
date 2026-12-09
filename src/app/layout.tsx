@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import Analytics from "@/components/Analytics";
 import EmailCapture from "@/components/EmailCapture";
+import JsonLd from "@/components/JsonLd";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,6 +34,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 function Header() {
@@ -44,6 +49,9 @@ function Header() {
         <nav className="flex gap-6 text-sm text-[var(--muted)]">
           <Link href="/tools" className="hover:text-[var(--foreground)]">
             All Tools
+          </Link>
+          <Link href="/blog" className="hover:text-[var(--foreground)]">
+            Blog
           </Link>
         </nav>
       </div>
@@ -68,6 +76,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "SmallBiz Tools",
+            "url": "https://smallbiz-tools.vercel.app",
+            "description": "Free online tools for small business owners",
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Suspense fallback={null}>
