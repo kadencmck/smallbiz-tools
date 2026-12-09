@@ -30,6 +30,7 @@ export default function JobDescriptionGenerator() {
   const [salaryMax, setSalaryMax] = useState("");
   const [benefits, setBenefits] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   function toggleBenefit(id: string) {
     setBenefits((prev) =>
@@ -317,6 +318,96 @@ export default function JobDescriptionGenerator() {
           and making great hires. This free tool structures your input into a
           ready-to-post format that you can customize further as needed.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Lead with What the Role Offers", text: "Candidates skim dozens of listings. Start with what makes this role compelling -- growth opportunity, interesting problems, team culture -- not a paragraph about your company history." },
+            { title: "Separate Must-Haves from Nice-to-Haves", text: "Listing 15 \"required\" skills discourages qualified candidates (especially women and minorities) from applying. Keep requirements to 5-6 genuine must-haves." },
+            { title: "Include Salary Range", text: "Job posts with salary ranges get 30-50% more applicants. Many states now require it by law. Transparency builds trust from the first interaction." },
+            { title: "Use Inclusive Language", text: "Avoid words like \"rockstar,\" \"ninja,\" or \"he/she.\" Use \"they\" and focus on outcomes rather than personality traits. Tools like Textio can flag biased language." },
+            { title: "Describe a Typical Day or Week", text: "Candidates want to picture themselves in the role. A brief \"what you'll do in a typical week\" section is more informative than a vague bullet list." },
+            { title: "Keep It Under 700 Words", text: "Listings over 700 words see a significant drop in application completion rates. Be concise and cut any section that doesn't help candidates self-select." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter the job title and department", desc: "Provide the exact title you plan to use on job boards. Specific titles like \"Senior React Developer\" perform better than generic ones like \"Software Engineer.\"" },
+            { step: "Define key responsibilities", desc: "List the core duties and outcomes expected. Focus on what the person will accomplish, not just tasks they'll perform." },
+            { step: "Set qualifications and experience", desc: "Specify required education, years of experience, certifications, and technical skills. Be realistic about what's truly necessary." },
+            { step: "Add compensation and benefits", desc: "Include salary range, benefits highlights, and any unique perks. This information dramatically increases application rates." },
+            { step: "Generate and customize", desc: "Review the generated description, adjust tone and details to match your company voice, then copy it to your job boards." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How do I write a compelling job description?",
+              a: "Start with a clear, accurate job title followed by a brief company overview and role summary. List 5-8 key responsibilities and 4-6 requirements, being specific about must-haves versus nice-to-haves. Include salary range and benefits to increase applicant engagement by up to 75%. Use inclusive language and focus on outcomes rather than rigid credentials."
+            },
+            {
+              q: "Should I include salary in a job description?",
+              a: "Yes, including a salary range is strongly recommended. Studies show that job postings with salary information receive significantly more applications and attract higher-quality candidates. Many states and cities now require salary transparency in job postings. Being upfront about compensation also saves time by filtering out candidates whose expectations do not align."
+            },
+            {
+              q: "How long should a job description be?",
+              a: "The ideal job description is between 300 and 700 words. Postings in this range tend to receive the most applications. Too short and candidates lack the information they need to apply confidently. Too long and you risk losing their attention. Focus on the most important details and use bullet points to make responsibilities and requirements easy to scan."
+            },
+            {
+              q: "What is the difference between requirements and responsibilities?",
+              a: "Responsibilities describe what the person in the role will do on a day-to-day basis, such as managing projects or analyzing data. Requirements describe the qualifications, skills, and experience a candidate needs to perform those responsibilities, such as a degree in a related field or proficiency with specific software. Keeping these sections distinct helps candidates quickly assess if they are a fit."
+            },
+            {
+              q: "How can I make my job posting more inclusive?",
+              a: "Use gender-neutral language and avoid unnecessary jargon or acronyms that may discourage qualified candidates. Focus on skills and competencies rather than specific degree requirements when possible. Include a diversity statement and mention inclusive benefits like parental leave and flexible schedules. Research shows that women and minorities are less likely to apply if they do not meet 100% of listed requirements, so distinguish between required and preferred qualifications."
+            },
+            {
+              q: "Can I use this job description generator for free?",
+              a: "Yes, this job description generator is completely free to use with no signup or account required. Simply fill in your position details, responsibilities, requirements, and benefits, then copy the formatted output directly to your clipboard. You can use it as many times as you need for different roles and customize the output further before posting."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

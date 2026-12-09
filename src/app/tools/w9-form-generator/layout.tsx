@@ -23,6 +23,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "browserRequirements": "Requires JavaScript",
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "Who needs to fill out a W-9 form?", "acceptedAnswer": { "@type": "Answer", "text": "Any U.S. person who receives payments for services as an independent contractor or freelancer needs to provide a completed W-9 to the paying entity. You will also need to fill out a W-9 when opening a bank account, applying for a mortgage, or engaging in real estate transactions." } },
+            { "@type": "Question", "name": "Is it safe to fill out a W-9 form online?", "acceptedAnswer": { "@type": "Answer", "text": "This tool runs entirely in your browser. Your data is never transmitted to any server, stored in any database, or shared with any third party. The form preview is generated locally on your device." } },
+            { "@type": "Question", "name": "What is the difference between an SSN and an EIN on a W-9?", "acceptedAnswer": { "@type": "Answer", "text": "A Social Security Number (SSN) is used by individuals and sole proprietors. An Employer Identification Number (EIN) is used by businesses with employees, corporations, partnerships, and multi-member LLCs. Many freelancers obtain an EIN to avoid giving out their SSN." } },
+            { "@type": "Question", "name": "What happens if I do not provide a W-9 when requested?", "acceptedAnswer": { "@type": "Answer", "text": "If you fail to provide a completed W-9, the requesting party is required to withhold 24% of your payments for federal backup withholding. You can claim the withheld amount as a credit on your tax return, but it ties up your cash flow." } },
+            { "@type": "Question", "name": "Does filling out a W-9 mean I owe taxes?", "acceptedAnswer": { "@type": "Answer", "text": "Filling out a W-9 itself does not create a tax obligation. It simply provides your taxpayer identification number to the entity paying you so they can report those payments to the IRS. You owe taxes based on your total income and applicable deductions." } },
+            { "@type": "Question", "name": "How do I choose the correct federal tax classification?", "acceptedAnswer": { "@type": "Answer", "text": "If you work as an individual freelancer or sole proprietor, select Individual/sole proprietor. Single-member LLCs without corporate tax election should also select that option. Multi-member LLCs should select LLC and specify their tax classification." } },
+          ],
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="w9-form-generator" />

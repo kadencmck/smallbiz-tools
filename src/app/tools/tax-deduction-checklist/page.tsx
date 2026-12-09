@@ -131,10 +131,38 @@ function formatCurrency(n: number): string {
   }).format(n);
 }
 
+const taxFaqs = [
+  {
+    q: "What are the most commonly missed small business tax deductions?",
+    a: "The most frequently overlooked deductions include business use of your personal cell phone, home internet expenses, bank and credit card processing fees, professional development courses, business-related subscriptions, and mileage for business driving. Many small business owners also miss the self-employed health insurance deduction and retirement plan contributions to SEP-IRAs or SIMPLE IRAs.",
+  },
+  {
+    q: "Can I claim the home office deduction if I work from home part-time?",
+    a: "Yes, but the space must be used regularly and exclusively for business. It does not need to be a separate room, but the area must be your principal place of business or a place where you regularly meet clients. You cannot claim the deduction for a space that doubles as a guest bedroom or family room. The simplified method allows up to $1,500 per year for qualifying home offices.",
+  },
+  {
+    q: "Should I use the standard mileage rate or actual expenses for my vehicle?",
+    a: "The standard mileage rate (67 cents per mile for 2024) is simpler and works well for most small business owners. The actual expense method can yield a larger deduction if you have a newer or more expensive vehicle, but it requires tracking every vehicle-related cost. You must choose the standard mileage method in the first year you use the vehicle for business, and either way you need a contemporaneous mileage log.",
+  },
+  {
+    q: "How do I know if an expense qualifies as a business deduction?",
+    a: "To qualify as a deductible business expense, the cost must be both ordinary (common in your industry) and necessary (helpful and appropriate for your business). The expense must be directly related to your trade or business activity. Personal expenses are never deductible, but expenses with both personal and business use can be partially deducted based on the business-use percentage.",
+  },
+  {
+    q: "Do I need to keep receipts for all my business deductions?",
+    a: "Yes, the IRS requires documentation for all claimed deductions. Keep receipts, bank statements, invoices, and mileage logs that support each expense. For deductions under $75, a written record (such as a bank statement) is generally sufficient, but receipts are always preferable. Digital copies and photos of receipts are acceptable. Store records for at least three years after filing.",
+  },
+  {
+    q: "What is the self-employment tax and can I deduct it?",
+    a: "Self-employment tax covers Social Security and Medicare contributions for people who work for themselves, currently at a combined rate of 15.3%. As a self-employed individual, you pay both the employer and employee portions. However, you can deduct the employer-equivalent portion (half of your self-employment tax) on your Form 1040, reducing your adjusted gross income.",
+  },
+];
+
 export default function TaxDeductionChecklist() {
   const [businessType, setBusinessType] = useState<BusinessType>("sole-proprietor");
   const [categories, setCategories] = useState<DeductionCategory[]>(buildCategories);
   const [expandedCats, setExpandedCats] = useState<Set<string>>(new Set(["Home Office"]));
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   function toggleExpand(catName: string) {
     setExpandedCats((prev) => {
@@ -448,6 +476,69 @@ export default function TaxDeductionChecklist() {
           fully deductible as business expenses. Keeping organized records and using a
           checklist like this one can help ensure you do not leave money on the table.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Track Expenses in Real Time", text: "Don't wait until tax season to categorize expenses. Use an app or spreadsheet throughout the year. Reconstructing a year of spending in April leads to missed deductions." },
+            { title: "Separate Home Office Space", text: "The IRS home office deduction requires a dedicated space used \"regularly and exclusively\" for business. A desk in your bedroom qualifies; your kitchen table does not." },
+            { title: "Keep Mileage Logs", text: "If you drive for business, log every trip with date, destination, purpose, and miles. The IRS standard mileage rate is simpler than tracking actual vehicle costs for most people." },
+            { title: "Don't Overlook Health Insurance Premiums", text: "Self-employed individuals can deduct 100% of health, dental, and vision insurance premiums for themselves and their families. This is an above-the-line deduction." },
+            { title: "Save Receipts for Everything Over $75", text: "The IRS requires receipts for individual expenses over $75. For smaller amounts, bank or credit card statements are generally sufficient documentation." },
+            { title: "Consider a Retirement Plan Contribution", text: "SEP-IRAs let you deduct up to 25% of net self-employment income (max $69,000 in 2024). Solo 401(k)s offer even more flexibility. These reduce your taxable income significantly." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Select your business type", desc: "Choose sole proprietor, LLC, S-Corp, or freelancer. Different entity types qualify for different deductions." },
+            { step: "Review each deduction category", desc: "Go through each category: home office, vehicle, travel, meals, insurance, education, supplies, and more. Check off deductions that apply to you." },
+            { step: "Enter estimated amounts", desc: "For each applicable deduction, enter your estimated annual spending. The tool will total your potential deductions." },
+            { step: "See your potential tax savings", desc: "The tool estimates how much you could save based on your total deductions and approximate tax bracket." },
+            { step: "Export your checklist", desc: "Download the completed checklist to share with your accountant or use as a reference when filing your tax return." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {taxFaqs.map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--surface)] transition-colors"
+              >
+                <span className="font-medium text-sm pr-4">{faq.q}</span>
+                <span className="text-[var(--muted)] flex-shrink-0">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)]">{faq.a}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

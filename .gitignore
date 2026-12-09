@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# ops secrets and data (never commit credentials or metrics)
+ops/google-credentials.json
+ops/.env
+ops/metrics.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

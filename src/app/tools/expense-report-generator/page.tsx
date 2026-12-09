@@ -33,6 +33,7 @@ export default function ExpenseReportGenerator() {
     { id: nextId++, date: "", description: "", category: "Travel", amount: "" },
   ]);
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     const today = new Date();
@@ -395,6 +396,96 @@ export default function ExpenseReportGenerator() {
           expense reports regularly to spot trends or unusual charges. Consider establishing a
           per-diem rate for meals and lodging to simplify the process for frequent travelers.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Submit Reports Weekly", text: "Don't let receipts pile up for months. Weekly or bi-weekly submission means fewer lost receipts, faster reimbursement, and more accurate bookkeeping." },
+            { title: "Photograph Receipts Immediately", text: "Snap a photo of every receipt the moment you get it. Paper receipts fade and get lost. A timestamped photo on your phone is an acceptable backup for most audits." },
+            { title: "Categorize Expenses Correctly", text: "Use IRS categories (travel, meals, supplies, etc.) consistently. Miscategorized expenses trigger audit flags and make tax prep more expensive." },
+            { title: "Note the Business Purpose", text: "For every expense, write a brief note: who you met, what was discussed, and the business reason. The IRS requires this for meals and entertainment deductions." },
+            { title: "Separate Personal and Business Charges", text: "Use a dedicated business credit card for all work expenses. Mixing personal and business charges on one card creates accounting headaches and audit risk." },
+            { title: "Know Your Company's Per Diem Rates", text: "If your company uses per diem, the GSA publishes rates by city. Claiming above these rates without receipts will get your report rejected." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter employee and report details", desc: "Fill in your name, department, the reporting period, and a brief purpose for the expenses (e.g., \"Q4 client meetings\")." },
+            { step: "Add each expense line item", desc: "For each expense, enter the date, category, vendor name, description, and amount. Add as many line items as needed." },
+            { step: "Attach receipt references", desc: "Note the receipt number or attachment reference for each expense. This creates a clear audit trail." },
+            { step: "Review totals by category", desc: "The tool automatically subtotals expenses by category so you and your approver can quickly see where money was spent." },
+            { step: "Export and submit", desc: "Download the completed expense report as a PDF and submit it to your manager or accounting department for approval." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is an expense report and why do I need one?",
+              a: "An expense report is a document that itemizes business-related costs incurred by an employee or business owner over a specific period. You need expense reports to track spending, support tax deductions, process employee reimbursements, and maintain accurate financial records. They are essential for IRS compliance and help businesses understand where money is being spent."
+            },
+            {
+              q: "What expenses can I include on a business expense report?",
+              a: "Common deductible business expenses include travel costs like flights and car rentals, meals during business activities, hotel stays, conference registration fees, office supplies, software subscriptions, mileage for business driving, and client entertainment. The key requirement is that the expense must be ordinary and necessary for your business. Always keep receipts as documentation."
+            },
+            {
+              q: "Do I need to keep receipts for all business expenses?",
+              a: "The IRS requires receipts for individual expenses over $75. However, best practice is to keep receipts for all business expenses regardless of amount. Digital photos of receipts are acceptable. For meals and entertainment, also record the business purpose, who attended, and the business relationship. Maintaining thorough records protects you in case of an audit."
+            },
+            {
+              q: "How often should I submit expense reports?",
+              a: "Most businesses process expense reports on a monthly or bi-weekly basis. Submit reports promptly while details are fresh and receipts are easy to locate. For business trips, submit your report within one week of returning. Timely submission ensures accurate bookkeeping, faster reimbursements, and prevents the common problem of lost or forgotten receipts."
+            },
+            {
+              q: "How do I categorize business expenses correctly?",
+              a: "Use standard categories that align with IRS Schedule C deduction categories: travel, meals, lodging, transportation, office supplies, advertising, professional services, insurance, and utilities. Consistent categorization makes tax preparation much easier and helps you identify spending patterns. If an expense could fit multiple categories, choose the most specific one."
+            },
+            {
+              q: "Can I use this expense report for tax purposes?",
+              a: "This expense report generator creates organized documentation that supports your tax record-keeping. While the report itself is not a tax form, it provides the structured records your accountant or tax software needs to properly categorize and deduct business expenses. Pair your expense reports with saved receipts for complete documentation that satisfies IRS requirements."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

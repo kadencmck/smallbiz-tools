@@ -18,6 +18,7 @@ export default function TipCalculator() {
   const [customTip, setCustomTip] = useState<string>("");
   const [isCustom, setIsCustom] = useState(false);
   const [splitCount, setSplitCount] = useState<number>(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const bill = parseFloat(billAmount) || 0;
   const activeTip = isCustom ? (parseFloat(customTip) || 0) : tipPercent;
@@ -256,6 +257,94 @@ export default function TipCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Tip on the Pre-Tax Amount", text: "Tips should be calculated on the food and drink subtotal, not the tax-inclusive total. Tax is paid to the government, not for the service you received." },
+            { title: "20% Is the New Standard for Good Service", text: "While 15% was once the norm, 20% has become the standard tip for good service at sit-down restaurants in the US. Reserve 15% for below-average service." },
+            { title: "Round Up for Easy Splitting", text: "When splitting a bill, round each person's share up to the nearest dollar. It makes payment simpler and slightly increases the tip, which servers appreciate." },
+            { title: "Tip on the Original Price for Discounts", text: "If you used a coupon, got a discount, or a comp, tip based on what the bill would have been at full price. The server did the same amount of work regardless of your discount." },
+            { title: "Know When Gratuity Is Included", text: "Many restaurants add automatic gratuity (usually 18-20%) for parties of 6 or more. Check your bill before adding an additional tip on top." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your bill amount", desc: "Type in the pre-tax subtotal from your receipt. This is the amount your tip should be based on." },
+            { step: "Select or enter a tip percentage", desc: "Choose from the preset buttons (15%, 18%, 20%, 25%) or enter a custom percentage. The tip amount and total update instantly." },
+            { step: "Set the number of people splitting", desc: "If you're splitting the bill, enter the number of people. The calculator shows each person's share of both the tip and the total." },
+            { step: "Review per-person amounts", desc: "Check the per-person breakdown to make sure the split is fair, then pay your share with confidence." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How much should you tip at a restaurant?",
+              a: "In the United States, the standard tip for restaurant service is 15-20% of the pre-tax bill. A 15% tip is appropriate for satisfactory service, 18-20% for good service, and 25% or more for exceptional service. Always base your tip on the pre-tax subtotal rather than the total amount that includes sales tax, as tipping on the tax amount is not expected."
+            },
+            {
+              q: "Should I tip on the pre-tax or post-tax amount?",
+              a: "Etiquette experts recommend tipping on the pre-tax subtotal of your bill. Sales tax is a government charge and not part of the service you received, so it should not factor into your tip calculation. That said, tipping on the post-tax total is a minor difference and some people prefer the simplicity of calculating the tip on the total shown on the receipt."
+            },
+            {
+              q: "How do you split a bill evenly with a group?",
+              a: "The simplest approach is to add the tip to the total bill and divide by the number of people. This calculator does that math for you automatically. Some groups prefer to have each person calculate their own share based on what they ordered, but even splitting is faster and avoids awkward conversations. For large parties, check if the restaurant has already added an automatic gratuity."
+            },
+            {
+              q: "Do you tip on takeout orders?",
+              a: "Tipping on takeout has become more common, especially since 2020, but it is still considered optional. A tip of 10-15% is a generous gesture for takeout orders, particularly if the order is large, complex, or required special preparation. If you are picking up a simple order, a tip of a few dollars or no tip at all is generally acceptable."
+            },
+            {
+              q: "How much should you tip for delivery?",
+              a: "For food delivery, a tip of 15-20% of the order total is standard, with a minimum of $3-5 for smaller orders. Consider tipping more during bad weather, late-night deliveries, or when the driver has to navigate difficult parking or stairs. Delivery drivers often rely on tips as a significant portion of their income, so tipping generously for good service is appreciated."
+            },
+            {
+              q: "Is it rude not to tip?",
+              a: "In the United States, not tipping for sit-down restaurant service is generally considered rude because servers often earn a reduced hourly wage with the expectation that tips will make up the difference. If you received poor service, it is better to leave a smaller tip (such as 10%) and speak to a manager rather than leaving nothing at all. Tipping customs vary significantly by country, so research local norms when traveling abroad."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

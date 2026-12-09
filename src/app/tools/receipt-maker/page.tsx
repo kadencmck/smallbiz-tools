@@ -23,6 +23,7 @@ function formatCurrency(n: number) {
 }
 
 export default function ReceiptMaker() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [storeName, setStoreName] = useState("");
   const [storeAddress, setStoreAddress] = useState("");
   const [receiptDate, setReceiptDate] = useState("");
@@ -267,6 +268,92 @@ export default function ReceiptMaker() {
           </div>
         </div>
       </div>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Always Include a Date", text: "Receipts without dates are essentially useless for bookkeeping and tax purposes. Include the exact transaction date every time." },
+            { title: "Match Your Business Name Exactly", text: "Use the same business name that appears on your tax filings and bank account. Inconsistencies cause problems during audits." },
+            { title: "Keep Copies for Your Records", text: "Store a digital copy of every receipt you issue. If a customer disputes a charge, your copy is your proof of the transaction." },
+            { title: "Include Payment Method", text: "Note whether payment was made by cash, check, credit card, or other method. This simplifies bank reconciliation at month-end." },
+            { title: "Add Tax Breakdown When Applicable", text: "Show the subtotal, tax rate, tax amount, and total separately. Some clients need this breakdown for their own tax deductions." },
+            { title: "Use Unique Receipt Numbers", text: "Sequential receipt numbers help you track sales volume and make it easy to look up specific transactions when customers call." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your business information", desc: "Add your business name, address, and phone number. This identifies you as the seller on the receipt." },
+            { step: "Fill in transaction details", desc: "Enter the date, receipt number, and payment method for the transaction." },
+            { step: "Add purchased items", desc: "List each item or service with its price. Add multiple items as needed and the tool will calculate the total." },
+            { step: "Apply tax if needed", desc: "Enter your local sales tax rate and the tool will compute the tax amount and grand total automatically." },
+            { step: "Generate and share", desc: "Preview the receipt, then print it directly or download it as a PDF to email to your customer." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "Is this receipt maker free to use?",
+            a: "Yes, this receipt maker is completely free with no signup, subscription, or hidden fees. You can create unlimited receipts, add as many line items as you need, and print or save them as PDF directly from your browser. All data stays in your browser and is never sent to any server."
+          },
+          {
+            q: "Can I use this receipt for tax purposes?",
+            a: "Receipts generated with this tool contain all the essential information needed for tax documentation: business name, date, itemized list of goods or services, tax amount, total, and payment method. However, you should consult with your accountant about specific requirements in your jurisdiction, as some localities may require additional details like a tax ID number."
+          },
+          {
+            q: "How do I save a receipt as a PDF?",
+            a: "Click the \"Print / Save as PDF\" button, then in the print dialog select \"Save as PDF\" as the printer destination. The receipt will be saved in its thermal-receipt style format. This works in all modern browsers including Chrome, Firefox, Safari, and Edge."
+          },
+          {
+            q: "What is the difference between a receipt and an invoice?",
+            a: "A receipt is proof of a completed payment and is given after money has been received. An invoice is a request for payment and is sent before the transaction is complete. Receipts typically include the payment method and confirm the transaction is done, while invoices include payment terms and due dates for future payment."
+          },
+          {
+            q: "Can I customize the receipt format?",
+            a: "This receipt maker generates receipts in a classic thermal-receipt style that is universally recognized. You can customize the store name, address, date, payment method, tax rate, and all line items. For more advanced customization like logos, custom fonts, or different layouts, consider a point-of-sale system like Square or Shopify POS."
+          },
+          {
+            q: "Do I need to give customers a receipt?",
+            a: "Receipt requirements vary by state and country. Many US states require businesses to offer receipts for transactions over a certain amount, and some require them for all sales. Even where not legally required, providing receipts is a best practice for customer trust, return processing, warranty claims, and your own bookkeeping accuracy."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

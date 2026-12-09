@@ -109,6 +109,7 @@ export default function EmployeeHandbookGenerator() {
     new Set(["welcome", "at-will", "eeo", "anti-harassment", "pto", "confidentiality", "termination"])
   );
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   function togglePolicy(key: string) {
     const next = new Set(selectedPolicies);
@@ -324,6 +325,96 @@ export default function EmployeeHandbookGenerator() {
           have them acknowledge receipt. This ongoing maintenance is an essential part of responsible
           business management and helps prevent costly compliance issues.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Make It Readable, Not Legal-Heavy", text: "Your handbook should be something employees actually read. Use clear headings, short paragraphs, and plain language. Save the dense legal language for standalone policy documents." },
+            { title: "Include an At-Will Disclaimer", text: "If your state recognizes at-will employment, state clearly that the handbook is not a contract and does not guarantee employment. Have an attorney review this language." },
+            { title: "Cover Required Federal and State Policies", text: "FMLA, ADA, EEO, sexual harassment, and workplace safety are legally required disclosures. Missing these creates significant liability even for small employers." },
+            { title: "Get a Signed Acknowledgment", text: "Have every employee sign an acknowledgment page confirming they received and read the handbook. Store these signatures in personnel files." },
+            { title: "Review and Update Annually", text: "Employment laws change frequently. Review your handbook at least once a year and redistribute it whenever significant policies change." },
+            { title: "Include Your Company Culture", text: "Beyond policies, describe your mission, values, and workplace norms. This sets expectations for new hires and reinforces culture for existing staff." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your company information", desc: "Provide your business name, industry, number of employees, and state of operation. This determines which policies are legally required." },
+            { step: "Select handbook sections", desc: "Choose which sections to include: welcome and culture, employment policies, compensation, benefits, conduct, safety, and legal disclaimers." },
+            { step: "Customize policy details", desc: "Fill in specifics like PTO days, work hours, dress code, remote work policies, and disciplinary procedures that match your actual practices." },
+            { step: "Generate the handbook", desc: "The tool creates a professionally formatted document with all selected sections. Review each section carefully for accuracy." },
+            { step: "Have it reviewed and distribute", desc: "Have an employment attorney review the final document, then distribute to all employees and collect signed acknowledgment pages." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "Does my small business really need an employee handbook?",
+              a: "Yes, even businesses with just one or two employees benefit from having a written handbook. An employee handbook sets clear expectations, communicates company policies consistently, and provides legal protection in case of disputes. It demonstrates that employees were informed about workplace rules, anti-harassment policies, and at-will employment status, which can be critical if a situation ever escalates to a legal claim."
+            },
+            {
+              q: "What policies are legally required in an employee handbook?",
+              a: "Requirements vary by state and company size, but most businesses should include at-will employment disclosures, equal employment opportunity statements, anti-harassment policies, FMLA leave information (for 50+ employees), and workers compensation details. Some states require specific policies such as paid sick leave, domestic violence leave, or pregnancy accommodation. Consult an employment attorney familiar with your state to ensure compliance."
+            },
+            {
+              q: "How often should I update my employee handbook?",
+              a: "Review and update your employee handbook at least once per year. Employment laws change frequently at the federal, state, and local levels, and your handbook must reflect current regulations. Additionally, update the handbook whenever you change company policies, add new benefits, or modify work arrangements. Always have employees acknowledge receipt of the updated version in writing."
+            },
+            {
+              q: "Can I use this generated handbook as-is for my business?",
+              a: "This tool generates a solid starting template that covers the most common policy areas. However, you should customize the content to match your specific business practices and have an employment attorney review the final document before distributing it. Employment laws vary significantly by state and locality, and a legal review ensures your handbook complies with all applicable regulations."
+            },
+            {
+              q: "Should my handbook include a remote work policy?",
+              a: "If any of your employees work remotely, even occasionally, including a remote work policy is strongly recommended. A good remote work policy covers eligibility requirements, core working hours expectations, communication standards, equipment and internet responsibilities, data security requirements, and performance expectations. Clear remote work guidelines prevent misunderstandings and ensure consistent treatment of all employees."
+            },
+            {
+              q: "How do I distribute the handbook to employees?",
+              a: "The most common approach is to provide the handbook during onboarding and have new employees sign an acknowledgment form confirming they received and read it. For existing employees, distribute updated versions via email or your HR platform and collect signed acknowledgments. Store these acknowledgments in personnel files. Many businesses now use digital handbooks that employees can access anytime through a company portal."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

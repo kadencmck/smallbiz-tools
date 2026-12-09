@@ -5,9 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "audit:seo": "npx tsx ops/audit-seo.ts",
+    "audit:tools": "npx tsx ops/audit-tools.ts",
+    "audit:all": "npx tsx ops/pull-metrics.ts; npx tsx ops/audit-seo.ts && npx tsx ops/audit-tools.ts && npx tsx ops/audit-performance.ts",
+    "audit:performance": "npx tsx ops/audit-performance.ts",
+    "metrics:pull": "npx tsx ops/pull-metrics.ts"
   },
   "dependencies": {
+    "googleapis": "^191.0.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -18,6 +24,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -11,6 +11,7 @@ export default function TermsOfServiceGenerator() {
   const [jurisdiction, setJurisdiction] = useState("");
   const [copied, setCopied] = useState(false);
   const [effectiveDate, setEffectiveDate] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     setEffectiveDate(new Date().toLocaleDateString("en-US", {
@@ -290,6 +291,96 @@ export default function TermsOfServiceGenerator() {
           qualified attorney who can tailor it to your specific business needs and
           ensure full compliance with applicable laws.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Write in Plain English", text: "Courts increasingly favor clear, readable terms. Dense legalese can actually work against you if a judge finds the language was designed to confuse users." },
+            { title: "Include a Limitation of Liability", text: "Cap your maximum liability to the amount the user paid you in the last 12 months. Without this clause, you could face unlimited damages in a lawsuit." },
+            { title: "Add a Dispute Resolution Clause", text: "Specify whether disputes go through arbitration, mediation, or litigation, and in which jurisdiction. This prevents being sued in unfavorable courts." },
+            { title: "Cover User-Generated Content", text: "If users can post, upload, or submit content, state clearly who owns it, what license you have to use it, and your right to remove it." },
+            { title: "Require Agreement, Not Just Access", text: "Use a clickwrap (checkbox + \"I agree\") rather than browsewrap (using the site = agreement). Clickwrap is far more enforceable in court." },
+            { title: "Date and Version Your Terms", text: "Always include a \"Last Updated\" date and keep previous versions accessible. This protects you if users claim they agreed to different terms." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your business details", desc: "Provide your company name, website URL, and the type of service or product you offer. This personalizes the generated terms." },
+            { step: "Select applicable clauses", desc: "Choose which sections to include: user accounts, payments, refunds, intellectual property, privacy, and dispute resolution." },
+            { step: "Customize key terms", desc: "Set your refund policy window, governing jurisdiction, and any specific restrictions on how your service may be used." },
+            { step: "Generate your Terms of Service", desc: "The tool produces a complete, formatted document. Review each section and adjust language to fit your specific business." },
+            { step: "Publish and get consent", desc: "Add the terms to your website with a \"Last Updated\" date. Implement a clickwrap agreement at signup for maximum enforceability." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "Do I legally need terms of service for my website?",
+              a: "While not always legally required, having terms of service is strongly recommended for any website or online business. Terms of service protect you by limiting liability, establishing acceptable use policies, and defining the legal relationship with your users. Without them, you have fewer legal protections if disputes arise with customers or users of your platform."
+            },
+            {
+              q: "What is the difference between terms of service and a privacy policy?",
+              a: "Terms of service define the rules and conditions for using your website, covering topics like acceptable use, intellectual property, liability limitations, and account termination. A privacy policy specifically addresses how you collect, use, and protect user data. Most websites need both documents. Privacy policies are legally required in many jurisdictions, while terms of service are a best practice for legal protection."
+            },
+            {
+              q: "Can I copy terms of service from another website?",
+              a: "No, you should not copy terms of service from another website. Terms of service are copyrighted legal documents, and copying them could expose you to intellectual property claims. More importantly, another company's terms may not accurately reflect your business model, services, or legal needs. Always create terms tailored to your specific business using a generator or attorney."
+            },
+            {
+              q: "How do I make my terms of service enforceable?",
+              a: "To make your terms of service enforceable, require users to actively agree to them through a clickwrap agreement (such as checking a box before signing up). Display the terms prominently and keep a record of user consent. Avoid burying important clauses in fine print, use clear and plain language, and ensure the terms are reasonable and not unconscionable under applicable law."
+            },
+            {
+              q: "How often should I update my terms of service?",
+              a: "Review and update your terms of service at least once a year, or whenever you make significant changes to your business model, services, pricing, or data practices. You should also update them when new laws or regulations take effect that affect your industry. Always notify users of material changes and update the effective date at the top of the document."
+            },
+            {
+              q: "What is a limitation of liability clause?",
+              a: "A limitation of liability clause caps the amount of damages a user can recover from your business in a legal dispute. It typically excludes indirect, incidental, and consequential damages and limits total liability to the amount the user has paid you over a specific period. This clause is one of the most important protections in your terms of service, shielding your business from disproportionate legal exposure."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

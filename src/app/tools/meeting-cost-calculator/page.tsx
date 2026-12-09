@@ -16,6 +16,7 @@ export default function MeetingCostCalculator() {
   const [durationMinutes, setDurationMinutes] = useState<number>(60);
   const [isRecurring, setIsRecurring] = useState(false);
   const [frequency, setFrequency] = useState<string>("weekly");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const totalCost = (attendees * avgSalary * durationMinutes) / 60;
   const costPerMinute = attendees > 0 && durationMinutes > 0 ? totalCost / durationMinutes : 0;
@@ -245,6 +246,96 @@ export default function MeetingCostCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Default to 25 or 50 Minutes", text: "Instead of scheduling 30 or 60-minute meetings, use 25 or 50 minutes. The buffer gives people time to transition and reduces back-to-back meeting fatigue across your team." },
+            { title: "Require an Agenda for Every Meeting", text: "No agenda, no meeting. This simple rule eliminates most unnecessary meetings and ensures the ones that happen are focused and productive." },
+            { title: "Halve Your Invite List", text: "Every person you add increases the cost linearly. Ask: does this person need to decide, contribute, or just be informed? Informed people can read the notes afterward." },
+            { title: "Calculate the Opportunity Cost Too", text: "The salary cost is just the floor. Each hour in a meeting is an hour not spent on revenue-generating work, product development, or customer relationships." },
+            { title: "Audit Recurring Meetings Quarterly", text: "Recurring meetings accumulate silently. Review every recurring meeting each quarter and ask: is this still necessary? Can the frequency be reduced? Can it be replaced with an async update?" },
+            { title: "Share the Cost With Your Team", text: "Showing people the actual dollar cost of meetings changes behavior. Teams that see meeting costs tend to shorten meetings, reduce attendance, and cancel unnecessary ones." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter the number of attendees", desc: "Count everyone who will be in the meeting, including the organizer. Remote attendees count too -- their time costs just as much." },
+            { step: "Set the average hourly rate", desc: "Use the average fully-loaded cost per attendee. If you don't know exact salaries, divide the average annual salary by 2,080 (40 hrs x 52 weeks) for a rough hourly rate." },
+            { step: "Set the meeting duration", desc: "Enter the scheduled length in minutes. Be honest -- if your 30-minute meetings always run 45 minutes, enter 45." },
+            { step: "Toggle recurring meeting mode", desc: "If this is a recurring meeting, enable the toggle and select the frequency. The annual cost of a weekly team standup might surprise you." },
+            { step: "Review and take action", desc: "Use the total cost to justify cutting unnecessary meetings, reducing attendees, or shortening duration. Share the numbers with leadership to drive meeting culture changes." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How do you calculate the cost of a meeting?",
+              a: "To calculate meeting cost, multiply the number of attendees by their average hourly salary and by the meeting duration in hours. For example, a 1-hour meeting with 8 people earning an average of $50/hour costs $400. This calculation reveals the true cost of pulling people away from productive work and helps teams make better decisions about when meetings are necessary."
+            },
+            {
+              q: "How much time does the average employee spend in meetings?",
+              a: "Research shows that the average employee spends about 31 hours per month in meetings, which is roughly 35-40% of their work week. Managers and executives often spend even more, with some reporting 50% or more of their time in meetings. This enormous time investment makes it critical to ensure that every meeting has a clear purpose and delivers value that exceeds its cost."
+            },
+            {
+              q: "What is the average cost of a one-hour meeting?",
+              a: "The cost depends entirely on who attends, but for a typical team of 6 people with an average salary of $50/hour, a one-hour meeting costs $300. For a meeting of senior executives earning $100/hour or more, the same meeting could cost $600 or more. When you factor in recurring weekly meetings, a single standing meeting can cost a company $15,000 to $30,000 or more per year."
+            },
+            {
+              q: "How can I reduce meeting costs without hurting collaboration?",
+              a: "Start by auditing all recurring meetings and canceling those without a clear ongoing purpose. Reduce attendee lists to only essential participants and make recordings or notes available for others. Set strict time limits and always use an agenda. Replace information-sharing meetings with asynchronous alternatives like shared documents, Loom videos, or Slack updates. Reserve synchronous meetings for decisions that require real-time discussion."
+            },
+            {
+              q: "How much does a late meeting start actually cost?",
+              a: "A late start multiplies across all attendees. If 10 people wait 5 minutes for a meeting to begin, that is 50 minutes of lost productivity. At an average hourly rate of $50, that 5-minute delay costs over $40. Across an organization with hundreds of meetings per week, chronic late starts can cost tens of thousands of dollars annually in wasted time."
+            },
+            {
+              q: "Should I include meeting prep time in the cost calculation?",
+              a: "For a more accurate picture, yes. Many meetings require preparation time for creating presentations, reviewing documents, or gathering data. If each of 6 attendees spends 15 minutes preparing, that adds 1.5 person-hours to the meeting cost. Including prep time often doubles or triples the true cost of a meeting and can help justify investing in better agendas and pre-reads to reduce unnecessary preparation."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

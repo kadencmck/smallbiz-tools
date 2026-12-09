@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const DATA_OPTIONS = [
   { id: "name", label: "Name" },
@@ -38,6 +39,7 @@ export default function PrivacyPolicyGenerator() {
   const [jurisdiction, setJurisdiction] = useState("United States");
   const [copied, setCopied] = useState(false);
   const [effectiveDate, setEffectiveDate] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     setEffectiveDate(new Date().toLocaleDateString("en-US", {
@@ -296,6 +298,103 @@ export default function PrivacyPolicyGenerator() {
           policy fully complies with all applicable laws and regulations in your
           jurisdiction.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "List Every Data Type You Collect", text: "Audit your website thoroughly. Contact forms, analytics, payment processors, and even embedded videos can collect user data. Missing a data source can create legal liability." },
+            { title: "Disclose All Third-Party Services", text: "If you use Google Analytics, Stripe, Mailchimp, or any external service that processes visitor data, you must name them in your privacy policy. Check all integrations." },
+            { title: "Match Your Jurisdiction", text: "Enter your country or region accurately. GDPR (EU), CCPA (California), and other regulations have different requirements, and the generated policy adjusts accordingly." },
+            { title: "Update When You Add New Tools", text: "Every time you add a new analytics tool, payment processor, or marketing integration, update your privacy policy to include it. Set a reminder to review quarterly." },
+            { title: "Make It Easy to Find", text: "Link your privacy policy in your website footer on every page. Many ad networks, app stores, and payment processors require a visible, easily accessible privacy policy link." },
+            { title: "Use Plain Language", text: "While privacy policies are legal documents, writing in clear, jargon-free language builds trust with users and helps ensure they actually understand their rights." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your website details", desc: "Fill in your company name, website URL, contact email, and jurisdiction. This information appears throughout the generated policy." },
+            { step: "Select data types collected", desc: "Check every type of personal data your website collects, from names and emails to cookies and location data. Be thorough to ensure full compliance." },
+            { step: "Choose third-party services", desc: "Select all external services your website uses that may process visitor data, such as Google Analytics, Stripe, or Facebook Pixel." },
+            { step: "Review the live preview", desc: "The privacy policy updates in real time on the right side. Read through it to verify accuracy and completeness before copying." },
+            { step: "Copy and publish", desc: "Click 'Copy to Clipboard' and paste the policy into your website. Add it as a dedicated page and link to it from your site footer." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <AffiliateLink
+        href="https://www.legalzoom.com"
+        label="Recommended: LegalZoom Legal Documents"
+        description="Need a privacy policy reviewed by a real attorney? LegalZoom offers affordable legal document review to ensure your privacy policy is fully compliant with GDPR, CCPA, and other regulations."
+        sponsored
+      />
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "Does my website legally need a privacy policy?",
+              a: "In most cases, yes. If your website collects any personal data from visitors, including through cookies, analytics, or contact forms, laws like the GDPR, CCPA, and COPPA require you to have a privacy policy. Even if you are not legally required to have one, platforms like Google AdSense, the Apple App Store, and Google Play require a privacy policy to use their services."
+            },
+            {
+              q: "What is GDPR and does it apply to my website?",
+              a: "The General Data Protection Regulation (GDPR) is a European Union privacy law that applies to any website that collects data from EU residents, regardless of where your business is located. If you have visitors from Europe, you should comply with GDPR by disclosing what data you collect, obtaining consent, and providing users with rights to access, correct, and delete their data."
+            },
+            {
+              q: "What is the difference between a privacy policy and terms of service?",
+              a: "A privacy policy explains how you collect, use, store, and protect user data. A terms of service (ToS) defines the rules and conditions for using your website or app, including acceptable use, liability limitations, and intellectual property rights. Most websites need both documents, as they serve different legal purposes and are often required by different regulations."
+            },
+            {
+              q: "How often should I update my privacy policy?",
+              a: "You should update your privacy policy whenever you change how you collect, use, or share user data, add new third-party services or analytics tools, or when new privacy laws take effect. At minimum, review your privacy policy once a year. Always update the effective date and notify users of significant changes through email or a website banner."
+            },
+            {
+              q: "Do I need a privacy policy if I only use Google Analytics?",
+              a: "Yes. Google Analytics collects visitor data including IP addresses, browser information, and browsing behavior through cookies. Google's terms of service require you to disclose the use of Google Analytics in your privacy policy. You must inform visitors that cookies are used and explain what data is collected and how it is processed."
+            },
+            {
+              q: "Is this privacy policy generator free to use?",
+              a: "Yes, this privacy policy generator is completely free with no signup required. It creates a customized privacy policy template based on your inputs including your business details, data collection practices, and third-party services. While it provides a strong starting point, we recommend having a qualified attorney review the final document to ensure full legal compliance."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

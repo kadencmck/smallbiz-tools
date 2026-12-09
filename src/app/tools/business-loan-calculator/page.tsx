@@ -71,6 +71,7 @@ export default function BusinessLoanCalculator() {
   const [termUnit, setTermUnit] = useState<"years" | "months">("years");
   const [startDate, setStartDate] = useState<string>("");
   const [showFullSchedule, setShowFullSchedule] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Set start date in useEffect to avoid SSR mismatch
   useEffect(() => {
@@ -457,6 +458,96 @@ export default function BusinessLoanCalculator() {
           though be sure to account for any prepayment penalties or origination
           fees on the new loan.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Compare Total Interest, Not Just Rates", text: "A lower rate with a longer term can cost more in total interest than a higher rate with a shorter term. Always look at the total cost of the loan, not just the monthly payment." },
+            { title: "Factor in All Fees", text: "Origination fees, closing costs, and annual fees add to your true borrowing cost. Add these to the loan amount or compare the APR (which includes fees) rather than the stated interest rate." },
+            { title: "Match Loan Term to Asset Life", text: "Don't take a 10-year loan for equipment that lasts 5 years. You'll be paying for something that no longer generates revenue. Align repayment with the useful life of what you're financing." },
+            { title: "Check Your Debt Service Coverage Ratio", text: "Lenders want to see that your business income is at least 1.25x your total debt payments. Calculate this before applying to gauge your approval odds." },
+            { title: "Consider Prepayment Penalties", text: "Some business loans charge penalties for early repayment. If you plan to pay off the loan ahead of schedule, choose a lender that allows penalty-free prepayment." },
+            { title: "Shop Multiple Lenders", text: "SBA loans, online lenders, credit unions, and traditional banks all offer different rates and terms. Getting quotes from at least three lenders can save you thousands." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter the loan amount", desc: "Input the total amount you need to borrow. Include any fees that will be rolled into the loan principal." },
+            { step: "Set the interest rate", desc: "Enter the annual interest rate offered by your lender. If you're comparing options, run the calculator once for each rate." },
+            { step: "Choose the loan term", desc: "Select the repayment period in years. Shorter terms mean higher monthly payments but less total interest paid." },
+            { step: "Review the amortization schedule", desc: "The table shows how each payment splits between principal and interest over time. Early payments are mostly interest; later payments are mostly principal." },
+            { step: "Compare scenarios", desc: "Adjust the amount, rate, or term to see how changes affect your monthly payment and total interest. Use this to negotiate better terms with your lender." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How is a business loan monthly payment calculated?",
+              a: "Monthly payments are calculated using the standard amortization formula: M = P[r(1+r)^n] / [(1+r)^n - 1], where P is the principal, r is the monthly interest rate, and n is the total number of payments. This formula produces fixed monthly payments that gradually shift from mostly interest to mostly principal over the life of the loan. Our calculator handles this math instantly so you can compare different loan scenarios."
+            },
+            {
+              q: "What is a good interest rate for a small business loan?",
+              a: "Interest rates for small business loans typically range from 5% to 30% depending on the loan type and your qualifications. SBA loans offer some of the lowest rates at 5-10%, while traditional bank loans range from 6-13%. Online lenders may charge 8-30% for faster approval and looser requirements. Your credit score, business revenue, time in business, and collateral all influence the rate you qualify for."
+            },
+            {
+              q: "What is an amortization schedule?",
+              a: "An amortization schedule is a table showing every payment over the life of a loan, broken down into principal and interest portions. In the early months, a larger share of each payment goes toward interest, while the principal portion increases over time. Reviewing your amortization schedule helps you understand exactly how much interest you will pay and when your loan balance reaches specific milestones."
+            },
+            {
+              q: "Should I choose a shorter or longer loan term?",
+              a: "Shorter loan terms mean higher monthly payments but significantly less total interest paid over the life of the loan. Longer terms lower your monthly payment, making cash flow easier to manage, but you will pay more in total interest. The best choice depends on your business cash flow and how much you can comfortably afford each month without straining operations."
+            },
+            {
+              q: "Can I pay off a business loan early to save on interest?",
+              a: "Yes, making extra principal payments can dramatically reduce total interest costs and shorten your loan term. However, some lenders charge prepayment penalties, especially in the first few years of the loan. Before making extra payments, check your loan agreement for any prepayment fees and calculate whether the interest savings outweigh the penalty costs."
+            },
+            {
+              q: "What types of business loans are available for small businesses?",
+              a: "Small businesses can access several loan types including SBA loans (government-backed, low rates, long terms), traditional bank term loans, business lines of credit (flexible borrowing up to a limit), equipment financing (using equipment as collateral), invoice factoring (advancing money against unpaid invoices), and merchant cash advances. Each has different qualification requirements, rates, and repayment structures suited to different business needs."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

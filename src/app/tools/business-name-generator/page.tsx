@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const prefixes = [
   "Nova", "Apex", "Vibe", "Peak", "Flux", "Core", "Bright", "Swift", "Prime", "Nest",
@@ -129,6 +130,16 @@ export default function BusinessNameGenerator() {
   const [names, setNames] = useState<string[]>(() =>
     generateNames("tech", "professional", 2, 42)
   );
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copiedNames, setCopiedNames] = useState(false);
+
+  const handleCopyNames = useCallback(() => {
+    const text = names.map((name, i) => `${i + 1}. ${name} — ${name.replace(/\s+/g, "").toLowerCase()}.com`).join("\n");
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedNames(true);
+      setTimeout(() => setCopiedNames(false), 2000);
+    });
+  }, [names]);
 
   const handleGenerate = useCallback(() => {
     const newSeed = seed + 7;
@@ -226,7 +237,15 @@ export default function BusinessNameGenerator() {
 
         {/* Results */}
         <div>
-          <h2 className="text-lg font-semibold mb-4">Generated Names ({names.length})</h2>
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-lg font-semibold">Generated Names ({names.length})</h2>
+            <button
+              onClick={handleCopyNames}
+              className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors border border-[var(--border)] rounded px-3 py-1"
+            >
+              {copiedNames ? "Copied!" : "Copy All Names"}
+            </button>
+          </div>
           <div className="grid sm:grid-cols-2 gap-3">
             {names.map((name, i) => (
               <div
@@ -268,7 +287,82 @@ export default function BusinessNameGenerator() {
         </p>
       </section>
 
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Check Domain Availability First", text: "Before falling in love with a name, verify that the .com domain (or your preferred extension) is available. A great name without a matching domain creates branding headaches." },
+            { title: "Say It Out Loud", text: "Test how the name sounds when spoken in conversation, on a phone call, and in a podcast intro. If people frequently ask you to spell it, consider a simpler option." },
+            { title: "Search Trademark Databases", text: "Check the USPTO trademark database and your state business registry before committing. Using a name too similar to an existing trademark can lead to costly legal issues." },
+            { title: "Think About Future Growth", text: "Avoid names that box you into a single product or location. 'Denver Cupcakes' limits you if you expand to other cities or food categories." },
+            { title: "Test with Your Target Audience", text: "Share your top three to five name options with potential customers and ask for honest feedback. What sounds clever to you might confuse your audience." },
+            { title: "Grab Social Media Handles Early", text: "Once you narrow down your favorites, check availability on Instagram, LinkedIn, Twitter, and TikTok. Consistent handles across platforms build brand recognition." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <AffiliateLink
+        href="https://www.namecheap.com"
+        label="Recommended: Namecheap Domain Registration"
+        description="Found a name you love? Secure the matching domain before someone else does. Namecheap offers affordable .com domains starting under $10/year with free privacy protection."
+        sponsored
+      />
+
       <AdPlaceholder size="rectangle" />
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How do I choose a good business name?",
+              a: "A good business name should be memorable, easy to spell and pronounce, and relevant to your industry or brand identity. Keep it short (ideally two to three words) so it is easy for customers to remember and search for online. Test the name with friends and potential customers, and make sure it does not have unintended meanings or negative connotations in other languages if you plan to operate internationally."
+            },
+            {
+              q: "Should my business name match my domain name?",
+              a: "Ideally, yes. Having a matching domain name makes it easy for customers to find your website and builds brand consistency. If the exact .com domain is not available, consider alternatives like .co, .io, or adding a word like 'get' or 'try' before your name. Check domain availability early in the naming process so you do not fall in love with a name only to discover the domain is taken or prohibitively expensive."
+            },
+            {
+              q: "Do I need to trademark my business name?",
+              a: "While not legally required, trademarking your business name provides important legal protection against others using a similar name in your industry. Before choosing a name, search the USPTO trademark database to make sure it is not already registered. You can file a federal trademark application yourself or hire a trademark attorney. State-level business name registration (DBA or LLC filing) provides some local protection but is not as comprehensive as a federal trademark."
+            },
+            {
+              q: "What makes a business name brandable?",
+              a: "Brandable names are unique, evoke an emotion or image, and stand out from competitors. They often use creative word combinations, invented words, or unexpected associations rather than generic descriptive terms. Think of names like Spotify, Shopify, or Stripe, which are distinctive and easy to remember. A brandable name gives you more flexibility as your business grows and potentially expands into new products or markets."
+            },
+            {
+              q: "Can I change my business name later?",
+              a: "Yes, but changing your business name can be costly and disruptive. You will need to update legal registrations, business licenses, bank accounts, marketing materials, signage, website, and social media profiles. You may also lose brand recognition and SEO authority you have built over time. It is worth investing extra time upfront to choose a name you can grow with rather than planning to rebrand later."
+            },
+            {
+              q: "Should I use my own name for my business?",
+              a: "Using your personal name works well for personal brands, consulting firms, law practices, and freelance businesses where your reputation is the primary selling point. However, it can limit your options if you eventually want to sell the business or bring on partners. A distinct business name is generally better for companies that aim to grow beyond a single person, as it creates a separate brand identity with its own equity and recognition."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

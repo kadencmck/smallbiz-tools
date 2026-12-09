@@ -43,6 +43,8 @@ export default function InvoiceGenerator() {
   const [notes, setNotes] = useState("");
   const [taxRate, setTaxRate] = useState(0);
 
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
   const [items, setItems] = useState<LineItem[]>([
     { id: "initial", description: "", quantity: 1, rate: 0 },
   ]);
@@ -403,6 +405,92 @@ export default function InvoiceGenerator() {
       />
 
       <AdPlaceholder size="rectangle" />
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Number Invoices Sequentially", text: "Use a consistent numbering system (e.g., INV-2024-001) so you can track payments, spot missing invoices, and keep your books audit-ready." },
+            { title: "Set Clear Payment Terms", text: "Net 15 or Net 30 are standard, but shorter terms improve cash flow. Always state the due date explicitly rather than relying on \"upon receipt.\"" },
+            { title: "Include Late Payment Penalties", text: "A 1.5% monthly late fee clause encourages on-time payment. Mention it on the invoice even if you rarely enforce it." },
+            { title: "Itemize Everything", text: "Break down services and products into individual line items with quantities and rates. This reduces client confusion and disputes." },
+            { title: "Add Your Payment Methods", text: "List all accepted payment options (bank transfer, credit card, PayPal) with account details directly on the invoice to minimize back-and-forth." },
+            { title: "Send Invoices Immediately", text: "Invoice as soon as work is delivered. Delays in sending lead to delays in payment. Same-day invoicing can cut average collection time by 2 weeks." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your business details", desc: "Fill in your company name, address, and contact information. This appears in the \"From\" section of the invoice." },
+            { step: "Add client information", desc: "Enter your client's name, company, and address. Double-check spelling to maintain professionalism." },
+            { step: "Set invoice number and dates", desc: "Assign a unique invoice number, the issue date, and the payment due date based on your agreed terms." },
+            { step: "Add line items", desc: "List each product or service with a description, quantity, and unit price. The tool calculates totals automatically." },
+            { step: "Review and download", desc: "Preview your invoice, verify all amounts, then download as PDF to email or print for your client." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "Is this invoice generator really free?",
+            a: "Yes, this invoice generator is 100% free with no hidden fees, subscriptions, or signup required. You can create unlimited invoices, add line items, set tax rates, and download or print your invoices as PDF directly from your browser. Your data stays in your browser and is never stored on our servers."
+          },
+          {
+            q: "How do I save my invoice as a PDF?",
+            a: "Click the \"Print / Save as PDF\" button at the bottom of the form. In the print dialog that appears, select \"Save as PDF\" as the destination instead of a physical printer. This works in Chrome, Firefox, Safari, and Edge. The PDF will include all your invoice details formatted professionally."
+          },
+          {
+            q: "Can I add my business logo to the invoice?",
+            a: "This free invoice generator focuses on clean, text-based invoices that work universally. For logo support and advanced customization like custom colors and templates, consider upgrading to a full invoicing solution like QuickBooks or FreshBooks, which also handle payment tracking and recurring invoices."
+          },
+          {
+            q: "What information should I include on an invoice?",
+            a: "A professional invoice should include your business name and contact information, the client's name and address, a unique invoice number, the invoice date and payment due date, an itemized list of services or products with quantities and rates, applicable taxes, the total amount due, and payment terms or notes."
+          },
+          {
+            q: "How should I number my invoices?",
+            a: "Invoice numbers should be unique and sequential to maintain organized records. Common formats include simple sequential numbers (INV-001, INV-002), date-based numbers (2024-001), or client-based prefixes (ACME-001). Consistent numbering helps with bookkeeping, tax filing, and resolving any payment disputes."
+          },
+          {
+            q: "What payment terms should I put on my invoice?",
+            a: "Common payment terms include Net 30 (payment due within 30 days), Net 15, or Due on Receipt. You can specify these in the Notes field. Many small businesses also include accepted payment methods, late payment penalties, and early payment discounts to encourage prompt payment from clients."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

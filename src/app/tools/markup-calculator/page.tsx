@@ -19,6 +19,7 @@ function formatPercent(n: number) {
 type CalcMode = "markup" | "sellingPrice";
 
 export default function MarkupCalculator() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [cost, setCost] = useState<number>(0);
   const [markupPercent, setMarkupPercent] = useState<number>(0);
   const [sellingPrice, setSellingPrice] = useState<number>(0);
@@ -288,6 +289,90 @@ export default function MarkupCalculator() {
           </div>
         </div>
       </div>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Don't Confuse Markup with Margin", text: "A 50% markup means you add half the cost to the price (cost $100 = price $150). A 50% margin means half the price is profit (price $200 = cost $100). They sound similar but produce very different prices." },
+            { title: "Account for All Costs", text: "Include shipping, packaging, storage, and transaction fees in your cost basis before applying markup. Missing hidden costs is the most common reason small businesses underprice." },
+            { title: "Research Industry Standards", text: "Retail clothing typically uses 100-300% markup, food service 200-400%, and electronics 5-30%. Know your industry's norms before setting prices." },
+            { title: "Use Keystone Pricing as a Starting Point", text: "Keystone pricing (100% markup, or 2x cost) is a classic retail baseline. Adjust up for luxury or niche products, down for commoditized or high-volume items." },
+            { title: "Adjust Markup by Product Category", text: "Not every product needs the same markup. High-demand staples can carry lower markups while specialty or impulse items can support higher ones." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your cost price", desc: "Input what you pay for the product or service, including all direct costs like materials, labor, and shipping." },
+            { step: "Set your desired markup percentage", desc: "Enter the markup percentage you want to apply. The tool will calculate the selling price instantly." },
+            { step: "Or enter your selling price", desc: "If you already know your target price, enter it and the tool will calculate the markup percentage and profit for you." },
+            { step: "Compare markup vs. margin", desc: "Review both the markup percentage and profit margin side by side so you understand your true profitability." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "What is markup and how is it calculated?",
+            a: "Markup is the percentage added to the cost of a product to determine its selling price. It is calculated by dividing the profit (selling price minus cost) by the cost, then multiplying by 100. For example, if a product costs $20 and you sell it for $30, the markup is ($30 - $20) / $20 x 100 = 50%."
+          },
+          {
+            q: "What is the difference between markup and profit margin?",
+            a: "Markup is based on cost while profit margin is based on selling price. A 50% markup means you added 50% of the cost as profit, while a 50% margin means half of the selling price is profit. For the same transaction, markup will always be a higher number than margin. For example, a $10 cost sold at $15 has a 50% markup but only a 33.3% margin."
+          },
+          {
+            q: "How do I convert markup to margin?",
+            a: "To convert markup to margin, use the formula: Margin = Markup / (1 + Markup). For example, a 100% markup converts to 100 / (1 + 1) = 50% margin. Conversely, to convert margin to markup: Markup = Margin / (1 - Margin). A 50% margin equals 50 / (1 - 0.50) = 100% markup."
+          },
+          {
+            q: "What is a typical markup for retail businesses?",
+            a: "Retail markups vary widely by industry. Grocery stores typically use 5-25% markup, clothing retailers use 50-100%, jewelry stores can use 100-300%, and restaurants often apply 200-400% markup on food items. The right markup depends on your industry, competition, overhead costs, and desired profit margin."
+          },
+          {
+            q: "How do I determine the right markup for my products?",
+            a: "To determine your ideal markup, start by calculating all your costs including product cost, overhead, and desired profit. Research competitor pricing in your market to ensure your prices are competitive. Factor in your operating expenses, target profit margin, and what customers are willing to pay. Many businesses use keystone pricing (100% markup) as a starting point and adjust from there."
+          },
+          {
+            q: "Can I use this calculator for service-based pricing?",
+            a: "Yes, this markup calculator works for both products and services. For services, your \"cost\" would include direct labor costs, materials, and a portion of overhead allocated to that service. Enter your total cost per unit of service and your desired markup percentage to calculate the appropriate selling price and profit margin."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

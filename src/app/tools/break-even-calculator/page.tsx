@@ -24,6 +24,7 @@ function formatPercent(n: number) {
 }
 
 export default function BreakEvenCalculator() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [fixedCosts, setFixedCosts] = useState<number>(0);
   const [variableCostPerUnit, setVariableCostPerUnit] = useState<number>(0);
   const [sellingPricePerUnit, setSellingPricePerUnit] = useState<number>(0);
@@ -398,6 +399,92 @@ export default function BreakEvenCalculator() {
           </div>
         </div>
       </div>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Include All Fixed Costs", text: "Don't forget rent, insurance, loan payments, salaries, and software subscriptions. Underestimating fixed costs pushes your real break-even point further out." },
+            { title: "Use Weighted Average Pricing", text: "If you sell multiple products, calculate a weighted average selling price and variable cost based on your expected sales mix for a more accurate result." },
+            { title: "Recalculate Quarterly", text: "Costs change over time. Review your break-even analysis at least every quarter so you catch rising supplier costs or rent increases before they hurt margins." },
+            { title: "Build in a Safety Margin", text: "Aim to exceed your break-even point by at least 20-30%. This buffer protects you from unexpected expenses or slow sales months." },
+            { title: "Watch Your Contribution Margin", text: "A higher contribution margin means you break even faster. Focus on reducing variable costs or increasing prices to widen this margin." },
+            { title: "Use It for Pricing Decisions", text: "Before launching a new product, run a break-even analysis at different price points to find the sweet spot between volume and profitability." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your fixed costs", desc: "Add up all monthly or annual costs that stay the same regardless of sales volume: rent, salaries, insurance, loan payments, and subscriptions." },
+            { step: "Enter your variable cost per unit", desc: "Calculate how much it costs to produce or acquire one unit of your product, including materials, packaging, shipping, and transaction fees." },
+            { step: "Enter your selling price per unit", desc: "Use your actual or planned retail price. If you have multiple products, use a weighted average based on expected sales mix." },
+            { step: "Review your break-even point", desc: "The calculator shows how many units you need to sell and the revenue required to cover all costs. The chart visualizes where revenue crosses total costs." },
+            { step: "Test different scenarios", desc: "Adjust your inputs to see how price changes, cost reductions, or increased fixed costs affect your break-even point. Use this to make pricing and budgeting decisions." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "What is a break-even point?",
+            a: "The break-even point is the number of units you must sell for your total revenue to equal your total costs, meaning you have zero profit and zero loss. It is calculated by dividing your fixed costs by the contribution margin per unit (selling price minus variable cost per unit). Knowing your break-even point helps you set realistic sales targets and evaluate whether a business idea is financially viable."
+          },
+          {
+            q: "What are fixed costs vs. variable costs?",
+            a: "Fixed costs remain the same regardless of how many units you sell, such as rent, insurance, salaries, and equipment leases. Variable costs change with each unit produced or sold, including raw materials, packaging, shipping, and direct labor. Understanding the distinction is critical for break-even analysis because only the contribution margin (revenue minus variable costs) goes toward covering fixed costs."
+          },
+          {
+            q: "How do I lower my break-even point?",
+            a: "You can lower your break-even point by reducing fixed costs (negotiating lower rent, cutting unnecessary subscriptions), reducing variable costs per unit (finding cheaper suppliers, improving production efficiency), or increasing your selling price. Each of these strategies increases your contribution margin or reduces the total costs that need to be covered before you become profitable."
+          },
+          {
+            q: "What is contribution margin and why does it matter?",
+            a: "Contribution margin is the amount each unit sale contributes toward covering your fixed costs and generating profit. It is calculated as selling price per unit minus variable cost per unit. A higher contribution margin means you need to sell fewer units to break even. If your contribution margin is negative, you lose money on every sale and can never break even without changing your pricing or cost structure."
+          },
+          {
+            q: "Can I use break-even analysis for a service business?",
+            a: "Yes, break-even analysis works for service businesses too. Your fixed costs would include office rent, software subscriptions, and salaried employees. Your variable cost per unit would be the direct cost of delivering one unit of service, such as hourly contractor pay or materials. The selling price is what you charge per service unit. The calculator will show you how many jobs, hours, or clients you need to cover your costs."
+          },
+          {
+            q: "How is break-even analysis used in a business plan?",
+            a: "Investors and lenders frequently request break-even analysis because it demonstrates that you understand your cost structure and revenue requirements. In a business plan, the break-even point shows the minimum sales volume needed for viability, helps justify your pricing strategy, and provides a benchmark for financial projections. It is one of the most fundamental financial metrics for any startup or new product launch."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

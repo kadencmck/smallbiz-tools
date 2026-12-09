@@ -1,0 +1,50 @@
+name: Weekly Site Audit
+
+on:
+  # Run every Monday at 9am UTC
+  schedule:
+    - cron: '0 9 * * 1'
+  # Also run on every push to main
+  push:
+    branches: [main]
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Run SEO Audit
+        run: npx tsx ops/audit-seo.ts | tee audit-seo-output.txt
+
+      - name: Run Tool Quality Audit
+        run: npx tsx ops/audit-tools.ts | tee audit-tools-output.txt
+
+      - name: Build verification
+        run: npm run build
+
+      - name: Upload audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-results-${{ github.run_number }}
+          path: |
+            audit-seo-output.txt
+            audit-tools-output.txt
+
+      - name: Check for critical issues
+        run: |
+          # Fail the workflow if any tool has SEO score below 60
+          if grep -q "Score: [0-5][0-9]/100" audit-seo-output.txt; then
+            echo "::error::Critical SEO issues found — some pages score below 60"
+            exit 1
+          fi
+          echo "All pages pass minimum SEO threshold"

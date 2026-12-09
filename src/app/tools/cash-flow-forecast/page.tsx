@@ -31,6 +31,7 @@ export default function CashFlowForecast() {
     Array.from({ length: 12 }, () => ({ extraIncome: 0, extraExpense: 0 }))
   );
   const [expandedMonth, setExpandedMonth] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const updateMonth = (index: number, field: keyof MonthData, value: number) => {
     setMonthData((prev) => {
@@ -366,6 +367,96 @@ export default function CashFlowForecast() {
           eliminate waste. Most importantly, review your cash flow forecast monthly and update
           it as conditions change.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Be Conservative With Revenue Estimates", text: "It's better to be pleasantly surprised than caught short. Use your worst-case revenue scenario for planning and treat anything above that as a bonus." },
+            { title: "Account for Payment Delays", text: "If you invoice clients, your cash arrives 30-60 days after the work. Enter revenue in the month you expect to receive payment, not when you send the invoice." },
+            { title: "Flag Seasonal Swings", text: "Use the monthly adjustments to model slow seasons. Retail businesses might see 40% of revenue in Q4, while B2B services often dip in December and August." },
+            { title: "Maintain a 3-Month Cash Reserve", text: "Your forecast should show at least 3 months of expenses in reserve at all times. If the ending balance dips below that, it's time to cut costs or secure a credit line." },
+            { title: "Update Monthly With Actuals", text: "Replace projected numbers with real figures as each month closes. This keeps your remaining forecast accurate and helps you spot trends early." },
+            { title: "Include Tax Payments", text: "Quarterly estimated taxes are a major cash outflow that many small businesses forget. Add them as extra expenses in the months they're due (April, June, September, January)." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your starting balance", desc: "Input how much cash your business has in the bank right now. This is your starting point for the 12-month projection." },
+            { step: "Set your baseline monthly revenue and expenses", desc: "Enter your typical monthly income and recurring expenses. These numbers repeat across all 12 months as your baseline." },
+            { step: "Add monthly adjustments", desc: "Click on any month to add extra income (seasonal bumps, one-time payments) or extra expenses (tax payments, equipment purchases, annual renewals)." },
+            { step: "Review the forecast table", desc: "Watch how your ending balance changes month to month. Red numbers indicate months where you'll be cash-negative and need to plan ahead." },
+            { step: "Adjust and plan", desc: "Experiment with different scenarios. What if revenue drops 20%? What if you delay a large purchase by two months? Use the forecast to make confident decisions." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is a cash flow forecast and why is it important?",
+              a: "A cash flow forecast is a projection of your business's expected cash inflows and outflows over a future period, typically 12 months. It is important because it helps you anticipate when your business might run short on cash, giving you time to arrange financing, adjust spending, or accelerate collections. Even profitable businesses can fail if they run out of cash at the wrong time."
+            },
+            {
+              q: "What is the difference between cash flow and profit?",
+              a: "Profit is the difference between revenue earned and expenses incurred over a period, calculated on an accrual basis. Cash flow tracks the actual movement of money in and out of your bank account. You can be profitable on paper but cash-poor if customers pay late while your bills are due now. Cash flow focuses on timing, which is why it is critical for day-to-day business survival."
+            },
+            {
+              q: "What is cash runway and how do I calculate it?",
+              a: "Cash runway is the number of months your business can continue operating before running out of cash at its current burn rate. Calculate it by dividing your current cash balance by your monthly net cash burn (expenses minus revenue). For example, if you have $30,000 in the bank and burn $5,000 more than you earn each month, your runway is six months. Most advisors recommend maintaining at least three to six months of runway."
+            },
+            {
+              q: "How do I improve my business cash flow?",
+              a: "Start by invoicing promptly and following up on overdue payments. Negotiate longer payment terms with suppliers while shortening terms for your customers. Offer early payment discounts to incentivize faster customer payments. Reduce unnecessary subscriptions and recurring costs. Build a cash reserve during strong months to cover lean periods. Consider a business line of credit as a safety net before you actually need it."
+            },
+            {
+              q: "How often should I update my cash flow forecast?",
+              a: "Review and update your cash flow forecast at least monthly, and more frequently during periods of rapid growth or financial stress. Update it whenever you sign a large contract, lose a major client, or plan a significant purchase. The forecast is only useful if it reflects your current situation. Many successful business owners review their cash position weekly and update the forecast as conditions change."
+            },
+            {
+              q: "What are common cash flow mistakes small businesses make?",
+              a: "The most common mistakes include failing to separate profit from cash flow, not accounting for seasonal revenue fluctuations, underestimating tax obligations and setting aside too little for quarterly payments, over-investing in inventory, extending overly generous payment terms to customers, and not maintaining a cash reserve for emergencies. Regular forecasting helps you avoid all of these traps."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

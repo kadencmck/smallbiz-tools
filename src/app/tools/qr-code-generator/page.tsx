@@ -60,6 +60,33 @@ function getQRImageUrl(data: string, size: number, fgColor: string, bgColor: str
   return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(data)}&color=${fg}&bgcolor=${bg}&format=png`;
 }
 
+const qrFaqs = [
+  {
+    q: "Are QR codes free to create and use commercially?",
+    a: "Yes, standard QR codes are an open technology and completely free to generate and use for any purpose, including commercial use. There are no licensing fees or royalties involved. This generator creates standard QR codes that work with every smartphone camera and QR scanning app worldwide.",
+  },
+  {
+    q: "What is the best size for a printed QR code?",
+    a: "The minimum recommended print size for a QR code is about 1 inch by 1 inch (2.5 cm x 2.5 cm) for close-range scanning like business cards. For posters or signage meant to be scanned from a distance, increase the size proportionally. A good rule of thumb is that the QR code should be at least one-tenth the scanning distance, so a sign meant to be scanned from 10 feet away should have a QR code at least 1 foot wide.",
+  },
+  {
+    q: "Can I customize the colors of my QR code?",
+    a: "Yes, you can change both the foreground and background colors of your QR code using this generator. However, always maintain high contrast between the two colors for reliable scanning. Dark foreground on a light background works best. Avoid using similar shades or low-contrast combinations, as they can make the code unreadable by some scanners.",
+  },
+  {
+    q: "Do QR codes expire or stop working?",
+    a: "Static QR codes like the ones created by this generator never expire. They encode data directly into the code pattern, so they will work indefinitely as long as the linked content (such as a URL) remains active. Dynamic QR codes from paid services can be deactivated, but static QR codes are permanent by nature.",
+  },
+  {
+    q: "What type of QR code should I use for my business?",
+    a: "The best QR code type depends on your use case. URL codes are ideal for linking to websites, menus, or landing pages. WiFi codes are perfect for retail stores, restaurants, and offices that offer guest internet access. vCard codes work great on business cards for instant contact sharing. Email and phone codes are useful for customer support or quick-response marketing materials.",
+  },
+  {
+    q: "How do I track how many times my QR code is scanned?",
+    a: "Static QR codes do not have built-in tracking. To track scans, link your QR code to a URL that includes UTM parameters (such as utm_source=qr_code) and monitor the traffic in Google Analytics. Alternatively, use a URL shortener like Bitly that provides click analytics before encoding the shortened URL into your QR code.",
+  },
+];
+
 export default function QRCodeGenerator() {
   const [qrType, setQrType] = useState<QRType>("url");
   const [fields, setFields] = useState<Record<string, string>>({ url: "https://example.com" });
@@ -67,6 +94,7 @@ export default function QRCodeGenerator() {
   const [fgColor, setFgColor] = useState("#000000");
   const [bgColor, setBgColor] = useState("#ffffff");
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
   const updateField = useCallback((key: string, value: string) => {
@@ -393,6 +421,49 @@ export default function QRCodeGenerator() {
         <p className="text-[var(--muted)] mb-4">
           Ensure adequate contrast between the foreground and background colors for reliable scanning. Black on white provides the best scan reliability, but custom colors work well as long as there is sufficient contrast. Always test your QR code with multiple devices before printing. Include a brief call-to-action near the code telling people what they will get when they scan it. Make sure the linked content is mobile-friendly since all scans will come from smartphones.
         </p>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Choose the QR code type", desc: "Select from URL, text, email, phone, WiFi, or vCard depending on what you want the QR code to do when scanned." },
+            { step: "Enter your content", desc: "Fill in the relevant fields for your chosen type. For URLs, paste your web address. For WiFi, enter your network name and password." },
+            { step: "Customize size and colors", desc: "Pick from small (200px), medium (300px), or large (500px) output size. Adjust foreground and background colors while maintaining high contrast." },
+            { step: "Test the QR code", desc: "Open your phone camera and scan the QR code preview to verify it works correctly before downloading or printing." },
+            { step: "Download and use", desc: "Click 'Download PNG' to save the image file. Use it on business cards, flyers, menus, signage, or any printed material. You can also copy the direct URL to embed it online." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {qrFaqs.map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--surface)] transition-colors"
+              >
+                <span className="font-medium text-sm pr-4">{faq.q}</span>
+                <span className="text-[var(--muted)] flex-shrink-0">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)]">{faq.a}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

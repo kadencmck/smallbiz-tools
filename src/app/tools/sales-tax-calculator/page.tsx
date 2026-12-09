@@ -67,6 +67,7 @@ function formatCurrency(n: number) {
 }
 
 export default function SalesTaxCalculator() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [price, setPrice] = useState<string>("");
   const [taxRate, setTaxRate] = useState<string>("");
   const [selectedState, setSelectedState] = useState<string>("");
@@ -296,6 +297,90 @@ export default function SalesTaxCalculator() {
           </div>
         </div>
       </div>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Use the Destination Tax Rate", text: "Most states use destination-based sourcing, meaning you charge the tax rate where your customer is located, not where your business is. Verify your state's rules." },
+            { title: "Check for Tax Holidays", text: "Many states offer sales tax holidays (often back-to-school or hurricane prep). During these periods certain items are tax-exempt. Plan promotions around them." },
+            { title: "Know What's Exempt", text: "Groceries, clothing, and prescription drugs are exempt in many states. SaaS and digital goods vary widely by state. Don't assume anything is taxable or exempt without checking." },
+            { title: "Register Before You Collect", text: "You need a sales tax permit before collecting tax. Collecting without a permit is illegal in most states and can result in penalties." },
+            { title: "Track Nexus Carefully", text: "If you sell online and exceed a state's economic nexus threshold (often $100K in sales or 200 transactions), you must collect and remit tax in that state." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter the item price", desc: "Type in the pre-tax price of the item or service you are purchasing or selling." },
+            { step: "Enter the tax rate", desc: "Input your local sales tax rate as a percentage. Include state, county, and city rates combined if applicable." },
+            { step: "View the breakdown", desc: "The tool instantly shows the tax amount and the total price including tax. Use this for receipts, invoices, or price tags." },
+            { step: "Reverse-calculate if needed", desc: "If you know the total price with tax included, use the reverse calculator to find the original pre-tax amount." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "How do I calculate sales tax on a purchase?",
+            a: "To calculate sales tax, multiply the pre-tax price by the tax rate expressed as a decimal. For example, if an item costs $50 and the sales tax rate is 8%, the tax is $50 x 0.08 = $4.00, making the total $54.00. This calculator handles both adding tax to a price and extracting tax from a tax-inclusive total automatically."
+          },
+          {
+            q: "Which US states have no sales tax?",
+            a: "Five states have no state-level sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon. However, Alaska allows local municipalities to impose their own sales taxes, so some Alaska residents do pay sales tax. These states fund their budgets through other means like higher income taxes or property taxes."
+          },
+          {
+            q: "What is the difference between tax-exclusive and tax-inclusive pricing?",
+            a: "Tax-exclusive pricing shows the price before tax, with tax added at checkout, which is the standard in the United States. Tax-inclusive pricing means the displayed price already includes tax, which is common in Europe and many other countries. When extracting tax from an inclusive price, you divide by (1 + tax rate) rather than simply subtracting the tax percentage."
+          },
+          {
+            q: "Do I need to charge sales tax for online sales?",
+            a: "Since the 2018 Supreme Court ruling in South Dakota v. Wayfair, states can require online sellers to collect sales tax even without a physical presence in the state, based on economic nexus thresholds. Most states set these thresholds at $100,000 in sales or 200 transactions per year. You should track your sales by state and register to collect tax wherever you meet the threshold."
+          },
+          {
+            q: "What items are exempt from sales tax?",
+            a: "Sales tax exemptions vary significantly by state. Common exemptions include groceries (exempt in about 30 states), prescription medications, clothing (in some states like Pennsylvania and New Jersey), and certain medical devices. Many states also offer sales tax holidays, typically before the school year, when certain items can be purchased tax-free."
+          },
+          {
+            q: "How do combined state and local tax rates work?",
+            a: "Your total sales tax rate is the sum of the state rate plus any county, city, and special district taxes. For example, in Los Angeles, California, the combined rate is about 9.5%, which includes the 7.25% state rate plus local additions. This calculator uses state-level rates, but your actual rate may be higher depending on your specific locality."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

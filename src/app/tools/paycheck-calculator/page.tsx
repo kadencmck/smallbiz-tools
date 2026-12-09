@@ -68,6 +68,7 @@ export default function PaycheckCalculator() {
   const [filingStatus, setFilingStatus] = useState("single");
   const [allowances, setAllowances] = useState<number>(0);
   const [stateTaxRate, setStateTaxRate] = useState<number>(5);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const periodsPerYear = payPeriodsPerYear[payFrequency] || 26;
   const annualGross = grossPay * periodsPerYear;
@@ -358,6 +359,96 @@ export default function PaycheckCalculator() {
         <p className="text-[var(--muted)] mb-4">
           State income tax rates vary widely across the United States. Some states like Texas, Florida, Washington, and Nevada have no state income tax, while others like California and New York have rates exceeding 10%. This calculator uses a flat percentage for simplicity. Check your state&apos;s tax authority for exact rates and brackets that apply to your situation.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Check Your W-4 Allowances", text: "If you're getting large tax refunds, you're giving the government an interest-free loan. Increase your allowances on your W-4 to take home more each paycheck and invest the difference." },
+            { title: "Max Out Your 401(k) Match", text: "If your employer matches 401(k) contributions, contribute at least enough to get the full match. It's literally free money -- a 100% instant return on your contribution up to the match limit." },
+            { title: "Know Your Marginal vs. Effective Rate", text: "Your marginal tax rate (the rate on your last dollar earned) is higher than your effective rate (the average across all dollars). Don't let the marginal rate scare you away from earning more." },
+            { title: "Pre-Tax Deductions Save More Than You Think", text: "Contributing to a 401(k) or HSA reduces your taxable income. A $500/month pre-tax 401(k) contribution might only reduce your take-home pay by $350 after tax savings." },
+            { title: "Compare Biweekly vs. Semi-Monthly", text: "Biweekly pay (26 checks/year) gives you two extra paychecks vs. semi-monthly (24 checks/year). That difference matters for budgeting -- especially for rent and mortgage payments." },
+            { title: "Account for State-Specific Rules", text: "Some states have no income tax (TX, FL, WA, NV, TN, WY, SD, NH, AK). Others have flat rates, while states like California have rates exceeding 13% for high earners." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your gross pay and frequency", desc: "Input your gross (before-tax) pay amount and select how often you're paid: weekly, biweekly, semi-monthly, or monthly." },
+            { step: "Select your filing status", desc: "Choose single or married filing jointly. This determines which federal tax brackets apply and affects your standard deduction amount." },
+            { step: "Set your allowances and state tax rate", desc: "Enter the number of allowances from your W-4 and your state income tax rate. If your state has no income tax, leave the state rate at 0%." },
+            { step: "Review your paycheck breakdown", desc: "The calculator shows federal tax, state tax, Social Security (6.2%), and Medicare (1.45%) deductions so you can see exactly where your gross pay goes." },
+            { step: "Use the annual summary for planning", desc: "Check the annual totals to see your projected yearly take-home pay. Use this for budgeting, comparing job offers, or planning major financial decisions." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is the difference between gross pay and net pay?",
+              a: "Gross pay is your total earnings before any deductions, while net pay (also called take-home pay) is what you actually receive after federal taxes, state taxes, Social Security, Medicare, and any other withholdings are subtracted. Your net pay is typically 25-35% less than your gross pay, depending on your tax bracket, filing status, and state of residence."
+            },
+            {
+              q: "How much of my paycheck goes to taxes?",
+              a: "The total tax burden on your paycheck typically ranges from 20% to 40% of gross pay, depending on your income level and state. Federal income tax uses progressive brackets (10-37%), Social Security takes 6.2% up to the wage base limit, Medicare takes 1.45%, and state income tax varies from 0% in states like Texas and Florida up to over 13% in California. This calculator breaks down each deduction so you can see exactly where your money goes."
+            },
+            {
+              q: "Which states have no income tax?",
+              a: "Nine states have no state income tax: Alaska, Florida, Nevada, New Hampshire (dividends and interest only), South Dakota, Tennessee, Texas, Washington, and Wyoming. Living in one of these states can significantly increase your take-home pay. Enter 0% for the state tax rate in this calculator if you live in a no-income-tax state."
+            },
+            {
+              q: "What are FICA taxes and why are they deducted?",
+              a: "FICA stands for the Federal Insurance Contributions Act and includes two taxes: Social Security (6.2% of gross pay up to $168,600 in 2024) and Medicare (1.45% with no cap). These taxes fund retirement benefits and healthcare for seniors and disabled individuals. Your employer matches your FICA contribution, so the total rate is actually 15.3% split equally between you and your employer."
+            },
+            {
+              q: "How do allowances affect my paycheck?",
+              a: "Allowances (now called withholding adjustments on the W-4 form) reduce the amount of federal income tax withheld from each paycheck. Each allowance reduces your taxable income by a set amount, resulting in a higher take-home pay per period. Claiming more allowances means less tax withheld but could result in owing money at tax time, while fewer allowances mean more withholding but potentially a larger refund."
+            },
+            {
+              q: "How do I calculate my annual salary from a biweekly paycheck?",
+              a: "To convert a biweekly paycheck to an annual salary, multiply your gross pay by 26 (the number of biweekly pay periods in a year). For weekly pay, multiply by 52. For semi-monthly pay, multiply by 24. For monthly pay, multiply by 12. This calculator automatically shows your annual summary based on your selected pay frequency so you can see the full yearly picture."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

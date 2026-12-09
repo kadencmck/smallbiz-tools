@@ -14,6 +14,7 @@ export default function OfferLetterGenerator() {
   const [benefitsSummary, setBenefitsSummary] = useState("");
   const [copied, setCopied] = useState(false);
   const [todayDate, setTodayDate] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     setTodayDate(new Date().toLocaleDateString("en-US", {
@@ -288,6 +289,92 @@ export default function OfferLetterGenerator() {
           fast when you find the right candidate. Customize it with your specific
           details and have a polished document ready in minutes.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Send the Offer Quickly", text: "Top candidates often have multiple offers. Sending your offer letter within 24 hours of a verbal offer significantly reduces the chance they accept elsewhere." },
+            { title: "Be Specific About Compensation", text: "State the exact salary, pay frequency, and start date. Vague terms like \"competitive salary\" create uncertainty and weaken the offer." },
+            { title: "Include At-Will Language", text: "In most US states, include a clear at-will employment statement to protect both parties. This should not be buried in fine print." },
+            { title: "List Benefits Highlights", text: "Mention health insurance, PTO, 401(k), and any standout perks. Candidates evaluate the total compensation package, not just base pay." },
+            { title: "Set a Response Deadline", text: "Give candidates 3-5 business days to respond. This creates appropriate urgency without being pressuring and helps you plan if they decline." },
+            { title: "Distinguish Offer from Contract", text: "An offer letter is not an employment contract. Keep it brief and welcoming. Save detailed terms, non-competes, and IP agreements for separate documents." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter company details", desc: "Fill in your company name, address, and the hiring manager's name and title who will sign the letter." },
+            { step: "Add candidate information", desc: "Enter the candidate's full legal name and the position title being offered." },
+            { step: "Specify compensation details", desc: "Input the salary or hourly rate, pay schedule, start date, and employment type (full-time, part-time, contract)." },
+            { step: "Include benefits and conditions", desc: "Add key benefits, any contingencies (background check, drug test), and the response deadline for the offer." },
+            { step: "Generate and send", desc: "Review the generated letter, download as PDF, and email it to your candidate. Follow up with a phone call to walk them through it." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What should be included in an offer letter?",
+              a: "A complete offer letter should include the job title, start date, compensation details (salary, bonuses, equity), employment type (full-time, part-time, or contract), reporting structure, a summary of benefits, and any contingencies such as background checks. It should also include an at-will employment disclaimer if applicable and a deadline for the candidate to accept."
+            },
+            {
+              q: "Is an offer letter legally binding?",
+              a: "In most cases, an offer letter is not a legally binding employment contract. It is a formal summary of the terms being offered and serves as a starting point for the employment relationship. However, specific promises made in an offer letter could be enforceable depending on your jurisdiction. To minimize legal risk, include at-will language and avoid guarantees about employment duration."
+            },
+            {
+              q: "What is the difference between an offer letter and an employment contract?",
+              a: "An offer letter is a shorter, less formal document that outlines the basic terms of employment such as salary, title, and start date. An employment contract is a detailed legal agreement that may include non-compete clauses, intellectual property provisions, termination conditions, and severance terms. Most at-will positions use offer letters, while executive or specialized roles often require full employment contracts."
+            },
+            {
+              q: "How quickly should I send an offer letter after the interview?",
+              a: "Best practice is to send an offer letter within 1 to 3 business days after making the hiring decision. Top candidates are often considering multiple opportunities, and delays can result in losing them to a competitor. A prompt offer letter demonstrates your organization's efficiency and genuine interest in the candidate."
+            },
+            {
+              q: "Can a candidate negotiate after receiving an offer letter?",
+              a: "Yes, negotiation is a normal and expected part of the hiring process. Candidates commonly negotiate salary, start date, remote work arrangements, and benefits. Be prepared to discuss these items and have a clear understanding of your flexibility before sending the offer. A well-structured offer letter provides a solid foundation for productive negotiations."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

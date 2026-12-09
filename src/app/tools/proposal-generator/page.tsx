@@ -29,6 +29,7 @@ export default function ProposalGenerator() {
   ]);
   const [copied, setCopied] = useState(false);
   const [todayDate, setTodayDate] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     const today = new Date();
@@ -442,6 +443,96 @@ export default function ProposalGenerator() {
           possible. Set a clear expiration date to create urgency. And always follow up within a
           few days if you have not heard back. These small steps dramatically increase your close rate.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Lead with the Client's Problem", text: "Start by restating the client's pain point in their own words. This shows you listened and immediately makes the proposal feel personalized rather than templated." },
+            { title: "Offer Tiered Pricing", text: "Provide 3 options (basic, standard, premium). Most clients pick the middle tier, which should be your ideal engagement. This also anchors the conversation away from \"yes or no\" to \"which one.\"" },
+            { title: "Include a Timeline with Milestones", text: "Break the project into phases with specific deliverables and dates. This builds confidence that you have a plan and gives clients checkpoints to evaluate progress." },
+            { title: "Add Social Proof", text: "Include 1-2 brief case studies or testimonials from similar clients. Specific results (\"increased revenue 34%\") are far more persuasive than generic praise." },
+            { title: "Set a Proposal Expiration Date", text: "Give proposals a 14-30 day validity window. This creates urgency, prevents clients from sitting on proposals indefinitely, and protects you from cost changes." },
+            { title: "Make Acceptance Easy", text: "Include a clear next step: a signature line, a link to schedule a kickoff call, or a payment link. Every extra step between reading and signing reduces conversion." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your business information", desc: "Add your company name, contact details, and branding. This appears on the proposal header for a professional look." },
+            { step: "Add client details", desc: "Enter the prospective client's name, company, and the project or engagement title." },
+            { step: "Describe the scope of work", desc: "Outline what you will deliver, the approach you will take, and any assumptions or exclusions. Be specific to prevent scope creep later." },
+            { step: "Set pricing and timeline", desc: "Add your pricing (fixed, hourly, or tiered), payment schedule, and project milestones with estimated dates." },
+            { step: "Review and send", desc: "Preview the proposal, download as PDF, and send it to your client. Follow up within 2-3 days if you haven't heard back." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What should I include in a business proposal?",
+              a: "A strong business proposal should include an executive summary, a detailed scope of work describing what you will deliver, a clear timeline with milestones, an itemized pricing breakdown, payment terms, and terms and conditions. Including a client signature block adds professionalism and makes it easy for the client to accept your proposal on the spot."
+            },
+            {
+              q: "How long should a business proposal be?",
+              a: "Most small business proposals should be two to five pages long. The length depends on the complexity of the project. For straightforward services, a concise one-to-two page proposal works well. Larger projects with multiple phases, detailed specifications, or government contracts may require longer documents with appendices and supporting materials."
+            },
+            {
+              q: "What is the difference between a proposal and an invoice?",
+              a: "A proposal is sent before work begins to outline what you will do, how long it will take, and how much it will cost. An invoice is sent after work is completed (or at agreed milestones) to request payment for services rendered. Think of a proposal as a plan and an invoice as a bill. Many businesses convert accepted proposals directly into invoices."
+            },
+            {
+              q: "How do I set pricing for my proposal?",
+              a: "Start by calculating your costs including labor, materials, overhead, and desired profit margin. Research what competitors charge for similar work. Consider using value-based pricing where you price based on the value delivered to the client rather than just your time. Always itemize your pricing so clients can see exactly what they are paying for and understand the value of each component."
+            },
+            {
+              q: "Should I include terms and conditions in my proposal?",
+              a: "Yes, including terms and conditions protects both you and your client. Key terms to include are payment schedule and due dates, revision policy and limits, intellectual property ownership, cancellation or termination clauses, and liability limitations. Having clear terms upfront prevents misunderstandings and disputes later in the project."
+            },
+            {
+              q: "How do I follow up on a proposal I sent?",
+              a: "Follow up within three to five business days if you have not heard back. Send a brief, polite email referencing the proposal and asking if they have any questions. If there is still no response after a week, try a phone call. Setting an expiration date on your proposal (typically 30 days) creates natural urgency and gives you a reason to follow up before it expires."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

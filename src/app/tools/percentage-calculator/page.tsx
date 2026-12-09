@@ -40,6 +40,7 @@ export default function PercentageCalculator() {
   const [mode, setMode] = useState<Mode>("percent_of");
   const [valA, setValA] = useState<string>("");
   const [valB, setValB] = useState<string>("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const a = parseFloat(valA);
   const b = parseFloat(valB);
@@ -293,6 +294,88 @@ export default function PercentageCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Percentage Change Has Direction", text: "A 50% increase from 100 is 150, but a 50% decrease from 150 is only 75. Percentage changes are not symmetrical -- a drop and recovery of the same percentage don't return to the original value." },
+            { title: "Use the Right Mode for the Right Question", text: "\"What is 15% of 200?\" and \"30 is what percent of 200?\" are different calculations. Make sure you're in the correct mode before interpreting results." },
+            { title: "Convert Fractions to Percentages Mentally", text: "Knowing common conversions saves time: 1/4 = 25%, 1/3 = 33.3%, 1/5 = 20%, 1/8 = 12.5%, 3/4 = 75%. These come up constantly in business and everyday math." },
+            { title: "Watch Out for Percentage Points vs. Percent", text: "An interest rate going from 5% to 7% is a 2 percentage point increase, but a 40% increase in relative terms. The distinction matters in finance and negotiations." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Select the calculation mode", desc: "Choose from four modes: X% of Y, X is what % of Y, percentage change between two values, or X is Y% of what number. Pick the one that matches your question." },
+            { step: "Enter your values", desc: "Input the two numbers for your calculation. The input labels change based on the selected mode so you always know what goes where." },
+            { step: "Read the result instantly", desc: "The answer appears as you type -- no need to click a calculate button. The result includes the full formula so you can verify the math." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How do I calculate a percentage of a number?",
+              a: "To find a percentage of a number, convert the percentage to a decimal by dividing by 100, then multiply by the number. For example, to find 25% of 200, calculate 0.25 times 200, which equals 50. This is the most common percentage calculation used for discounts, tips, taxes, and interest payments in everyday life and business."
+            },
+            {
+              q: "How do I calculate percentage change between two numbers?",
+              a: "Percentage change is calculated with the formula: ((New Value - Original Value) / |Original Value|) times 100. A positive result indicates an increase, while a negative result indicates a decrease. For example, if sales went from $100,000 to $125,000, the percentage change is ((125,000 - 100,000) / 100,000) times 100 = 25% increase."
+            },
+            {
+              q: "What is the difference between percentage change and percentage difference?",
+              a: "Percentage change measures how much a value increased or decreased relative to its original amount and has a direction (positive or negative). Percentage difference compares two values without implying that one came before the other, using the average of both values as the denominator. Use percentage change when tracking values over time, and percentage difference when comparing two independent values."
+            },
+            {
+              q: "How do I find what percentage one number is of another?",
+              a: "Divide the part by the whole and multiply by 100. For example, if 30 students out of 120 passed an exam, the percentage is (30 / 120) times 100 = 25%. This calculation is essential for understanding proportions in business contexts like conversion rates, market share, profit margins, and test scores."
+            },
+            {
+              q: "How do I reverse-calculate a percentage to find the original number?",
+              a: "If you know that a value is a certain percentage of an unknown number, divide the value by the percentage expressed as a decimal. For example, if $50 is 20% of the original price, divide 50 by 0.20 to get $250. This reverse calculation is useful for finding original prices before discounts, calculating base salaries from bonus percentages, or determining total amounts from partial figures."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -166,6 +166,29 @@ function generateBios(
   return results;
 }
 
+const bioFaqs = [
+  {
+    q: "What should I include in my social media bio?",
+    a: "An effective social media bio should include your business name, a clear description of what you do, your unique value proposition, and a call to action. If space allows, add social proof like years in business, customer count, or awards. Always include a link to your website or landing page where visitors can take the next step.",
+  },
+  {
+    q: "How long should my Instagram bio be?",
+    a: "Instagram allows up to 150 characters for your bio. Since this is quite limited, every word needs to count. Use line breaks to improve readability, include relevant keywords for search discoverability, and place your most important information first. Many successful businesses use a combination of short phrases separated by line breaks rather than full sentences.",
+  },
+  {
+    q: "Should I use the same bio on every social media platform?",
+    a: "No, you should tailor your bio for each platform. Each platform has different character limits, audience expectations, and cultures. LinkedIn bios should be professional and credential-focused, Instagram bios should be concise and visual, and Twitter/X bios benefit from personality and wit. Adapt your core message to fit the tone and constraints of each platform.",
+  },
+  {
+    q: "How often should I update my social media bio?",
+    a: "Review and update your bios at least quarterly, or whenever your business offerings, focus areas, or seasonal promotions change. Your bio is often the first thing new visitors see, so keeping it current ensures it accurately represents your business. Update it immediately after any major business changes like new products, rebranding, or location changes.",
+  },
+  {
+    q: "What tone works best for a business social media bio?",
+    a: "The best tone depends on your brand personality and target audience. Professional tones work well for B2B companies, financial services, and healthcare. Casual tones suit lifestyle brands, local businesses, and service providers. Fun or bold tones are great for creative agencies, entertainment, and youth-focused brands. The key is consistency with your overall brand voice.",
+  },
+];
+
 export default function SocialMediaBioGenerator() {
   const [businessName, setBusinessName] = useState("");
   const [industry, setIndustry] = useState("");
@@ -176,6 +199,7 @@ export default function SocialMediaBioGenerator() {
   const [bios, setBios] = useState<BioResult[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [generated, setGenerated] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleGenerate = useCallback(() => {
     const results = generateBios(businessName, industry, offerings, tone, cta, website);
@@ -388,6 +412,69 @@ export default function SocialMediaBioGenerator() {
         <p className="text-[var(--muted)] mb-4">
           Social media platforms have their own search algorithms, and your bio plays a role in how discoverable your profile is. Use industry-relevant keywords naturally in your bio text. On Instagram, your name field is searchable, so include keywords there as well. On LinkedIn, your headline and summary are indexed for search. Keep your bio updated as your offerings evolve, and test different versions to see which drives more profile visits and follows.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Lead with What You Do, Not Who You Are", text: "\"Helping restaurants cut food waste by 30%\" is more compelling than \"CEO at FoodSave Inc.\" Lead with your value proposition, then add your title." },
+            { title: "Include a Clear Call to Action", text: "Tell visitors what to do next: \"Book a free call,\" \"Shop the collection,\" or \"Download the guide.\" A bio without a CTA is a missed conversion opportunity." },
+            { title: "Tailor Each Platform", text: "Your LinkedIn bio should be professional and keyword-rich. Instagram is casual and emoji-friendly. Twitter/X needs to be punchy in 160 characters. Don't copy-paste the same bio everywhere." },
+            { title: "Use Line Breaks Strategically", text: "On Instagram and TikTok, format your bio with line breaks to make it scannable. Each line should communicate one clear idea or credential." },
+            { title: "Add Social Proof", text: "\"Featured in Forbes\" or \"10K+ customers served\" instantly builds credibility. If you have impressive numbers or press mentions, include the strongest one." },
+            { title: "Update Seasonally", text: "Refresh your bio every quarter or when you launch something new. A bio promoting a 2023 product in 2025 signals an inactive business." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Select your platform", desc: "Choose Instagram, LinkedIn, Twitter/X, TikTok, or Facebook. Each platform has different character limits and formatting conventions." },
+            { step: "Enter your business details", desc: "Provide your business name, industry, what you sell or do, and your target audience. The more specific, the better the generated bio." },
+            { step: "Add your unique selling point", desc: "What makes you different? Enter your key differentiator, a notable achievement, or social proof that sets you apart from competitors." },
+            { step: "Choose your tone", desc: "Select professional, casual, witty, or bold. Match the tone to your brand voice and the platform's culture." },
+            { step: "Generate and refine", desc: "Review the generated options, pick your favorite, and customize it further. Test it on your profile and track whether profile visits increase." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {bioFaqs.map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--surface)] transition-colors"
+              >
+                <span className="font-medium text-sm pr-4">{faq.q}</span>
+                <span className="text-[var(--muted)] flex-shrink-0">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)]">{faq.a}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

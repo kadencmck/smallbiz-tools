@@ -18,6 +18,7 @@ function formatPercent(n: number) {
 }
 
 export default function ProfitMarginCalculator() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [revenue, setRevenue] = useState<number>(0);
   const [cogs, setCogs] = useState<number>(0);
   const [operatingExpenses, setOperatingExpenses] = useState<number>(0);
@@ -263,6 +264,90 @@ export default function ProfitMarginCalculator() {
           </div>
         </div>
       </div>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Track Gross and Net Margin Separately", text: "Gross margin shows product profitability before overhead. Net margin shows what you actually keep. A healthy gross margin with a poor net margin means your operating costs are too high." },
+            { title: "Benchmark Against Your Industry", text: "A 5% net margin is excellent for grocery stores but poor for software companies. Compare your margins to industry averages rather than arbitrary targets." },
+            { title: "Watch for Margin Erosion Over Time", text: "Calculate margins monthly, not just annually. Slowly rising supplier costs or increasing discounts can erode margins without you noticing until it's too late." },
+            { title: "Factor in All Variable Costs", text: "Don't forget payment processing fees (2-3%), shipping, returns, and packaging. These \"small\" costs can eat 5-10% of revenue in e-commerce." },
+            { title: "Use Margin to Set Minimum Prices", text: "Calculate the lowest price you can charge while maintaining your target margin. This gives you a floor for negotiations and promotions." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your revenue", desc: "Input your total sales revenue for the period you want to analyze, whether a single product sale or your monthly total." },
+            { step: "Enter your costs", desc: "Add the cost of goods sold (COGS) or total expenses depending on whether you're calculating gross or net margin." },
+            { step: "Read your margin percentage", desc: "The tool calculates your profit margin as a percentage. Above 20% is strong for most small businesses; above 50% is excellent." },
+            { step: "Experiment with scenarios", desc: "Try different revenue and cost combinations to see how price changes or cost reductions would impact your profitability." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "What is a good profit margin for a small business?",
+            a: "A good net profit margin varies by industry, but most small businesses aim for 7-10% net profit margin. Retail businesses typically see 2-5%, while service-based businesses can achieve 15-20% or higher. Gross margins are higher, often 30-50% for product businesses. The key is to benchmark against your specific industry rather than a universal standard."
+          },
+          {
+            q: "What is the difference between gross margin and net margin?",
+            a: "Gross margin measures the percentage of revenue remaining after subtracting only the direct cost of goods sold (COGS), while net margin accounts for all expenses including operating costs, taxes, interest, and depreciation. Gross margin shows how efficiently you produce or source products, while net margin reveals your true bottom-line profitability after every expense."
+          },
+          {
+            q: "How do I calculate profit margin from cost and selling price?",
+            a: "To calculate profit margin, subtract your total costs from your revenue, then divide that number by revenue and multiply by 100. For example, if you sell a product for $100 and it costs $60 to make, your profit margin is ($100 - $60) / $100 x 100 = 40%. This calculator handles the math automatically for gross, operating, and net margins."
+          },
+          {
+            q: "What is the difference between markup and margin?",
+            a: "Markup is calculated as a percentage of cost, while margin is calculated as a percentage of selling price. A 50% markup on a $10 item means you sell it for $15, but that same $5 profit represents only a 33.3% margin. Markup is always a larger number than margin for the same transaction, which is a common source of confusion in pricing."
+          },
+          {
+            q: "How can I improve my profit margin?",
+            a: "You can improve profit margins by increasing prices, reducing cost of goods sold through better supplier negotiations or bulk purchasing, cutting operating expenses like rent or unnecessary subscriptions, improving operational efficiency, and focusing on higher-margin products or services. Even small percentage improvements in margin can significantly impact your bottom line over time."
+          },
+          {
+            q: "Why is my gross margin high but net margin low?",
+            a: "A high gross margin with a low net margin indicates that your operating expenses, taxes, or other overhead costs are consuming most of your gross profit. This is common in businesses with high rent, large payroll, significant marketing spend, or heavy debt servicing. Review your operating expenses line by line to identify areas where you can reduce overhead without hurting revenue."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

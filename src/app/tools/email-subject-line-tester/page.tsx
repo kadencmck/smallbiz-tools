@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const POWER_WORDS = [
   "free","new","proven","secret","you","instantly","guaranteed","discover",
@@ -252,6 +253,8 @@ function ScoreRow({ label, score, tip }: { label: string; score: number; tip: st
 export default function EmailSubjectLineTester() {
   const [input, setInput] = useState("");
   const [results, setResults] = useState<SubjectAnalysis[]>([]);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copiedResults, setCopiedResults] = useState(false);
 
   function handleAnalyze() {
     const trimmed = input.trim();
@@ -271,6 +274,17 @@ export default function EmailSubjectLineTester() {
   function handleClear() {
     setResults([]);
   }
+
+  const handleCopyResults = useCallback(() => {
+    if (results.length === 0) return;
+    const text = results.map((r) =>
+      `"${r.subject}" — Score: ${r.totalScore}/100 (${getOverallLabel(r.totalScore)})\n  Length: ${r.charCount} chars, ${r.wordCount} words | Power Words: ${r.powerScore}/100 | Spam Risk: ${r.spamScore}/100`
+    ).join("\n\n");
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedResults(true);
+      setTimeout(() => setCopiedResults(false), 2000);
+    });
+  }, [results]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -317,12 +331,20 @@ export default function EmailSubjectLineTester() {
             <h2 className="text-lg font-semibold">
               Results ({results.length} tested)
             </h2>
-            <button
-              onClick={handleClear}
-              className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-            >
-              Clear All
-            </button>
+            <div className="flex gap-3">
+              <button
+                onClick={handleCopyResults}
+                className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+              >
+                {copiedResults ? "Copied!" : "Copy Results"}
+              </button>
+              <button
+                onClick={handleClear}
+                className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+              >
+                Clear All
+              </button>
+            </div>
           </div>
 
           <div className="space-y-6">
@@ -419,6 +441,81 @@ export default function EmailSubjectLineTester() {
           test your subject lines before sending to your full list to ensure
           maximum deliverability and engagement.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "A/B Test Your Subject Lines", text: "Test two or three variations on a small segment of your list before sending to everyone. Even small wording changes can produce 10-20% differences in open rates." },
+            { title: "Front-Load the Most Important Words", text: "Mobile clients truncate after 30-40 characters. Put your key message or value proposition at the beginning so it is always visible." },
+            { title: "Avoid ALL CAPS and Excessive Punctuation", text: "Writing in all capitals or using multiple exclamation marks triggers spam filters and feels aggressive to readers. Use sentence case for best results." },
+            { title: "Create Curiosity Without Clickbait", text: "Phrasing your subject as a question or teasing a benefit works well, but always deliver on the promise inside the email. Misleading subjects destroy trust." },
+            { title: "Segment and Personalize", text: "Personalized subject lines with the recipient's name or company can boost open rates by 26%. Use merge tags from your email platform for easy personalization." },
+            { title: "Test at Different Times", text: "Send time affects open rates as much as subject line quality. Test sending on different days and times to find when your audience is most engaged." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <AffiliateLink
+        href="https://mailchimp.com"
+        label="Recommended: Mailchimp Email Marketing"
+        description="Put your optimized subject lines to work. Mailchimp makes it easy to send email campaigns, A/B test subject lines, and track open rates with a generous free tier for small businesses."
+        sponsored
+      />
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is a good email subject line score?",
+              a: "A score of 70 or above is considered good, while 85+ is excellent. The score is based on multiple factors including character length, power words, personalization, urgency, and spam risk. Focus on improving the lowest-scoring categories first to see the biggest gains in your overall score and open rates."
+            },
+            {
+              q: "How long should an email subject line be?",
+              a: "The ideal email subject line is between 30 and 50 characters, or roughly 5 to 9 words. This length ensures your subject line displays fully on both desktop and mobile email clients. With over 60% of emails opened on mobile devices, keeping subject lines concise is critical to avoid truncation and lost engagement."
+            },
+            {
+              q: "What are power words in email subject lines?",
+              a: "Power words are emotionally compelling words that trigger curiosity, urgency, or excitement in readers. Examples include \"free,\" \"exclusive,\" \"proven,\" \"discover,\" and \"secret.\" Using one or two power words in your subject line can significantly increase open rates by making your email stand out in a crowded inbox."
+            },
+            {
+              q: "How do I avoid spam filters with my subject line?",
+              a: "Avoid common spam trigger phrases like \"buy now,\" \"act now,\" \"100% free,\" and \"click here.\" Also steer clear of excessive capitalization and multiple exclamation marks. Our tester checks your subject line against a database of known spam triggers and flags any that could hurt your deliverability or land your email in junk folders."
+            },
+            {
+              q: "Does personalization really improve email open rates?",
+              a: "Yes, personalized email subject lines can boost open rates by up to 26% according to multiple industry studies. Using merge tags like {FirstName} to include the recipient's name makes the email feel more relevant and personal. Even simple personalization signals to the reader that the email was crafted specifically for them rather than mass-sent."
+            },
+            {
+              q: "Should I use emojis in email subject lines?",
+              a: "Emojis can increase open rates by up to 56% in certain industries, but they should be used sparingly. One or two relevant emojis can help your email stand out in the inbox, but overuse can appear unprofessional or trigger spam filters. Test with and without emojis to see what resonates best with your specific audience."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 let counter = 0;
 function genId() {
@@ -43,6 +44,21 @@ export default function ROICalculator() {
   const [investments, setInvestments] = useState<Investment[]>([
     { id: "inv-default", name: "Investment 1", initialInvestment: 0, finalValue: 0, timePeriodYears: 1 },
   ]);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copiedResults, setCopiedResults] = useState(false);
+
+  const handleCopyResults = useCallback(() => {
+    const lines = investments.map((inv) => {
+      const roi = calcROI(inv.initialInvestment, inv.finalValue);
+      const net = inv.finalValue - inv.initialInvestment;
+      const ann = calcAnnualizedROI(inv.initialInvestment, inv.finalValue, inv.timePeriodYears);
+      return `${inv.name}\n  Initial: ${formatCurrency(inv.initialInvestment)} | Final: ${formatCurrency(inv.finalValue)}\n  ROI: ${formatPercent(roi)} | Annualized: ${formatPercent(ann)} | Net Profit: ${formatCurrency(net)}`;
+    });
+    navigator.clipboard.writeText(lines.join("\n\n")).then(() => {
+      setCopiedResults(true);
+      setTimeout(() => setCopiedResults(false), 2000);
+    });
+  }, [investments]);
 
   function addInvestment() {
     setInvestments((prev) => [
@@ -181,12 +197,20 @@ export default function ROICalculator() {
           })}
         </div>
 
-        <button
-          onClick={addInvestment}
-          className="px-4 py-2 bg-[var(--accent)] text-white rounded hover:bg-[var(--accent-hover)] transition-colors text-sm"
-        >
-          + Add Investment to Compare
-        </button>
+        <div className="flex gap-3">
+          <button
+            onClick={addInvestment}
+            className="px-4 py-2 bg-[var(--accent)] text-white rounded hover:bg-[var(--accent-hover)] transition-colors text-sm"
+          >
+            + Add Investment to Compare
+          </button>
+          <button
+            onClick={handleCopyResults}
+            className="px-4 py-2 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors text-sm"
+          >
+            {copiedResults ? "Copied!" : "Copy Results"}
+          </button>
+        </div>
 
         {/* Comparison table when multiple */}
         {investments.length > 1 && (
@@ -253,7 +277,100 @@ export default function ROICalculator() {
         </p>
       </section>
 
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Include All Costs", text: "When calculating initial investment, include hidden costs like setup fees, training, opportunity cost, and ongoing maintenance, not just the sticker price." },
+            { title: "Use Annualized ROI for Fair Comparisons", text: "A 50% return over five years is very different from 50% in one year. Always compare investments using annualized ROI to account for time differences." },
+            { title: "Track ROI on Marketing Spend", text: "Calculate ROI separately for each marketing channel (ads, SEO, email) to identify which strategies deliver the best return and deserve more budget." },
+            { title: "Account for Risk", text: "Higher potential ROI often comes with higher risk. Consider the probability of achieving the projected return, not just the best-case scenario." },
+            { title: "Compare Against Benchmarks", text: "The S&P 500 historically returns about 10% annually. Use this as a baseline to evaluate whether your business investments are outperforming passive alternatives." },
+            { title: "Recalculate Regularly", text: "ROI is not a one-time calculation. Revisit your numbers quarterly to catch underperforming investments early and reallocate resources to winners." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your initial investment", desc: "Type the total amount you invested or plan to invest, including all associated costs like fees, setup, and training." },
+            { step: "Enter the final value", desc: "Input the total value of the investment at the end of the period, including any revenue, proceeds, or current market value." },
+            { step: "Set the time period", desc: "Enter the number of years the investment was held. Use decimals for partial years (e.g., 1.5 for 18 months)." },
+            { step: "Compare multiple investments", desc: "Click 'Add Investment to Compare' to evaluate multiple opportunities side by side. The comparison table automatically ranks them." },
+            { step: "Copy your results", desc: "Use the 'Copy Results' button to save a text summary of all your calculations for reports, presentations, or team sharing." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <AffiliateLink
+        href="https://quickbooks.intuit.com"
+        label="Recommended: QuickBooks Accounting"
+        description="Track your business investments, expenses, and ROI automatically. QuickBooks gives you real-time financial reports so you always know which investments are paying off."
+        sponsored
+      />
+
       <AdPlaceholder size="rectangle" />
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is a good ROI for a business investment?",
+              a: "A good ROI varies by industry and investment type, but generally anything above 10-15% annually is considered strong for most business investments. Stock market returns historically average around 10% per year, so investments that consistently beat that threshold are performing well. However, higher-risk ventures like startups may require 25-50% ROI or more to justify the risk involved."
+            },
+            {
+              q: "What is the difference between ROI and annualized ROI?",
+              a: "Basic ROI measures the total percentage return over the entire investment period, regardless of how long it took. Annualized ROI normalizes that return to a per-year basis, making it possible to fairly compare investments held for different time periods. For example, a 50% ROI over 5 years is roughly 8.4% annualized, which is very different from a 50% ROI earned in just one year."
+            },
+            {
+              q: "How do I calculate ROI for a marketing campaign?",
+              a: "To calculate marketing ROI, subtract the total campaign cost from the revenue generated by the campaign, then divide by the campaign cost and multiply by 100. For example, if you spent $5,000 on ads and generated $15,000 in sales, your ROI is 200%. Be sure to include all costs such as ad spend, creative production, and staff time to get an accurate picture of your true return."
+            },
+            {
+              q: "Can ROI be negative?",
+              a: "Yes, a negative ROI means your investment lost money. If the final value of your investment is less than your initial investment, the ROI will be negative, indicating a loss. Negative ROI is common in early-stage business investments, failed marketing campaigns, or declining asset values. Tracking negative ROI is just as important as positive returns for making informed business decisions."
+            },
+            {
+              q: "Why should I compare multiple investments side by side?",
+              a: "Comparing investments side by side helps you allocate capital more effectively by identifying which opportunities deliver the best returns for your money. Two investments may both be profitable, but one might offer significantly better annualized ROI or lower risk. This calculator lets you evaluate multiple options simultaneously so you can make data-driven decisions about where to invest your business resources."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 shrink-0 text-[var(--muted)]">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

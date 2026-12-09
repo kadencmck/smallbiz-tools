@@ -30,6 +30,7 @@ export default function FreelanceRateCalculator() {
   const [nonBillableHours, setNonBillableHours] = useState<number>(10);
   const [taxRate, setTaxRate] = useState<number>(30);
   const [compareRate, setCompareRate] = useState<number>(75);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Calculations
   const totalWeeksPerYear = 52;
@@ -380,6 +381,96 @@ export default function FreelanceRateCalculator() {
           you gain experience, you will discover which pricing model works best for your services
           and clientele.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Don't Forget Self-Employment Tax", text: "As a freelancer, you pay both the employer and employee portions of Social Security and Medicare (15.3% on top of income tax). The tax rate field should reflect your combined federal, state, and self-employment tax burden." },
+            { title: "Track Non-Billable Hours Honestly", text: "Admin, invoicing, marketing, emails, and client calls are real work you can't bill for. Most freelancers spend 30-40% of their time on non-billable tasks. Underestimating this is the #1 reason freelancers underprice." },
+            { title: "Build in Health Insurance Costs", text: "If you're leaving a full-time job, add $400-800/month per person for health insurance premiums to your annual expenses. This alone can add $15-25/hour to your required rate." },
+            { title: "Raise Rates for New Clients First", text: "Test higher rates with new prospects before raising prices on existing clients. If new clients accept without pushback, your rate was too low." },
+            { title: "Quote Projects, Not Hours When Possible", text: "Project-based pricing decouples your income from your time. As you get faster and more skilled, your effective hourly rate naturally increases without awkward rate negotiations." },
+            { title: "Review Your Rate Every 6 Months", text: "Expenses, demand, and your skill level all change. Recalculate your minimum rate twice a year. If your utilization is above 80%, you can likely charge more." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your desired annual income", desc: "This is your take-home target -- what you want to earn after taxes and business expenses. Think of it as equivalent to the salary you'd want from a full-time job." },
+            { step: "Add your annual business expenses", desc: "Include software subscriptions, equipment, coworking space, professional development, accounting fees, insurance, and any other costs of running your freelance business." },
+            { step: "Set your time off and non-billable hours", desc: "Be realistic about vacation days, sick days, and the hours each week spent on admin, marketing, and business development that you can't bill to clients." },
+            { step: "Enter your effective tax rate", desc: "Include federal income tax, state income tax, and self-employment tax (15.3%). For most US freelancers, a combined rate of 30-40% is typical." },
+            { step: "Review and compare your rate", desc: "The calculator shows your minimum hourly rate. Compare it to market rates in your field. If the number seems high, you may need to increase billable hours, reduce expenses, or adjust income expectations." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How do I calculate my freelance hourly rate?",
+              a: "Start with your desired annual take-home income, then add your business expenses like software, insurance, and equipment. Gross that total up to account for self-employment taxes (typically 25-35%). Finally, divide by your total billable hours per year, which accounts for vacation, sick days, and non-billable admin time. This gives you the minimum hourly rate you need to charge to meet your income goals."
+            },
+            {
+              q: "Why is my freelance rate so much higher than my old salary hourly equivalent?",
+              a: "As a freelancer, you cover costs that an employer previously paid: the employer portion of payroll taxes (7.65%), health insurance, retirement contributions, paid time off, equipment, software, and office space. You also spend significant time on non-billable work like marketing, invoicing, and admin. All of these costs must be built into your rate, which is why freelance rates are typically 40-60% higher than the equivalent salary hourly rate."
+            },
+            {
+              q: "Should I charge hourly or per-project rates?",
+              a: "Both have advantages. Hourly rates are simple and work well for ongoing or unpredictable work. Project-based rates give clients cost certainty and reward you for working efficiently. Many experienced freelancers use project pricing because it decouples income from hours worked. Consider starting with hourly rates while you build experience estimating projects, then transition to project pricing as you better understand how long work takes."
+            },
+            {
+              q: "What taxes do freelancers need to pay?",
+              a: "Freelancers pay self-employment tax of 15.3% (covering Social Security and Medicare), plus federal and state income taxes. The combined effective tax rate typically falls between 25% and 40% depending on your income level and state. You must make quarterly estimated tax payments to the IRS to avoid penalties. Set aside 25-35% of every payment you receive in a separate savings account for taxes."
+            },
+            {
+              q: "How many billable hours can I realistically work per week?",
+              a: "Most freelancers find that 25 to 30 hours per week is a realistic billable target when working full-time. The remaining 10 to 15 hours go to essential non-billable activities: finding new clients, sending proposals, invoicing, bookkeeping, email communication, professional development, and administrative tasks. New freelancers often overestimate billable hours, leading to rates that are too low."
+            },
+            {
+              q: "When should I raise my freelance rates?",
+              a: "Raise your rates when you are consistently booked three or more months out, when you have developed specialized expertise, when your costs increase, or at least once per year to keep pace with inflation. Apply new rates to new clients immediately and give existing clients 30 to 60 days notice. If no one ever pushes back on your pricing, your rates are likely too low."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -219,6 +219,7 @@ export default function ContractGenerator() {
   const [endDate, setEndDate] = useState("");
   const [governingState, setGoverningState] = useState("");
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     const today = new Date();
@@ -500,6 +501,96 @@ export default function ContractGenerator() {
           small businesses use templates for day-to-day contracts and engage an attorney for
           larger or more complex deals.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Be Detailed in Scope of Work", text: "The more specific you are about deliverables, timelines, and responsibilities, the fewer disputes you will face. Vague scopes are the top cause of contract disagreements." },
+            { title: "Define Payment Milestones", text: "For larger projects, tie payments to specific deliverables or milestones rather than a single lump sum. This protects both parties and keeps the project on track." },
+            { title: "Include Late Payment Terms", text: "Specify interest on overdue invoices (1-1.5% per month is standard). This encourages timely payment and compensates you for cash flow disruption." },
+            { title: "Clarify IP Ownership Upfront", text: "Determine who owns the work product before the project starts. Freelance contracts typically assign IP to the client, while consulting agreements may allow shared ownership." },
+            { title: "Choose the Right Contract Type", text: "Use a freelance contract for one-off projects with IP transfer, a consulting agreement for advisory work, and a maintenance contract for ongoing recurring services." },
+            { title: "Always Specify Governing State", text: "Choosing a governing state determines which laws apply in a dispute. Pick the state where your business operates for convenience and cost savings in legal proceedings." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Select your contract type", desc: "Choose from service agreement, freelance contract, consulting agreement, or maintenance contract. Each generates tailored clauses for that relationship type." },
+            { step: "Enter both parties' details", desc: "Fill in the full legal names and addresses for both parties. The form labels update automatically based on the contract type you selected." },
+            { step: "Define scope and payment", desc: "Describe the work to be performed in detail and specify the payment amount, schedule, and any milestone-based terms." },
+            { step: "Set dates and jurisdiction", desc: "Choose the start and end dates for the agreement and select the governing state whose laws will apply." },
+            { step: "Review, copy, or print", desc: "Check the live contract preview, then copy the text to your clipboard for editing in a word processor, or print it directly as a PDF." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What type of contract do I need for hiring a freelancer?",
+              a: "For freelancers and independent contractors, use a Freelance Contract (also called an Independent Contractor Agreement). This type of contract establishes the contractor relationship, defines the scope of work and deliverables, specifies payment terms, and includes intellectual property assignment clauses so that work product belongs to your business upon payment."
+            },
+            {
+              q: "What is the difference between a service agreement and a consulting agreement?",
+              a: "A service agreement is a general contract for providing professional services with straightforward IP ownership transfer. A consulting agreement is designed for advisory engagements where the consultant may use pre-existing methodologies and frameworks. Consulting agreements typically allow the consultant to retain ownership of their existing tools while granting the client a license to use them in deliverables."
+            },
+            {
+              q: "Do I need a written contract for small projects?",
+              a: "Yes, having a written contract is important regardless of project size. Even small projects can lead to disputes over scope, payment, or deliverables. A written contract clearly defines expectations for both parties and provides legal protection if issues arise. Without one, you may have difficulty enforcing payment terms or resolving disagreements about what was agreed upon."
+            },
+            {
+              q: "What should payment terms include in a business contract?",
+              a: "Payment terms should specify the total amount or rate, the payment schedule (upfront, milestones, monthly, or upon completion), the payment method, the invoice process, and late payment penalties. Including a provision for interest on overdue payments (typically 1-1.5% per month) encourages timely payment and compensates you for cash flow disruption."
+            },
+            {
+              q: "Can I modify a contract after it has been signed?",
+              a: "Yes, contracts can be modified after signing through a written amendment signed by both parties. Most well-drafted contracts include an amendments clause specifying that changes must be in writing and agreed to by all parties. Verbal modifications are generally unenforceable, so always document changes formally and have both parties sign the amendment."
+            },
+            {
+              q: "What is a governing law clause and why does it matter?",
+              a: "A governing law clause specifies which state's laws will apply if a dispute arises under the contract. This is important because contract law varies by state, and the chosen jurisdiction affects how the contract is interpreted and enforced. Typically, you should choose the state where your business is located, as this makes it more convenient and cost-effective if you need to pursue legal action."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

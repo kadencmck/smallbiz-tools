@@ -223,6 +223,7 @@ export default function BusinessStructureComparison() {
     taxFlex: "",
   });
   const [showResult, setShowResult] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const toggleStructure = (key: StructureKey) => {
     setSelectedStructures((prev) =>
@@ -599,6 +600,96 @@ export default function BusinessStructureComparison() {
           of an issue in practice. Consult with a startup attorney to structure your C-Corp
           correctly from the beginning.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Start Simple, Upgrade Later", text: "Many successful businesses start as sole proprietorships and convert to an LLC or S-Corp once revenue grows. Don't over-structure a business that hasn't proven product-market fit yet." },
+            { title: "Consider the S-Corp Election at $40K+ Profit", text: "If your LLC nets more than roughly $40,000 in annual profit, electing S-Corp tax status can save you thousands in self-employment taxes by splitting income into salary and distributions." },
+            { title: "Separate Personal and Business Finances Immediately", text: "Regardless of structure, open a dedicated business bank account and credit card from day one. Commingling funds can pierce your LLC's liability protection." },
+            { title: "Check Your State's Specific Rules", text: "Formation costs, annual fees, and franchise taxes vary dramatically by state. California charges an $800 annual LLC fee; Wyoming charges $60. Where you form matters." },
+            { title: "Get an Operating Agreement Even If You're Solo", text: "A single-member LLC without an operating agreement is easier to challenge in court. Document ownership, profit distribution, and decision-making rules in writing." },
+            { title: "Talk to a CPA Before Choosing", text: "The right structure depends on your specific tax situation, industry, and growth plans. A one-hour consultation with a CPA can save you far more in taxes than it costs." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Review the comparison table", desc: "Start by scanning the side-by-side comparison of all five business structures. Focus on the rows most relevant to your situation: liability protection, tax treatment, and formation costs." },
+            { step: "Click a structure for details", desc: "Select any structure to see its full pros and cons list, best-use-case scenarios, and formation requirements specific to that entity type." },
+            { step: "Consider your risk level", desc: "If your business involves physical products, client interactions, or significant contracts, liability protection (LLC or corporation) is usually worth the extra cost." },
+            { step: "Factor in your growth plans", desc: "Planning to raise investment? C-Corps are preferred by VCs. Staying small and solo? An LLC or sole proprietorship keeps things simple. Your 3-year plan should guide the choice." },
+            { step: "Consult a professional before filing", desc: "Use this tool to narrow your options, then confirm your choice with a CPA or business attorney who knows your state's rules and your specific tax situation." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is the best business structure for a small business?",
+              a: "For most small businesses, an LLC (Limited Liability Company) is the best starting point. It provides personal asset protection, flexible tax treatment, and relatively simple maintenance. However, the ideal structure depends on your specific situation including number of owners, expected revenue, liability concerns, and whether you plan to seek outside investment. Use the quiz above to get a personalized recommendation."
+            },
+            {
+              q: "What is the difference between an LLC and an S-Corp?",
+              a: "An LLC is a legal business entity, while S-Corp is a tax election. A single-member LLC is taxed like a sole proprietorship by default, with all profits subject to self-employment tax. An S-Corp election lets you split income into salary (subject to payroll taxes) and distributions (not subject to self-employment tax), potentially saving thousands in taxes. Many business owners form an LLC and then elect S-Corp tax treatment once profits exceed $50,000 to $60,000 annually."
+            },
+            {
+              q: "How much does it cost to form an LLC?",
+              a: "LLC formation costs vary significantly by state. State filing fees range from $50 in states like Kentucky to $500 in Massachusetts. Most states also charge annual fees or franchise taxes ranging from $0 to $800 per year. Beyond state fees, you may want to budget for an operating agreement ($0 if DIY, $500 to $2,000 if attorney-drafted), a registered agent service ($100 to $300 per year), and an EIN from the IRS (free)."
+            },
+            {
+              q: "Can I change my business structure later?",
+              a: "Yes, you can change your business structure, though some transitions are simpler than others. Converting a sole proprietorship to an LLC is straightforward. Electing S-Corp status for an existing LLC requires filing IRS Form 2553. Converting an LLC to a C-Corp is more involved and may have tax consequences. While conversions are possible, they can be costly and time-consuming, so it pays to choose the right structure from the start."
+            },
+            {
+              q: "Do I need a lawyer to form an LLC or corporation?",
+              a: "You are not legally required to hire a lawyer, and many business owners successfully file on their own using online services. However, consulting an attorney is recommended if you have multiple owners, significant assets to protect, complex tax situations, or operate in a heavily regulated industry. A business attorney can draft a proper operating agreement and ensure your formation documents comply with state requirements."
+            },
+            {
+              q: "What is double taxation and how do I avoid it?",
+              a: "Double taxation occurs with C-Corporations where profits are taxed at the corporate level (21% federal rate) and then again when distributed to shareholders as dividends (up to 20% capital gains rate). You can avoid double taxation by choosing a pass-through entity like a sole proprietorship, LLC, S-Corp, or partnership, where profits flow directly to owners' personal tax returns. Many small businesses avoid C-Corp status for this reason unless they need to attract venture capital investors."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.smallbiz-tools.improve</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/claude</string>
+        <string>-p</string>
+        <string>Run the automated improvement cycle. Read CLAUDE.md first. Then run npm run audit:all — this automatically pulls fresh metrics from Google Analytics, Search Console, and AdSense first, then runs SEO, tool quality, and performance audits. Prioritize fixes based on real traffic and revenue data — fix highest-revenue pages first, push page-2 rankings to page 1, fix high-bounce pages, rewrite low-CTR titles. Make 1-3 fixes, run npm run build to verify, commit, and append a cycle log entry to ops/cycle-log.md.</string>
+        <string>--allowedTools</string>
+        <string>Bash,Read,Edit,Write,Glob,Grep</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/kadenmckenzie/Claude Projects/aibusiness/smallbiz-tools</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/tmp/smallbiz-improve.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/smallbiz-improve.err</string>
+</dict>
+</plist>

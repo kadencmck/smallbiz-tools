@@ -20,9 +20,37 @@ type TaxClassification =
   | "llc"
   | "other";
 
+const w9Faqs = [
+  {
+    q: "Who needs to fill out a W-9 form?",
+    a: "Any U.S. person (including individuals, sole proprietors, LLCs, partnerships, and corporations) who receives payments for services as an independent contractor or freelancer needs to provide a completed W-9 to the paying entity. You will also need to fill out a W-9 when opening a bank account, applying for a mortgage, or engaging in real estate transactions.",
+  },
+  {
+    q: "Is it safe to fill out a W-9 form online?",
+    a: "This tool runs entirely in your browser. Your data is never transmitted to any server, stored in any database, or shared with any third party. The form preview is generated locally on your device. However, once you print or save the completed form, treat it as sensitive information since it contains your taxpayer identification number.",
+  },
+  {
+    q: "What is the difference between an SSN and an EIN on a W-9?",
+    a: "A Social Security Number (SSN) is used by individuals and sole proprietors. An Employer Identification Number (EIN) is used by businesses with employees, corporations, partnerships, and multi-member LLCs. If you are a sole proprietor without employees, you can use either your SSN or an EIN. Many freelancers obtain an EIN to avoid giving out their SSN on W-9 forms.",
+  },
+  {
+    q: "What happens if I do not provide a W-9 when requested?",
+    a: "If you fail to provide a completed W-9 to a requesting party, they are required to withhold 24% of your payments for federal backup withholding and remit it to the IRS. This backup withholding reduces your take-home pay significantly. You can claim the withheld amount as a credit on your tax return, but it ties up your cash flow in the meantime.",
+  },
+  {
+    q: "Does filling out a W-9 mean I owe taxes?",
+    a: "Filling out a W-9 itself does not create a tax obligation. It simply provides your taxpayer identification number to the entity paying you so they can report those payments to the IRS. You owe taxes based on your total income and applicable deductions. If you receive $600 or more from a single payer, they will issue a 1099 form using the information from your W-9.",
+  },
+  {
+    q: "How do I choose the correct federal tax classification?",
+    a: "If you work as an individual freelancer or sole proprietor, select Individual/sole proprietor. If you operate as a single-member LLC that has not elected corporate tax treatment, also select that option. Multi-member LLCs should select LLC and specify their tax classification (C corp, S corp, or Partnership). If you are unsure, consult a tax professional before submitting.",
+  },
+];
+
 export default function W9FormGenerator() {
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [taxClass, setTaxClass] = useState<TaxClassification>("individual");
   const [llcClass, setLlcClass] = useState("C");
   const [otherDesc, setOtherDesc] = useState("");
@@ -555,6 +583,68 @@ export default function W9FormGenerator() {
           which classification applies to your entity, consult a tax professional before
           submitting your W-9.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Use Your EIN, Not Your SSN", text: "If you have a business EIN, use it instead of your Social Security Number. This limits SSN exposure and reduces identity theft risk when sharing the form." },
+            { title: "Never Email an Unencrypted W-9", text: "A W-9 contains your TIN (SSN or EIN). Send it via encrypted email, a secure file sharing service, or hand-deliver a physical copy." },
+            { title: "Only Send W-9s to Legitimate Requesters", text: "Businesses that pay you $600+ are required to collect a W-9. Be wary of requests from unfamiliar parties -- this is a common phishing vector." },
+            { title: "Check Your Tax Classification Carefully", text: "Sole proprietor, LLC, S-Corp, and C-Corp have different tax implications. Selecting the wrong classification can cause withholding errors and IRS notices." },
+            { title: "Keep It Updated", text: "Submit a new W-9 whenever your business name, address, entity type, or TIN changes. Outdated W-9s lead to mismatched 1099s and IRS penalties." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your legal name", desc: "Provide the name exactly as it appears on your tax return. For sole proprietors, this is your personal name." },
+            { step: "Add your business name if different", desc: "If you operate under a DBA (\"doing business as\") or trade name, enter it here. Leave blank if it matches your legal name." },
+            { step: "Select your tax classification", desc: "Choose individual/sole proprietor, LLC, C-Corp, S-Corp, partnership, or trust/estate. This determines how the payer reports your income." },
+            { step: "Enter your TIN", desc: "Provide your SSN (for individuals) or EIN (for businesses). The tool formats and validates the number automatically." },
+            { step: "Review, sign, and download", desc: "Verify all information matches your tax records, add your electronic signature and date, then download the completed W-9 as a PDF." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {w9Faqs.map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--surface)] transition-colors"
+              >
+                <span className="font-medium text-sm pr-4">{faq.q}</span>
+                <span className="text-[var(--muted)] flex-shrink-0">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)]">{faq.a}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

@@ -333,6 +333,7 @@ export default function BusinessPlanGenerator() {
   });
   const [generated, setGenerated] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const plan = generatePlan(formData);
 
@@ -556,6 +557,96 @@ export default function BusinessPlanGenerator() {
           shine through - investors and lenders want to see that you deeply understand your
           market and have the drive to succeed.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Write the Executive Summary Last", text: "Even though it comes first, write it after completing all other sections. It should distill your entire plan into a compelling 1-2 page overview." },
+            { title: "Back Claims with Data", text: "\"The market is huge\" is not convincing. \"The US pet care market is $150B and growing 6% annually (IBISWorld 2024)\" is. Cite specific sources for every market claim." },
+            { title: "Be Honest About Competition", text: "Saying \"we have no competitors\" signals naivety. Investors and lenders want to see that you understand the competitive landscape and have a credible differentiation strategy." },
+            { title: "Include Realistic Financial Projections", text: "Project 3-5 years of revenue, expenses, and cash flow. Base numbers on bottom-up assumptions (e.g., 50 customers x $200/mo) rather than top-down market share guesses." },
+            { title: "Define Your Customer Clearly", text: "\"Small businesses\" is too broad. \"Independent coffee shops in metro areas with 2-5 employees\" is a customer you can actually find and market to." },
+            { title: "Keep It Under 25 Pages", text: "Investors and loan officers skim. A focused 15-20 page plan with clear sections and visuals is far more effective than a 60-page document no one will finish." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Describe your business concept", desc: "Enter your business name, industry, and a brief description of what you sell and who you serve. This forms the foundation of your plan." },
+            { step: "Define your target market", desc: "Specify your ideal customer demographics, the problem you solve, and the market size. The more specific, the stronger your plan." },
+            { step: "Outline your business model", desc: "Describe how you make money: pricing, revenue streams, cost structure, and sales channels. Include your competitive advantage." },
+            { step: "Add financial details", desc: "Enter your startup costs, monthly expenses, revenue projections, and funding needs. The tool structures these into professional financial tables." },
+            { step: "Generate and refine", desc: "Review the generated plan section by section. Add industry-specific details, supporting data, and your personal insights to make it compelling." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "How long should a business plan be?",
+              a: "A typical business plan ranges from 15 to 30 pages, though length varies by purpose. A lean startup plan for internal use can be as short as one to two pages. Plans for bank loans or SBA applications usually need 20 to 30 pages with detailed financials. Investor pitch plans should be concise and compelling, typically 15 to 20 pages. Focus on quality and clarity over length."
+            },
+            {
+              q: "Do I need a business plan if I am not seeking funding?",
+              a: "Absolutely. A business plan is valuable even if you are bootstrapping your business. It forces you to think critically about your market, competition, revenue model, and growth strategy. Research shows that entrepreneurs who write business plans are more likely to succeed because the planning process itself uncovers potential problems and opportunities before you invest significant time and money."
+            },
+            {
+              q: "What is the most important section of a business plan?",
+              a: "The executive summary is the most important section because it is often the only part that busy investors, lenders, or partners will read in full. It should clearly communicate what your business does, who your target market is, your competitive advantage, and your financial projections in one to two pages. Write it last, after completing all other sections, so it accurately summarizes the full plan."
+            },
+            {
+              q: "How do I write financial projections for a new business?",
+              a: "Start with your expected revenue by estimating the number of customers or units you can realistically sell each month and your pricing. Then list all fixed costs like rent and software and variable costs like materials and shipping. Use industry benchmarks to validate your assumptions. Project monthly for the first year and annually for years two and three. Be conservative and explain your assumptions clearly."
+            },
+            {
+              q: "How often should I update my business plan?",
+              a: "Review your business plan at least quarterly and update it whenever significant changes occur, such as entering a new market, launching a new product, or adjusting your pricing strategy. Many successful business owners treat their plan as a living document that evolves with their business. Regular updates keep your strategy aligned with market conditions and help you track progress against your original goals."
+            },
+            {
+              q: "What is the difference between a business plan and a business model canvas?",
+              a: "A business plan is a comprehensive written document covering all aspects of your business in detail, typically used for bank loans and investor presentations. A business model canvas is a one-page visual framework that maps out nine key elements of your business including value proposition, customer segments, and revenue streams. Many entrepreneurs start with a canvas for quick validation and then develop a full plan when seeking funding."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-5 py-4 text-left font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span className="ml-4 text-[var(--muted)] flex-shrink-0">{openFaq === i ? "\u2212" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

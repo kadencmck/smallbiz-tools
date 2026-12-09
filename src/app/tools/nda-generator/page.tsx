@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const US_STATES = [
   "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut",
@@ -144,6 +145,7 @@ export default function NDAGenerator() {
   const [effectiveDate, setEffectiveDate] = useState("");
   const [governingState, setGoverningState] = useState("");
   const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -407,6 +409,103 @@ export default function NDAGenerator() {
           enforceable but broad enough to cover all sensitive information that
           may be shared during the business relationship.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Be Specific About Confidential Info", text: "Clearly define what counts as confidential information. Vague definitions can make an NDA harder to enforce in court if a breach occurs." },
+            { title: "Choose the Right NDA Type", text: "Use a mutual NDA when both parties will share sensitive information. A one-way NDA is sufficient when only one party is disclosing." },
+            { title: "Set a Reasonable Duration", text: "Two years is standard for most business relationships. Trade secrets may justify longer terms, but courts may not enforce unreasonably long durations." },
+            { title: "Include Clear Exclusions", text: "Always specify what is not confidential, such as publicly available information or independently developed ideas, to avoid overly broad restrictions." },
+            { title: "Use Full Legal Names", text: "Always use the full legal entity name (e.g., 'Acme Corporation, Inc.') rather than informal names to ensure the agreement is legally binding." },
+            { title: "Have an Attorney Review High-Stakes NDAs", text: "For agreements involving significant trade secrets, potential investors, or large partnerships, invest in a legal review before signing." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Select agreement type", desc: "Choose between a one-way NDA (one party discloses) or a mutual NDA (both parties share confidential information)." },
+            { step: "Enter party names and details", desc: "Fill in the full legal names of the disclosing and receiving parties, the purpose of disclosure, and the governing state." },
+            { step: "Set the duration", desc: "Choose how long the confidentiality obligation should last. Two years is the most common default for general business relationships." },
+            { step: "Review the preview", desc: "Check the live document preview on the right side to make sure all details are correct and the language fits your situation." },
+            { step: "Copy or print your NDA", desc: "Click 'Copy to Clipboard' to paste into a word processor for further editing, or use 'Print / Save PDF' to generate a printable document." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <AffiliateLink
+        href="https://www.legalzoom.com/personal/estate-planning/nda-overview.html"
+        label="Recommended: LegalZoom NDA Services"
+        description="Need a legally reviewed NDA tailored to your specific situation? LegalZoom connects you with attorneys who can customize your agreement and ensure it is enforceable in your state."
+        sponsored
+      />
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {[
+            {
+              q: "What is a non-disclosure agreement (NDA)?",
+              a: "A non-disclosure agreement (NDA), also called a confidentiality agreement, is a legally binding contract that prevents one or both parties from sharing confidential information with third parties. NDAs are commonly used to protect trade secrets, business strategies, client lists, and proprietary technology during business partnerships, hiring, or investment discussions."
+            },
+            {
+              q: "What is the difference between a mutual and one-way NDA?",
+              a: "A one-way (unilateral) NDA protects only one party's confidential information, meaning only the receiving party is bound to secrecy. A mutual (bilateral) NDA protects both parties equally, which is appropriate when both sides will share sensitive information. Mutual NDAs are common in business partnerships and joint ventures, while one-way NDAs are typical for employer-employee or client-vendor relationships."
+            },
+            {
+              q: "How long does an NDA last?",
+              a: "NDA durations typically range from 1 to 5 years, with 2 years being the most common for general business purposes. The appropriate duration depends on the nature of the information being protected. Trade secrets may warrant longer protection periods, while time-sensitive business information may only need 1 year. The confidentiality obligation usually survives for the same duration after the agreement terminates."
+            },
+            {
+              q: "Is an NDA legally enforceable?",
+              a: "Yes, a properly drafted NDA is legally enforceable in court. For an NDA to be enforceable, it must clearly define what constitutes confidential information, have reasonable scope and duration, and be signed by all parties. Courts may refuse to enforce NDAs that are overly broad, unreasonably long, or that attempt to restrict information that is already public."
+            },
+            {
+              q: "When should I use an NDA?",
+              a: "You should use an NDA before sharing sensitive information with potential business partners, investors, contractors, or employees. Common scenarios include discussing a new business idea, sharing proprietary processes during vendor evaluation, beginning merger or acquisition talks, and onboarding freelancers or consultants who will access your internal systems or data."
+            },
+            {
+              q: "What happens if someone violates an NDA?",
+              a: "If someone breaches an NDA, the injured party can pursue legal remedies including monetary damages to compensate for financial losses and injunctive relief to prevent further disclosure. Courts may also award attorneys' fees and legal costs. The remedies clause in your NDA is critical because it establishes that breaches cause irreparable harm, making it easier to obtain emergency court orders to stop ongoing violations."
+            },
+          ].map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex justify-between items-center px-4 py-3 text-left font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+              >
+                {faq.q}
+                <span className="ml-2 flex-shrink-0 text-[var(--muted)]">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)] leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />

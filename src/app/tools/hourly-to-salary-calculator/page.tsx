@@ -11,6 +11,7 @@ function formatCurrency(n: number) {
 }
 
 export default function HourlyToSalaryCalculator() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [mode, setMode] = useState<"hourly" | "salary">("hourly");
   const [hourlyRate, setHourlyRate] = useState<string>("");
   const [annualSalary, setAnnualSalary] = useState<string>("");
@@ -354,6 +355,91 @@ export default function HourlyToSalaryCalculator() {
       </div>
 
       <AdPlaceholder size="rectangle" />
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Account for Unpaid Time Off", text: "If you're hourly and don't get paid time off, reduce weeks per year from 52 to account for vacation and sick days. Two weeks off means your real annual income is based on 50 weeks." },
+            { title: "Include Benefits in Your Comparison", text: "A $50K salary with health insurance, 401k match, and PTO can be worth $65K+ in total compensation. When comparing hourly vs. salary offers, factor in the full package." },
+            { title: "Know Your Overtime Rights", text: "Under the FLSA, non-exempt hourly workers earn 1.5x their regular rate after 40 hours/week. Some states (like California) also require overtime after 8 hours in a single day." },
+            { title: "Use Actual Hours, Not Standard", text: "If you regularly work 45 hours but only get paid for 40, your effective hourly rate is lower than your stated salary suggests. Enter your actual hours for an honest picture." },
+            { title: "Consider Seasonal Variations", text: "Some jobs have busy seasons with heavy overtime and slow seasons with reduced hours. Calculate your annual income using your average hours across the full year for accuracy." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Choose your conversion direction", desc: "Select whether you're converting from an hourly rate to an annual salary, or from a salary to an hourly equivalent." },
+            { step: "Enter your rate or salary", desc: "Input your current hourly wage or annual salary. Use your base rate before overtime." },
+            { step: "Adjust hours and weeks", desc: "Set your typical hours per week and weeks worked per year. The defaults (40 hours, 52 weeks) represent a standard full-time schedule." },
+            { step: "Add overtime if applicable", desc: "If you regularly work overtime, enter your weekly overtime hours and multiplier (typically 1.5x). This shows the significant impact OT has on your true annual earnings." },
+            { step: "Review all pay periods", desc: "The results show your earnings broken down by hour, day, week, biweekly, monthly, and annually -- useful for budgeting or comparing job offers with different pay frequencies." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        {[
+          {
+            q: "How do I convert hourly pay to annual salary?",
+            a: "Multiply your hourly rate by the number of hours you work per week, then multiply by the number of weeks you work per year. For a standard full-time schedule of 40 hours per week and 52 weeks per year, the formula is: hourly rate x 2,080 = annual salary. For example, $25 per hour x 2,080 hours = $52,000 per year."
+          },
+          {
+            q: "How do I convert annual salary to hourly rate?",
+            a: "Divide your annual salary by the total number of working hours in a year. For a standard full-time schedule, divide by 2,080 (40 hours x 52 weeks). For example, a $60,000 salary divided by 2,080 hours equals approximately $28.85 per hour. Adjust the hours and weeks if your schedule differs from the standard."
+          },
+          {
+            q: "How is overtime pay calculated?",
+            a: "Under the Fair Labor Standards Act (FLSA), non-exempt employees must receive at least 1.5 times their regular hourly rate for hours worked beyond 40 in a workweek. Some states like California also require daily overtime for hours beyond 8 in a single day, and double time for hours beyond 12. This calculator lets you factor in overtime hours and different multipliers to see the total impact on your annual earnings."
+          },
+          {
+            q: "Should I account for unpaid time off when converting?",
+            a: "Yes, if you are an hourly worker who does not receive paid time off, you should reduce the weeks-per-year figure to reflect actual working weeks. For example, if you take two weeks of unpaid vacation, use 50 weeks instead of 52. Salaried employees typically receive paid vacation, so the full 52 weeks applies. This calculator lets you customize both hours per week and weeks per year for accurate results."
+          },
+          {
+            q: "What is the federal minimum wage as an annual salary?",
+            a: "The federal minimum wage of $7.25 per hour equals $15,080 per year for a full-time worker at 40 hours per week, 52 weeks per year. However, many states and cities have higher minimum wages. For example, California's $16.00 minimum wage equals $33,280 annually, and Washington state's $16.28 equals $33,862. Always check your local minimum wage laws for the most current rates."
+          },
+          {
+            q: "Is salary or hourly pay better?",
+            a: "Both have advantages depending on your situation. Salaried positions often include benefits like health insurance, retirement contributions, and paid leave, but may require working beyond 40 hours without extra pay. Hourly positions provide overtime pay and schedule predictability, but may lack benefits. Compare total compensation including benefits, not just the base pay number, when evaluating job offers."
+          }
+        ].map((faq, i) => (
+          <div key={i} className="border-b border-[var(--border)]">
+            <button
+              onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              className="w-full flex justify-between items-center py-4 text-left font-medium hover:text-[var(--accent)] transition-colors"
+            >
+              <span>{faq.q}</span>
+              <span className="ml-4 text-[var(--muted)] text-xl leading-none">{openFaq === i ? "−" : "+"}</span>
+            </button>
+            {openFaq === i && (
+              <p className="pb-4 text-[var(--muted)] leading-relaxed">{faq.a}</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

@@ -71,9 +71,37 @@ function godaddyUrl(domain: string): string {
   return `https://www.godaddy.com/domainsearch/find?domainToCheck=${encodeURIComponent(domain)}`;
 }
 
+const domainFaqs = [
+  {
+    q: "Should I always choose a .com domain for my business?",
+    a: "While .com is still the most trusted and widely recognized domain extension, it is not always necessary. If your ideal .com is taken, extensions like .co, .io, and .net are legitimate alternatives that many successful businesses use. However, if the .com is available and within your budget, it is generally the safest choice since customers instinctively type .com and it carries the most credibility.",
+  },
+  {
+    q: "How much does it cost to register a domain name?",
+    a: "Standard domain registration typically costs between $8 and $15 per year for common extensions like .com, .net, and .org. Newer extensions like .io or .app may cost $25 to $50 per year. Premium or previously registered domains can cost significantly more through domain marketplaces. Always check renewal prices too, as some registrars offer low first-year pricing but charge more for renewals.",
+  },
+  {
+    q: "What should I do if the domain name I want is already taken?",
+    a: "You have several options. Try adding a prefix like 'get,' 'try,' or 'use' before your name, or a suffix like 'hq,' 'app,' or 'hub' after it. You can also try alternative TLDs, check if the owner is willing to sell through a WHOIS lookup, or use a domain broker service. This tool generates multiple alternative name ideas automatically to help you find available options.",
+  },
+  {
+    q: "How long should my domain name be?",
+    a: "Shorter domain names are generally better. Aim for under 15 characters, excluding the extension. Short names are easier to remember, faster to type, and less prone to typos. The most valuable domains are typically 4 to 8 characters long. Avoid abbreviations that are not widely recognized, as they can confuse potential visitors who hear your domain name spoken aloud.",
+  },
+  {
+    q: "Should I use hyphens or numbers in my domain name?",
+    a: "Avoid hyphens and numbers whenever possible. They make your domain harder to communicate verbally, look less professional, and are frequently associated with spam sites. When you tell someone your website address, they will likely forget the hyphen or number placement. If you cannot find a clean alphabetic domain, it is better to choose a different name than to add hyphens or numbers.",
+  },
+  {
+    q: "Do I need to buy multiple domain extensions for my business?",
+    a: "It is a good practice to register your brand name with at least the .com and one or two alternative extensions to protect your brand and prevent competitors from registering similar domains. At minimum, secure the .com version even if you use a different extension as your primary domain. You can redirect the additional domains to your main website.",
+  },
+];
+
 export default function DomainNameChecker() {
   const [input, setInput] = useState("");
   const [showResults, setShowResults] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const baseName = useMemo(() => sanitizeName(input), [input]);
   const domainScore = useMemo(() => getDomainScore(baseName), [baseName]);
@@ -330,6 +358,69 @@ export default function DomainNameChecker() {
           domain quickly once you find one you like, as good domain names are registered
           constantly.
         </p>
+      </section>
+
+      {/* Tips Section */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            { title: "Always Prioritize .com", text: "People instinctively type .com. If your .com is taken, consider a different name rather than settling for an alternative extension. Your .io visitor might accidentally go to the .com competitor." },
+            { title: "Keep It Short and Memorable", text: "The best domains are under 15 characters, easy to spell, and easy to say out loud. If you have to spell it every time you tell someone, pick a different name." },
+            { title: "Avoid Hyphens and Numbers", text: "Hyphens and numbers make domains harder to communicate verbally and look less professional. 'best-deals-4-u.com' loses credibility compared to 'bestdeals.com'." },
+            { title: "Check Social Media Availability Too", text: "Before committing to a domain, verify the matching username is available on Instagram, X, TikTok, and LinkedIn. Consistent branding across platforms matters." },
+            { title: "Register for Multiple Years", text: "Google considers domain registration length as a minor ranking signal. Registering for 2-3 years also protects you from forgetting to renew and losing your domain." },
+            { title: "Buy Misspellings and Variations", text: "If your brand name is commonly misspelled, register those variations too and redirect them. It's cheap insurance against losing traffic to typos." },
+          ].map((tip, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-1">{tip.title}</h3>
+              <p className="text-sm text-[var(--muted)]">{tip.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How-To Guide */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
+        <ol className="space-y-3">
+          {[
+            { step: "Enter your business or brand name", desc: "Type the name you want as a domain. The tool will automatically clean it up by removing spaces, special characters, and converting to lowercase." },
+            { step: "Review the domain score", desc: "The tool rates your domain on length, memorability, and best practices. Aim for a score of 80+ for the best results." },
+            { step: "Check alternative TLDs", desc: "See how your name looks with different extensions (.com, .co, .io, .net, etc.) and which ones are most suitable for your type of business." },
+            { step: "Browse generated alternatives", desc: "If your preferred name is taken, review the prefix and suffix variations the tool generates. Names like 'getbrandname.com' or 'brandnamehq.com' are proven patterns." },
+            { step: "Register your domain", desc: "Once you find the right name, register it immediately. Good domains get taken fast. Use a reputable registrar and enable auto-renewal." },
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{item.step}</p>
+                <p className="text-sm text-[var(--muted)]">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 py-12 no-print">
+        <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
+        <div className="space-y-3">
+          {domainFaqs.map((faq, i) => (
+            <div key={i} className="border border-[var(--border)] rounded-lg">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-[var(--surface)] transition-colors"
+              >
+                <span className="font-medium text-sm pr-4">{faq.q}</span>
+                <span className="text-[var(--muted)] flex-shrink-0">{openFaq === i ? "−" : "+"}</span>
+              </button>
+              {openFaq === i && (
+                <div className="px-4 pb-4 text-sm text-[var(--muted)]">{faq.a}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
 
       <AdPlaceholder size="rectangle" />
