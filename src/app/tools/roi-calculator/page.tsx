@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 let counter = 0;
 function genId() {
@@ -251,6 +252,8 @@ export default function ROICalculator() {
           Business owners use ROI to prioritize spending and allocate resources effectively. By calculating ROI on past investments, you can identify which strategies deliver the best returns and make data-driven decisions about future expenditures. Comparing multiple investments side by side helps ensure your capital is deployed where it will generate the greatest value for your business.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

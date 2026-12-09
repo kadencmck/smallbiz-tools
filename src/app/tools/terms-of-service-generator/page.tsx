@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 export default function TermsOfServiceGenerator() {
   const [companyName, setCompanyName] = useState("");
@@ -290,6 +291,8 @@ export default function TermsOfServiceGenerator() {
           ensure full compliance with applicable laws.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

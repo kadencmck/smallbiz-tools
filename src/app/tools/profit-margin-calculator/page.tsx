@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { Metadata } from "next";
+import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -294,6 +296,15 @@ export default function ProfitMarginCalculator() {
           true profitability. Formula: Net Profit / Revenue &times; 100
         </p>
       </section>
+
+      <AffiliateLink
+        href="#"
+        label="Track your margins automatically with QuickBooks"
+        description="Connect your accounts and see real-time profit margins across your entire business."
+        sponsored
+      />
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

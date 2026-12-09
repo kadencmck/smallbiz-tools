@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 const POWER_WORDS = [
   "free","new","proven","secret","you","instantly","guaranteed","discover",
@@ -419,6 +420,8 @@ export default function EmailSubjectLineTester() {
           maximum deliverability and engagement.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -242,6 +243,8 @@ export default function MeetingCostCalculator() {
           Starting a meeting even five minutes late has a multiplied cost: five minutes times the number of attendees times their hourly rate. For a team of ten people earning $50 per hour, a five-minute delay costs over $40. Across hundreds of meetings per year, these delays add up to thousands of dollars in lost productivity.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

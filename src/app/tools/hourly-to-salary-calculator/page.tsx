@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -351,6 +352,8 @@ export default function HourlyToSalaryCalculator() {
           </div>
         </div>
       </div>
+
+      <AdPlaceholder size="rectangle" />
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

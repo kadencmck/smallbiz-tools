@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 const STATE_TAX_RATES: Record<string, number> = {
   Alabama: 4.0,
@@ -349,6 +350,8 @@ export default function SalesTaxCalculator() {
           under-collection or over-collection errors.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

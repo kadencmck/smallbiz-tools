@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import EmailCapture from "@/components/EmailCapture";
 
 export const metadata: Metadata = {
   title: "SmallBiz Tools - Free Online Tools for Small Business Owners",
@@ -65,6 +67,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <div className="py-8">
+        <Suspense fallback={null}>
+          <EmailCapture />
+        </Suspense>
+      </div>
     </div>
   );
 }

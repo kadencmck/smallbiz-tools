@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 const BENEFIT_OPTIONS = [
   { id: "health", label: "Health Insurance" },
@@ -317,6 +318,8 @@ export default function JobDescriptionGenerator() {
           ready-to-post format that you can customize further as needed.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

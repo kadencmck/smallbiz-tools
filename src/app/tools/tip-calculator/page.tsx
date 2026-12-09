@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -253,6 +254,8 @@ export default function TipCalculator() {
           owes regardless of party size.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

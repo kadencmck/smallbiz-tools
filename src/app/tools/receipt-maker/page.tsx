@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 interface ReceiptItem {
   id: string;
@@ -308,6 +309,8 @@ export default function ReceiptMaker() {
           record-keeping, or print it directly for in-person transactions.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

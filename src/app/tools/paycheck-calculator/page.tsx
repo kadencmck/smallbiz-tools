@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -319,6 +321,15 @@ export default function PaycheckCalculator() {
           </div>
         </div>
       </div>
+
+      <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="#"
+        label="Automate payroll with Gusto — first month free"
+        description="Gusto handles payroll, taxes, and benefits so you can focus on running your business."
+        sponsored
+      />
 
       {/* Disclaimer */}
       <div className="mt-6 p-4 bg-[var(--surface)] rounded-lg border border-[var(--border)]">

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 interface LineItem {
   id: string;
@@ -392,6 +394,15 @@ export default function InvoiceGenerator() {
           </div>
         </div>
       </div>
+
+      <AffiliateLink
+        href="#"
+        label="Need more than a template?"
+        description="QuickBooks offers full invoicing, payments, and accounting."
+        sponsored
+      />
+
+      <AdPlaceholder size="rectangle" />
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

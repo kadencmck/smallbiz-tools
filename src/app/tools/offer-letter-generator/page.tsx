@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 export default function OfferLetterGenerator() {
   const [companyName, setCompanyName] = useState("");
@@ -288,6 +289,8 @@ export default function OfferLetterGenerator() {
           details and have a polished document ready in minutes.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

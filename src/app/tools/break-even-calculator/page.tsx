@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 function formatCurrency(n: number) {
   if (!isFinite(n)) return "$0.00";
@@ -448,6 +449,8 @@ export default function BreakEvenCalculator() {
           that you understand your cost structure and revenue requirements.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

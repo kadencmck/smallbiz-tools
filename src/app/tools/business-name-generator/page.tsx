@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 const prefixes = [
   "Nova", "Apex", "Vibe", "Peak", "Flux", "Core", "Bright", "Swift", "Prime", "Nest",
@@ -266,6 +267,8 @@ export default function BusinessNameGenerator() {
           In today&apos;s digital world, securing a matching domain name is critical. While .com remains the gold standard, alternatives like .io, .co, and industry-specific extensions can work well for modern businesses. Use this generator to brainstorm ideas, then verify domain availability through a domain registrar before making your final decision.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

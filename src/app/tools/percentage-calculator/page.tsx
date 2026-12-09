@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 type Mode = "percent_of" | "what_percent" | "percent_change" | "is_percent_of_what";
 
@@ -290,6 +291,8 @@ export default function PercentageCalculator() {
           toolkit for numerical analysis in any context.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

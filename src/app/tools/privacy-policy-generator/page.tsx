@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
 
 const DATA_OPTIONS = [
   { id: "name", label: "Name" },
@@ -296,6 +297,8 @@ export default function PrivacyPolicyGenerator() {
           jurisdiction.
         </p>
       </section>
+
+      <AdPlaceholder size="rectangle" />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import EmailCapture from "@/components/EmailCapture";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,12 +16,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://smallbiz-tools.vercel.app"),
   title: {
     default: "SmallBiz Tools - Free Online Tools for Small Business Owners",
     template: "%s | SmallBiz Tools",
   },
   description:
     "Free online tools for small business owners. Invoice generator, profit margin calculator, business name generator, and more. No signup required.",
+  openGraph: {
+    title: "SmallBiz Tools - Free Online Tools for Small Business Owners",
+    description:
+      "Free online tools for small business owners. Invoice generator, profit margin calculator, business name generator, and more. No signup required.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 function Header() {
@@ -58,6 +70,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
+        <Suspense fallback={null}>
+          <EmailCapture />
+        </Suspense>
         <Footer />
       </body>
     </html>

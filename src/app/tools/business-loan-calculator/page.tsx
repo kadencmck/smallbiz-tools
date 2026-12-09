@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -391,6 +393,15 @@ export default function BusinessLoanCalculator() {
           )}
         </div>
       )}
+
+      <AdPlaceholder size="banner" />
+
+      <AffiliateLink
+        href="#"
+        label="Compare business loan rates"
+        description="See personalized loan offers from top lenders. Check rates without affecting your credit score."
+        sponsored
+      />
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">
