@@ -1,69 +1,70 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "SmallBiz Tools - Free Online Tools for Small Business Owners",
+  description:
+    "Free online tools for small business owners. Invoice generator, profit margin calculator, business name generator, and more. No signup required.",
+};
+
+const tools = [
+  { name: "Invoice Generator", description: "Create professional invoices in seconds. Download as PDF.", href: "/tools/invoice-generator", category: "Finance" },
+  { name: "Profit Margin Calculator", description: "Calculate gross, operating, and net profit margins for any business.", href: "/tools/profit-margin-calculator", category: "Finance" },
+  { name: "Receipt Maker", description: "Generate itemized receipts for your business. Print or save as PDF.", href: "/tools/receipt-maker", category: "Finance" },
+  { name: "Markup Calculator", description: "Calculate markup, margin, and selling price from your cost.", href: "/tools/markup-calculator", category: "Finance" },
+  { name: "Break-Even Calculator", description: "Find out how many units you need to sell to cover your costs.", href: "/tools/break-even-calculator", category: "Finance" },
+  { name: "Sales Tax Calculator", description: "Calculate sales tax for any US state. Tax-inclusive and tax-exclusive modes.", href: "/tools/sales-tax-calculator", category: "Finance" },
+  { name: "Hourly to Salary Calculator", description: "Convert between hourly wages and annual salary with overtime.", href: "/tools/hourly-to-salary-calculator", category: "Finance" },
+  { name: "Business Loan Calculator", description: "Calculate monthly payments, total interest, and amortization schedules.", href: "/tools/business-loan-calculator", category: "Finance" },
+  { name: "ROI Calculator", description: "Calculate return on investment and compare multiple investments.", href: "/tools/roi-calculator", category: "Finance" },
+  { name: "Tip Calculator", description: "Calculate tips and split bills between any number of people.", href: "/tools/tip-calculator", category: "Finance" },
+  { name: "Percentage Calculator", description: "Calculate percentages, percentage changes, and reverse percentages.", href: "/tools/percentage-calculator", category: "Finance" },
+  { name: "Paycheck Calculator", description: "Estimate your take-home pay after federal and state taxes.", href: "/tools/paycheck-calculator", category: "Finance" },
+  { name: "Business Name Generator", description: "Generate creative business name ideas for any industry.", href: "/tools/business-name-generator", category: "Business" },
+  { name: "Meeting Cost Calculator", description: "Find out how much your meetings actually cost per minute.", href: "/tools/meeting-cost-calculator", category: "Business" },
+  { name: "Email Subject Line Tester", description: "Score and optimize your email subject lines before you send.", href: "/tools/email-subject-line-tester", category: "Marketing" },
+  { name: "Job Description Generator", description: "Create professional job descriptions with the right structure.", href: "/tools/job-description-generator", category: "HR" },
+  { name: "Offer Letter Generator", description: "Generate professional offer letters for new hires.", href: "/tools/offer-letter-generator", category: "HR" },
+  { name: "Privacy Policy Generator", description: "Create a privacy policy for your website. GDPR and CCPA aware.", href: "/tools/privacy-policy-generator", category: "Legal" },
+  { name: "Terms of Service Generator", description: "Generate terms of service for SaaS, e-commerce, or content sites.", href: "/tools/terms-of-service-generator", category: "Legal" },
+  { name: "NDA Generator", description: "Create non-disclosure agreements. Mutual or one-way.", href: "/tools/nda-generator", category: "Legal" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div>
+      <section className="bg-[var(--surface)] border-b border-[var(--border)]">
+        <div className="max-w-6xl mx-auto px-4 py-16 text-center">
+          <h1 className="text-4xl font-bold tracking-tight mb-4">
+            Free Tools for Small Business Owners
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-[var(--muted)] max-w-2xl mx-auto">
+            Professional-grade business tools. No signup, no credit card, no
+            catch. Just open and use.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-semibold mb-8">All Tools</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tools.map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="block border border-[var(--border)] rounded-lg p-6 hover:border-[var(--accent)] hover:shadow-sm transition-all"
+            >
+              <span className="text-xs font-medium text-[var(--accent)] uppercase tracking-wide">
+                {tool.category}
+              </span>
+              <h3 className="text-lg font-semibold mt-2">{tool.name}</h3>
+              <p className="text-sm text-[var(--muted)] mt-1">
+                {tool.description}
+              </p>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }
