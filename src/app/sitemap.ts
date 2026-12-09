@@ -38,6 +38,21 @@ const tools = [
   "privacy-policy-generator",
   "terms-of-service-generator",
   "nda-generator",
+  "contract-generator",
+  "proposal-generator",
+  "expense-report-generator",
+  "employee-handbook-generator",
+  "business-plan-generator",
+  "cash-flow-forecast",
+  "freelance-rate-calculator",
+  "business-structure-comparison",
+  "qr-code-generator",
+  "color-palette-generator",
+  "social-media-bio-generator",
+  "logo-text-generator",
+  "w9-form-generator",
+  "tax-deduction-checklist",
+  "domain-name-checker",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

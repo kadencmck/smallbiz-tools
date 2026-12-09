@@ -31,6 +31,21 @@ const tools = [
   { name: "Privacy Policy Generator", description: "Create a privacy policy for your website. GDPR and CCPA aware.", href: "/tools/privacy-policy-generator", category: "Legal" },
   { name: "Terms of Service Generator", description: "Generate terms of service for SaaS, e-commerce, or content sites.", href: "/tools/terms-of-service-generator", category: "Legal" },
   { name: "NDA Generator", description: "Create non-disclosure agreements. Mutual or one-way.", href: "/tools/nda-generator", category: "Legal" },
+  { name: "Contract Generator", description: "Generate service agreements, freelance contracts, and consulting agreements.", href: "/tools/contract-generator", category: "Legal" },
+  { name: "Proposal Generator", description: "Create professional project proposals and estimates. Download as PDF.", href: "/tools/proposal-generator", category: "Business" },
+  { name: "Expense Report Generator", description: "Build expense reports with categories, totals, and print-ready layout.", href: "/tools/expense-report-generator", category: "Finance" },
+  { name: "Employee Handbook Generator", description: "Generate a customized employee handbook with policies you choose.", href: "/tools/employee-handbook-generator", category: "HR" },
+  { name: "Business Plan Generator", description: "Create a structured business plan outline tailored to your business.", href: "/tools/business-plan-generator", category: "Business" },
+  { name: "Cash Flow Forecast", description: "Project your monthly cash flow for 12 months and find your runway.", href: "/tools/cash-flow-forecast", category: "Finance" },
+  { name: "Freelance Rate Calculator", description: "Calculate your ideal hourly, daily, and project rates as a freelancer.", href: "/tools/freelance-rate-calculator", category: "Finance" },
+  { name: "Business Structure Comparison", description: "Compare LLC, S-Corp, C-Corp, and sole proprietorship side by side.", href: "/tools/business-structure-comparison", category: "Business" },
+  { name: "QR Code Generator", description: "Generate QR codes for URLs, text, email, phone, and WiFi.", href: "/tools/qr-code-generator", category: "Marketing" },
+  { name: "Color Palette Generator", description: "Generate brand color palettes from a single base color.", href: "/tools/color-palette-generator", category: "Marketing" },
+  { name: "Social Media Bio Generator", description: "Create optimized bios for Instagram, LinkedIn, Twitter, and more.", href: "/tools/social-media-bio-generator", category: "Marketing" },
+  { name: "Logo Text Generator", description: "Design a simple text-based logo with custom fonts and colors.", href: "/tools/logo-text-generator", category: "Marketing" },
+  { name: "W-9 Form Generator", description: "Fill out and print a W-9 form for contractors and vendors.", href: "/tools/w9-form-generator", category: "Finance" },
+  { name: "Tax Deduction Checklist", description: "Interactive checklist of tax deductions by business type.", href: "/tools/tax-deduction-checklist", category: "Finance" },
+  { name: "Domain Name Checker", description: "Find available domain names and get suggestions for your brand.", href: "/tools/domain-name-checker", category: "Business" },
 ];
 
 export default function Home() {

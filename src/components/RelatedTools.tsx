@@ -81,6 +81,66 @@ const toolInfo: Record<string, { name: string; description: string }> = {
     name: "NDA Generator",
     description: "Create non-disclosure agreements online.",
   },
+  "contract-generator": {
+    name: "Contract Generator",
+    description: "Generate service agreements and freelance contracts.",
+  },
+  "proposal-generator": {
+    name: "Proposal Generator",
+    description: "Create professional project proposals and estimates.",
+  },
+  "expense-report-generator": {
+    name: "Expense Report Generator",
+    description: "Build categorized expense reports for your business.",
+  },
+  "employee-handbook-generator": {
+    name: "Employee Handbook Generator",
+    description: "Generate a customized employee handbook.",
+  },
+  "business-plan-generator": {
+    name: "Business Plan Generator",
+    description: "Generate a complete business plan outline in minutes.",
+  },
+  "cash-flow-forecast": {
+    name: "Cash Flow Forecast",
+    description: "Project your 12-month cash flow with visual charts.",
+  },
+  "freelance-rate-calculator": {
+    name: "Freelance Rate Calculator",
+    description: "Calculate your ideal freelance hourly rate.",
+  },
+  "business-structure-comparison": {
+    name: "Business Structure Comparison",
+    description: "Compare LLC, S-Corp, C-Corp and find your best fit.",
+  },
+  "qr-code-generator": {
+    name: "QR Code Generator",
+    description: "Generate QR codes for URLs, text, and more.",
+  },
+  "color-palette-generator": {
+    name: "Color Palette Generator",
+    description: "Generate brand color palettes from one color.",
+  },
+  "social-media-bio-generator": {
+    name: "Social Media Bio Generator",
+    description: "Create optimized bios for every platform.",
+  },
+  "logo-text-generator": {
+    name: "Logo Text Generator",
+    description: "Design a text-based logo with custom fonts.",
+  },
+  "w9-form-generator": {
+    name: "W-9 Form Generator",
+    description: "Fill out and print W-9 forms for contractors.",
+  },
+  "tax-deduction-checklist": {
+    name: "Tax Deduction Checklist",
+    description: "Interactive tax deduction checklist by business type.",
+  },
+  "domain-name-checker": {
+    name: "Domain Name Checker",
+    description: "Find and check domain names for your brand.",
+  },
 };
 
 const relatedMap: Record<string, string[]> = {
@@ -103,7 +163,22 @@ const relatedMap: Record<string, string[]> = {
   "offer-letter-generator": ["job-description-generator", "nda-generator", "paycheck-calculator"],
   "privacy-policy-generator": ["terms-of-service-generator", "nda-generator", "business-name-generator"],
   "terms-of-service-generator": ["privacy-policy-generator", "nda-generator", "invoice-generator"],
-  "nda-generator": ["terms-of-service-generator", "privacy-policy-generator", "offer-letter-generator"],
+  "nda-generator": ["terms-of-service-generator", "privacy-policy-generator", "contract-generator"],
+  "contract-generator": ["nda-generator", "proposal-generator", "terms-of-service-generator"],
+  "proposal-generator": ["invoice-generator", "contract-generator", "freelance-rate-calculator"],
+  "expense-report-generator": ["receipt-maker", "invoice-generator", "tax-deduction-checklist"],
+  "employee-handbook-generator": ["offer-letter-generator", "job-description-generator", "privacy-policy-generator"],
+  "business-plan-generator": ["business-structure-comparison", "cash-flow-forecast", "break-even-calculator"],
+  "cash-flow-forecast": ["business-plan-generator", "break-even-calculator", "profit-margin-calculator"],
+  "freelance-rate-calculator": ["hourly-to-salary-calculator", "proposal-generator", "invoice-generator"],
+  "business-structure-comparison": ["business-plan-generator", "tax-deduction-checklist", "business-name-generator"],
+  "qr-code-generator": ["logo-text-generator", "color-palette-generator", "social-media-bio-generator"],
+  "color-palette-generator": ["logo-text-generator", "qr-code-generator", "social-media-bio-generator"],
+  "social-media-bio-generator": ["email-subject-line-tester", "business-name-generator", "logo-text-generator"],
+  "logo-text-generator": ["color-palette-generator", "qr-code-generator", "business-name-generator"],
+  "w9-form-generator": ["invoice-generator", "contract-generator", "tax-deduction-checklist"],
+  "tax-deduction-checklist": ["w9-form-generator", "paycheck-calculator", "expense-report-generator"],
+  "domain-name-checker": ["business-name-generator", "logo-text-generator", "social-media-bio-generator"],
 };
 
 export default function RelatedTools({ currentSlug }: { currentSlug: string }) {
