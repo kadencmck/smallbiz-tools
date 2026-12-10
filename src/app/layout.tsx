@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://smallbiz-tools.vercel.app"),
+  metadataBase: new URL("https://toolsforbiz.com"),
   title: {
     default: "SmallBiz Tools - Free Online Tools for Small Business Owners",
     template: "%s | SmallBiz Tools",
@@ -112,7 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "SmallBiz Tools",
-            "url": "https://smallbiz-tools.vercel.app",
+            "url": "https://toolsforbiz.com",
             "description": "Free online tools for small business owners",
           }}
         />

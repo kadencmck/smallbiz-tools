@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Business Structure Comparison Tool",
-          "url": "https://smallbiz-tools.vercel.app/tools/business-structure-comparison",
+          "url": "https://toolsforbiz.com/tools/business-structure-comparison",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

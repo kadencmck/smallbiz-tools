@@ -1,6 +1,6 @@
 # SmallBiz Tools — Project Playbook
 
-This is an ad-supported portfolio of free business tools at smallbiz-tools.vercel.app.
+This is an ad-supported portfolio of free business tools at toolsforbiz.com.
 Revenue comes from Google AdSense, affiliate links, and email list monetization.
 
 ## The Money Machine: How This Makes Money

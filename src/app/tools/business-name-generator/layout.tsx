@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Business Name Generator",
-          "url": "https://smallbiz-tools.vercel.app/tools/business-name-generator",
+          "url": "https://toolsforbiz.com/tools/business-name-generator",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Tax Deduction Checklist",
-          "url": "https://smallbiz-tools.vercel.app/tools/tax-deduction-checklist",
+          "url": "https://toolsforbiz.com/tools/tax-deduction-checklist",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

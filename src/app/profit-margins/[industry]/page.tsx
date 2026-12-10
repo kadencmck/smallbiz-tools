@@ -140,16 +140,16 @@ export default async function IndustryPage({
           "author": {
             "@type": "Organization",
             "name": "SmallBiz Tools",
-            "url": "https://smallbiz-tools.vercel.app",
+            "url": "https://toolsforbiz.com",
           },
           "publisher": {
             "@type": "Organization",
             "name": "SmallBiz Tools",
-            "url": "https://smallbiz-tools.vercel.app",
+            "url": "https://toolsforbiz.com",
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://smallbiz-tools.vercel.app/profit-margins/${industry.slug}`,
+            "@id": `https://toolsforbiz.com/profit-margins/${industry.slug}`,
           },
         }}
       />

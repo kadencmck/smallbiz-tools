@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
           <p>
             SmallBiz Tools (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
-            operates the website at smallbiz-tools.vercel.app (the
+            operates the website at toolsforbiz.com (the
             &quot;Site&quot;). This Privacy Policy explains how we collect, use,
             disclose, and safeguard your information when you visit our Site and
             use our free online tools.
@@ -374,7 +374,7 @@ export default function PrivacyPolicyPage() {
                 href="/contact"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                smallbiz-tools.vercel.app/contact
+                toolsforbiz.com/contact
               </Link>
             </li>
           </ul>

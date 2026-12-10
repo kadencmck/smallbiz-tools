@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { industries } from "@/data/industries";
 import { startupBusinesses } from "@/data/startup-costs";
 
-const BASE_URL = "https://smallbiz-tools.vercel.app";
+const BASE_URL = "https://toolsforbiz.com";
 
 const blogPosts = [
   "how-to-calculate-profit-margin",

@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Hourly to Salary Calculator",
-          "url": "https://smallbiz-tools.vercel.app/tools/hourly-to-salary-calculator",
+          "url": "https://toolsforbiz.com/tools/hourly-to-salary-calculator",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

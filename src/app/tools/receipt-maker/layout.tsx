@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Receipt Maker",
-          "url": "https://smallbiz-tools.vercel.app/tools/receipt-maker",
+          "url": "https://toolsforbiz.com/tools/receipt-maker",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

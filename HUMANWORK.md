@@ -21,7 +21,7 @@ The competition is real. invoice-generator.com gets 2.1M visits/month. We're sta
 
 ## ALREADY DONE (by Claude)
 
-- [x] ~~Deploy to Vercel~~ — **LIVE at https://smallbiz-tools.vercel.app**
+- [x] ~~Deploy to Vercel~~ — **LIVE at https://toolsforbiz.com**
 - [x] ~~robots.txt~~ — AI crawlers (GPTBot, PerplexityBot, ClaudeBot, etc.) explicitly allowed
 - [x] ~~llms.txt~~ — AI-readable site summary for LLM recommendation engines
 - [x] ~~HowTo schema~~ — Added to 8 highest-value tools for Google AI Overviews
@@ -44,7 +44,7 @@ Pick one that's available. Buy it. ~$10/year.
 
 Then in Vercel: Settings → Domains → Add your custom domain. Vercel shows you exactly what DNS records to set at Namecheap.
 
-**After you have the domain, tell Claude:** "Update all URLs from smallbiz-tools.vercel.app to mydomain.com" — Claude will update sitemap, metadata, JSON-LD, etc.
+**After you have the domain, tell Claude:** "Update all URLs from toolsforbiz.com to mydomain.com" — Claude will update sitemap, metadata, JSON-LD, etc.
 
 ### 2. Set up Google Analytics (free, 5 min)
 1. Go to [analytics.google.com](https://analytics.google.com)

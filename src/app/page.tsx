@@ -56,7 +56,7 @@ export default function Home() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "SmallBiz Tools",
-          "url": "https://smallbiz-tools.vercel.app",
+          "url": "https://toolsforbiz.com",
         }}
       />
       <section className="bg-[var(--surface)] border-b border-[var(--border)]">

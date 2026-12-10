@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Freelance Rate Calculator",
-          "url": "https://smallbiz-tools.vercel.app/tools/freelance-rate-calculator",
+          "url": "https://toolsforbiz.com/tools/freelance-rate-calculator",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

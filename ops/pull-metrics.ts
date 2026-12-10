@@ -23,7 +23,7 @@
  * 6. Set these env vars (or create ops/.env):
  *    - GOOGLE_APPLICATION_CREDENTIALS=ops/google-credentials.json
  *    - GA4_PROPERTY_ID=properties/XXXXXXXX (from GA4 Admin → Property Settings)
- *    - SEARCH_CONSOLE_SITE=https://smallbiz-tools.vercel.app
+ *    - SEARCH_CONSOLE_SITE=https://toolsforbiz.com
  *    - ADSENSE_ACCOUNT_ID=accounts/pub-XXXXXXXX (optional)
  */
 
@@ -303,7 +303,7 @@ async function main() {
     console.log("4. Save key as: ops/google-credentials.json");
     console.log("5. Create ops/.env with:");
     console.log("   GA4_PROPERTY_ID=properties/XXXXXXXX");
-    console.log("   SEARCH_CONSOLE_SITE=https://smallbiz-tools.vercel.app");
+    console.log("   SEARCH_CONSOLE_SITE=https://toolsforbiz.com");
     console.log("   ADSENSE_ACCOUNT_ID=accounts/pub-XXXXXXXX");
     console.log("6. Grant the service account email access to GA4, GSC, and AdSense");
     console.log("\nAfter setup, this script runs automatically as part of the daily cycle.");

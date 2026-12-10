@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Employee Schedule Maker",
-          "url": "https://smallbiz-tools.vercel.app/tools/logo-text-generator",
+          "url": "https://toolsforbiz.com/tools/logo-text-generator",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

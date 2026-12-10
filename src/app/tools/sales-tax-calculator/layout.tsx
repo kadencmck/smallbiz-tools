@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Sales Tax Calculator",
-          "url": "https://smallbiz-tools.vercel.app/tools/sales-tax-calculator",
+          "url": "https://toolsforbiz.com/tools/sales-tax-calculator",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

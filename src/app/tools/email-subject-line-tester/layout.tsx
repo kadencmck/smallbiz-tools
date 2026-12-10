@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Email Subject Line Tester",
-          "url": "https://smallbiz-tools.vercel.app/tools/email-subject-line-tester",
+          "url": "https://toolsforbiz.com/tools/email-subject-line-tester",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

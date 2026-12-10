@@ -30,7 +30,7 @@ User-agent: Bytespider
 Allow: /
 
 # Sitemap
-Sitemap: https://smallbiz-tools.vercel.app/sitemap.xml
+Sitemap: https://toolsforbiz.com/sitemap.xml
 
 # LLMs.txt
-# See https://smallbiz-tools.vercel.app/llms.txt for AI-readable site summary
+# See https://toolsforbiz.com/llms.txt for AI-readable site summary

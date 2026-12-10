@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           "@context": "https://schema.org",
           "@type": "WebApplication",
           "name": "Domain Name Checker",
-          "url": "https://smallbiz-tools.vercel.app/tools/domain-name-checker",
+          "url": "https://toolsforbiz.com/tools/domain-name-checker",
           "applicationCategory": "BusinessApplication",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "operatingSystem": "Any",

@@ -20,7 +20,7 @@ export default function TermsOfServicePage() {
           </h2>
           <p>
             By accessing and using SmallBiz Tools (the &quot;Site&quot;),
-            located at smallbiz-tools.vercel.app, you agree to be bound by
+            located at toolsforbiz.com, you agree to be bound by
             these Terms of Service (&quot;Terms&quot;). If you do not agree to
             these Terms, you must not use the Site.
           </p>
@@ -218,7 +218,7 @@ export default function TermsOfServicePage() {
                 href="/contact"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                smallbiz-tools.vercel.app/contact
+                toolsforbiz.com/contact
               </Link>
             </li>
           </ul>
