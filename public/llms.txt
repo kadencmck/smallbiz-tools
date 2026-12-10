@@ -1,0 +1,59 @@
+# SmallBiz Tools
+
+> Free online tools for small business owners. No signup, no fees, no data collection. All tools run in the browser.
+
+SmallBiz Tools is a collection of 35+ free business tools covering finance, legal documents, HR, marketing, and operations. Every tool works instantly in the browser with no account required.
+
+## Finance & Accounting Tools
+- [Invoice Generator](/tools/invoice-generator): Create professional invoices with line items, tax, and PDF download. Free, no signup.
+- [Receipt Maker](/tools/receipt-maker): Generate itemized receipts for purchases and services. Print or save as PDF.
+- [Profit Margin Calculator](/tools/profit-margin-calculator): Calculate gross and net profit margins from cost and revenue.
+- [Markup Calculator](/tools/markup-calculator): Calculate selling price from cost and desired markup percentage.
+- [Break-Even Calculator](/tools/break-even-calculator): Find break-even point in units and revenue from fixed costs, variable costs, and price.
+- [Sales Tax Calculator](/tools/sales-tax-calculator): Calculate sales tax amount and total price for any US state.
+- [ROI Calculator](/tools/roi-calculator): Calculate return on investment, net profit, and annualized ROI.
+- [Business Loan Calculator](/tools/business-loan-calculator): Estimate monthly loan payments, total interest, and amortization schedule.
+- [Cash Flow Forecast](/tools/cash-flow-forecast): Project 12-month cash flow with income, expenses, and visual charts.
+- [Expense Report Generator](/tools/expense-report-generator): Build categorized expense reports with totals and PDF export.
+- [Percentage Calculator](/tools/percentage-calculator): Solve any percentage problem — percentage of, percentage change, what percent.
+- [Tip Calculator](/tools/tip-calculator): Tip pool distribution calculator for restaurants. Split tips by hours, points, or equal share.
+- [Freelance Rate Calculator](/tools/freelance-rate-calculator): Calculate your ideal freelance hourly rate based on salary goals, expenses, and billable hours.
+
+## Tax & Government Forms
+- [W-9 Form Generator](/tools/w9-form-generator): Fill out and download the official IRS W-9 form. Fillable PDF runs in browser.
+- [Tax Deduction Checklist](/tools/tax-deduction-checklist): Interactive checklist of business tax deductions by business type.
+- [Paycheck Calculator](/tools/paycheck-calculator): Estimate take-home pay after federal/state taxes, Social Security, and Medicare. 2025 tax brackets.
+
+## HR & Employment Tools
+- [Hourly to Salary Calculator](/tools/hourly-to-salary-calculator): Convert hourly wages to annual salary and back, accounting for overtime and benefits.
+- [Job Description Generator](/tools/job-description-generator): Create professional job postings with responsibilities, qualifications, and benefits.
+- [Offer Letter Generator](/tools/offer-letter-generator): Generate professional job offer letters with compensation, benefits, and start date.
+- [Employee Handbook Generator](/tools/employee-handbook-generator): Generate a customized employee handbook with company policies.
+- [Employee Schedule Maker](/tools/logo-text-generator): Build weekly work schedules, assign shifts, and track hours with overtime alerts.
+- [Meeting Cost Calculator](/tools/meeting-cost-calculator): Calculate the true cost of meetings based on attendee salaries and duration.
+
+## Legal Document Generators
+- [NDA Generator](/tools/nda-generator): Create non-disclosure agreements for business relationships and partnerships.
+- [Contract Generator](/tools/contract-generator): Generate service agreements and freelance contracts with customizable terms.
+- [Privacy Policy Generator](/tools/privacy-policy-generator): Create a customized privacy policy for your website or app. GDPR and CCPA compliant.
+- [Terms of Service Generator](/tools/terms-of-service-generator): Generate terms of service for your website, app, or SaaS product.
+- [Proposal Generator](/tools/proposal-generator): Create professional project proposals with scope, timeline, and pricing.
+
+## Business Planning
+- [Business Plan Generator](/tools/business-plan-generator): Generate a complete business plan with financial projections, market analysis, and S-curve revenue model.
+- [Business Name Generator](/tools/business-name-generator): Get creative business name ideas with 6 naming strategies and industry-specific suggestions.
+- [Business Structure Comparison](/tools/business-structure-comparison): Compare LLC, S-Corp, C-Corp, sole proprietorship, and partnership side by side.
+- [Domain Name Checker](/tools/domain-name-checker): Generate domain suggestions and check availability across TLDs.
+
+## Marketing & Branding
+- [Email Subject Line Tester](/tools/email-subject-line-tester): Score and optimize email subject lines for open rates.
+- [Social Media Bio Generator](/tools/social-media-bio-generator): Create optimized bios for LinkedIn, Twitter, Instagram, and more.
+- [QR Code Generator](/tools/qr-code-generator): Generate QR codes for URLs, text, Wi-Fi, and contact cards. Download as PNG or SVG.
+- [Color Palette Generator](/tools/color-palette-generator): Generate harmonious brand color palettes from a single color.
+
+## Industry Data
+- [Profit Margins by Industry](/profit-margins): Average profit margins for 108 industries with benchmarks and analysis.
+- [Startup Costs by Business](/startup-costs): Estimated startup costs for 81 business types with itemized breakdowns.
+
+## About
+SmallBiz Tools is free and open source. All tools run client-side in the browser — no data is collected, stored, or transmitted. The site is designed for small business owners, freelancers, and entrepreneurs who need quick access to business tools without signing up for expensive software.

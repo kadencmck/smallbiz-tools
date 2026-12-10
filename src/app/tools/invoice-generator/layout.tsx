@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ]
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Free Invoice Online",
+          "description": "Step-by-step guide to creating a professional invoice using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter business details", "text": "Fill in your business name, address, email, and phone number at the top of the invoice form." },
+            { "@type": "HowToStep", "name": "Add client info", "text": "Enter your client's name, company, and billing address in the Bill To section." },
+            { "@type": "HowToStep", "name": "Add line items", "text": "Add each product or service with a description, quantity, and unit rate. The tool calculates line totals automatically." },
+            { "@type": "HowToStep", "name": "Set tax rate and terms", "text": "Enter your applicable tax rate and any payment terms or notes, such as Net 30 or accepted payment methods." },
+            { "@type": "HowToStep", "name": "Download as PDF", "text": "Click the Print / Save as PDF button and select Save as PDF in the print dialog to download your finished invoice." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="invoice-generator" />

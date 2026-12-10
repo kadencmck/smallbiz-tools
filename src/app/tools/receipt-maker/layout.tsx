@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ]
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Business Receipt",
+          "description": "Step-by-step guide to creating a professional business receipt using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter business information", "text": "Fill in your store or business name and address at the top of the receipt form." },
+            { "@type": "HowToStep", "name": "Add customer details", "text": "Optionally enter the customer's name and the transaction date." },
+            { "@type": "HowToStep", "name": "Add line items", "text": "Add each product or service purchased with a description, quantity, and price. Totals calculate automatically." },
+            { "@type": "HowToStep", "name": "Set payment method", "text": "Select how the customer paid — cash, credit card, check, or other — and enter the tax rate if applicable." },
+            { "@type": "HowToStep", "name": "Print or save as PDF", "text": "Click Print / Save as PDF and choose Save as PDF in the dialog to download the finished receipt." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="receipt-maker" />

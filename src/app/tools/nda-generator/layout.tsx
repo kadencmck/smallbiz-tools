@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Non-Disclosure Agreement",
+          "description": "Step-by-step guide to creating a customized NDA using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter party names", "text": "Provide the full legal names of the disclosing party and the receiving party — individuals or business entities." },
+            { "@type": "HowToStep", "name": "Select NDA type", "text": "Choose between a one-way (unilateral) NDA, where only one party shares confidential information, or a mutual NDA, where both parties share." },
+            { "@type": "HowToStep", "name": "Define confidential information", "text": "Describe the type of information being protected, such as trade secrets, business strategies, or proprietary technology." },
+            { "@type": "HowToStep", "name": "Set duration", "text": "Specify how long the confidentiality obligation lasts — typically one to five years from the signing date." },
+            { "@type": "HowToStep", "name": "Generate and download", "text": "Click Generate NDA to produce the agreement, then save as PDF and have all parties sign and date the document." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="nda-generator" />

@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Service Contract",
+          "description": "Step-by-step guide to creating a professional service contract using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter parties and project details", "text": "Provide the full names and contact information for the service provider and the client, along with the project name and start date." },
+            { "@type": "HowToStep", "name": "Define scope of work", "text": "Describe the specific services to be delivered, including key deliverables and any items explicitly excluded from the engagement." },
+            { "@type": "HowToStep", "name": "Set payment terms", "text": "Enter the total fee or hourly rate, payment schedule, accepted payment methods, and any late payment penalties." },
+            { "@type": "HowToStep", "name": "Add terms and conditions", "text": "Review and customize clauses covering intellectual property ownership, confidentiality, termination rights, and governing law." },
+            { "@type": "HowToStep", "name": "Generate contract", "text": "Click Generate Contract to produce the finalized document, then save as PDF and obtain signatures from both parties." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="contract-generator" />

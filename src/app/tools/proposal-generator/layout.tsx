@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Business Proposal",
+          "description": "Step-by-step guide to creating a professional business proposal using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter client and project info", "text": "Fill in your business name, the client's name and company, and a brief project title or summary." },
+            { "@type": "HowToStep", "name": "Define scope and deliverables", "text": "Describe exactly what work will be done and what the client will receive at the end of the engagement." },
+            { "@type": "HowToStep", "name": "Set timeline", "text": "Enter the proposed start date, project duration, and any key milestones or phase deadlines." },
+            { "@type": "HowToStep", "name": "Add pricing", "text": "Itemize your fees for each deliverable or service, set the total amount, and specify payment terms such as a deposit and final payment." },
+            { "@type": "HowToStep", "name": "Generate proposal", "text": "Click Generate Proposal to produce the complete document, then save as PDF and send it to the client for review and acceptance." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="proposal-generator" />

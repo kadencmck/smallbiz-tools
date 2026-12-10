@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Create a Business Plan",
+          "description": "Step-by-step guide to creating a complete business plan using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter business basics", "text": "Provide your business name, industry, location, and a brief description of what your business does." },
+            { "@type": "HowToStep", "name": "Define your market", "text": "Describe your target customers, the problem you solve, and who your main competitors are." },
+            { "@type": "HowToStep", "name": "Set financial projections", "text": "Enter your expected revenue, startup costs, and monthly expenses to generate a financial overview." },
+            { "@type": "HowToStep", "name": "Add differentiators", "text": "Explain what makes your business unique — your competitive advantage, value proposition, or proprietary approach." },
+            { "@type": "HowToStep", "name": "Generate and download plan", "text": "Click Generate Plan to produce a complete business plan outline, then save or print it as a PDF." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="business-plan-generator" />

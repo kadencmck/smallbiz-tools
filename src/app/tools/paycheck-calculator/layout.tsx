@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ]
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Calculate Your Take-Home Pay",
+          "description": "Step-by-step guide to calculating your net take-home pay after taxes and deductions using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Enter gross salary", "text": "Type in your gross pay amount — the total earnings before any taxes or deductions are taken out." },
+            { "@type": "HowToStep", "name": "Select pay frequency", "text": "Choose how often you are paid: weekly, biweekly, semi-monthly, or monthly." },
+            { "@type": "HowToStep", "name": "Enter filing status", "text": "Select your federal tax filing status: single, married filing jointly, married filing separately, or head of household." },
+            { "@type": "HowToStep", "name": "Add deductions", "text": "Enter any pre-tax deductions such as 401(k) contributions, health insurance premiums, or HSA contributions." },
+            { "@type": "HowToStep", "name": "View take-home breakdown", "text": "Review the detailed breakdown showing federal tax, state tax, Social Security, Medicare, and your final net take-home pay." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="paycheck-calculator" />

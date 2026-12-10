@@ -37,6 +37,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ],
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to Fill Out a W-9 Form",
+          "description": "Step-by-step guide to filling out an IRS W-9 form using our free online tool.",
+          "step": [
+            { "@type": "HowToStep", "name": "Open the fillable form", "text": "Open the W-9 form generator and locate the input fields that mirror the official IRS W-9 layout." },
+            { "@type": "HowToStep", "name": "Enter your name and business name", "text": "Type your full legal name on line 1. If you have a separate business or disregarded entity name, enter it on line 2." },
+            { "@type": "HowToStep", "name": "Select tax classification", "text": "Check the box that matches your tax status: individual/sole proprietor, single-member LLC, C corporation, S corporation, partnership, or other." },
+            { "@type": "HowToStep", "name": "Enter your TIN", "text": "Provide your Taxpayer Identification Number — either your Social Security Number (SSN) or Employer Identification Number (EIN)." },
+            { "@type": "HowToStep", "name": "Download and sign", "text": "Click Print / Save as PDF to download the completed form, then sign and date it before sending it to the requesting party." }
+          ]
+        }}
+      />
       {children}
       <div className="max-w-6xl mx-auto px-4 pb-12">
         <RelatedTools currentSlug="w9-form-generator" />
