@@ -250,7 +250,7 @@ export default function FreelanceRateCalculator() {
                 type="number"
                 value={compareRate}
                 onChange={(e) => setCompareRate(Number(e.target.value) || 0)}
-                className="w-24 border border-[var(--border)] rounded px-2 py-1.5 bg-white text-[var(--foreground)]"
+                className="w-24 border border-[var(--border)] rounded px-2 py-1.5 bg-[var(--background)] text-[var(--foreground)]"
               />
               <span className="text-sm text-[var(--muted)]">per hour</span>
             </div>

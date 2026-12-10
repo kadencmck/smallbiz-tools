@@ -71,40 +71,40 @@ export default function StartupCostsIndex() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-4xl font-bold text-blue-600">
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-4xl font-bold text-[var(--accent)]">
             {startupBusinesses.length}
           </div>
           <div className="text-gray-500 mt-1">Business Types Covered</div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-3xl font-bold text-blue-600">
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-3xl font-bold text-[var(--accent)]">
             {formatCurrency(avgLow)} - {formatCurrency(avgHigh)}
           </div>
           <div className="text-gray-500 mt-1">Average Startup Range</div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-4xl font-bold text-blue-600">
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-4xl font-bold text-[var(--accent)]">
             {startupCategories.length}
           </div>
           <div className="text-gray-500 mt-1">Business Categories</div>
         </div>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-12 text-center">
-        <p className="text-blue-800 mb-4">
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 mb-12 text-center">
+        <p className="text-[var(--foreground)] mb-4">
           Need to calculate your loan payments or break-even point?
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/tools/business-loan-calculator"
-            className="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-block bg-[var(--accent)] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[var(--accent-hover)] transition-colors"
           >
             Business Loan Calculator →
           </Link>
           <Link
             href="/tools/break-even-calculator"
-            className="inline-block bg-white text-blue-600 font-semibold px-6 py-3 rounded-lg border border-blue-300 hover:bg-blue-50 transition-colors"
+            className="inline-block bg-[var(--background)] text-[var(--accent)] font-semibold px-6 py-3 rounded-lg border border-[var(--accent)] hover:bg-[var(--surface)] transition-colors"
           >
             Break-Even Calculator →
           </Link>
@@ -148,10 +148,10 @@ export default function StartupCostsIndex() {
                 <Link
                   key={business.slug}
                   href={`/startup-costs/${business.slug}`}
-                  className="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-md transition-all group"
+                  className="block bg-[var(--surface)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)] hover:shadow-md transition-all group"
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-semibold text-gray-900 group-hover:text-[var(--accent)] transition-colors">
                       {business.name}
                     </h3>
                     <span
@@ -174,7 +174,7 @@ export default function StartupCostsIndex() {
         );
       })}
 
-      <section className="mt-16 bg-gray-50 rounded-xl p-8">
+      <section className="mt-16 bg-[var(--surface)] rounded-xl p-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
           Understanding Startup Costs
         </h2>
@@ -203,14 +203,14 @@ export default function StartupCostsIndex() {
             suppliers in your area. Use our{" "}
             <Link
               href="/tools/business-loan-calculator"
-              className="text-blue-600 hover:underline"
+              className="text-[var(--accent)] hover:underline"
             >
               Business Loan Calculator
             </Link>{" "}
             to understand your monthly payments if financing is needed, and our{" "}
             <Link
               href="/tools/break-even-calculator"
-              className="text-blue-600 hover:underline"
+              className="text-[var(--accent)] hover:underline"
             >
               Break-Even Calculator
             </Link>{" "}

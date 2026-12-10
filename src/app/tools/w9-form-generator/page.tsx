@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
 
@@ -64,8 +64,6 @@ export default function W9FormGenerator() {
   const [accountNumbers, setAccountNumbers] = useState("");
   const [tinType, setTinType] = useState<"ssn" | "ein">("ssn");
   const [tin, setTin] = useState("");
-  const previewRef = useRef<HTMLDivElement>(null);
-
   function formatTin(value: string): string {
     const digits = value.replace(/\D/g, "");
     if (tinType === "ssn") {
@@ -366,173 +364,30 @@ export default function W9FormGenerator() {
           </div>
         </div>
 
-        {/* W-9 Preview */}
-        <div>
+        {/* Official W-9 PDF Preview */}
+        <div className="no-print">
           <div className="sticky top-4">
-            <h2 className="text-sm font-medium mb-2 no-print">W-9 Form Preview</h2>
-            <div
-              ref={previewRef}
-              className="border border-[var(--border)] rounded-lg bg-white text-black max-h-[85vh] overflow-y-auto print-area"
-              style={{ fontSize: "11px", lineHeight: 1.4 }}
-            >
-              {/* Header */}
-              <div className="border-b-2 border-black p-3">
-                <div className="flex justify-between items-start">
-                  <div className="flex-1">
-                    <p className="text-[9px] leading-tight">
-                      Form <span className="font-bold text-lg">W-9</span>
-                    </p>
-                    <p className="text-[9px] leading-tight">(Rev. March 2024)</p>
-                    <p className="text-[9px] leading-tight">Department of the Treasury</p>
-                    <p className="text-[9px] leading-tight">Internal Revenue Service</p>
-                  </div>
-                  <div className="text-center flex-[2]">
-                    <p className="font-bold text-sm">
-                      Request for Taxpayer
-                    </p>
-                    <p className="font-bold text-sm">
-                      Identification Number and Certification
-                    </p>
-                    <p className="text-[9px] mt-1">
-                      Go to www.irs.gov/FormW9 for instructions and the latest information.
-                    </p>
-                  </div>
-                  <div className="flex-1 text-right text-[9px]">
-                    <p className="font-bold">Give Form to the</p>
-                    <p className="font-bold">requester. Do not</p>
-                    <p className="font-bold">send to the IRS.</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Line 1 - Name */}
-              <div className="border-b border-black px-3 py-1">
-                <p className="text-[9px] text-gray-600">
-                  1 Name (as shown on your income tax return). Name is required on this line; do not leave this line blank.
-                </p>
-                <p className="font-medium min-h-[18px]">{name || "\u00A0"}</p>
-              </div>
-
-              {/* Line 2 - Business Name */}
-              <div className="border-b border-black px-3 py-1">
-                <p className="text-[9px] text-gray-600">
-                  2 Business name/disregarded entity name, if different from above
-                </p>
-                <p className="font-medium min-h-[18px]">{businessName || "\u00A0"}</p>
-              </div>
-
-              {/* Line 3 - Tax Classification */}
-              <div className="border-b border-black px-3 py-2">
-                <p className="text-[9px] text-gray-600 mb-1">
-                  3 Check appropriate box for federal tax classification of the person whose name is entered on line 1.
-                </p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
-                  <span>
-                    [{taxClass === "individual" ? "X" : "\u00A0"}] Individual/sole proprietor or single-member LLC
-                  </span>
-                  <span>[{taxClass === "c-corp" ? "X" : "\u00A0"}] C Corporation</span>
-                  <span>[{taxClass === "s-corp" ? "X" : "\u00A0"}] S Corporation</span>
-                  <span>[{taxClass === "partnership" ? "X" : "\u00A0"}] Partnership</span>
-                  <span>[{taxClass === "trust" ? "X" : "\u00A0"}] Trust/estate</span>
-                  <span>
-                    [{taxClass === "llc" ? "X" : "\u00A0"}] LLC - tax classification: {taxClass === "llc" ? llcClass : "___"}
-                  </span>
-                  <span>
-                    [{taxClass === "other" ? "X" : "\u00A0"}] Other: {taxClass === "other" ? otherDesc : "___"}
-                  </span>
-                </div>
-              </div>
-
-              {/* Line 4 - Exemptions */}
-              <div className="border-b border-black px-3 py-1">
-                <p className="text-[9px] text-gray-600">
-                  4 Exemptions (codes apply only to certain entities, not individuals)
-                </p>
-                <div className="flex gap-8 text-[10px]">
-                  <span>Exempt payee code: {exemptPayee || "___"}</span>
-                  <span>Exemption from FATCA reporting code: {exemptFatca || "___"}</span>
-                </div>
-              </div>
-
-              {/* Line 5 - Address */}
-              <div className="border-b border-black px-3 py-1">
-                <p className="text-[9px] text-gray-600">
-                  5 Address (number, street, and apt. or suite no.)
-                </p>
-                <p className="font-medium min-h-[18px]">{address || "\u00A0"}</p>
-              </div>
-
-              {/* Line 6 - City/State/Zip */}
-              <div className="border-b border-black px-3 py-1">
-                <p className="text-[9px] text-gray-600">
-                  6 City, state, and ZIP code
-                </p>
-                <p className="font-medium min-h-[18px]">
-                  {city || state || zip
-                    ? `${city}${city && state ? ", " : ""}${state} ${zip}`
-                    : "\u00A0"}
-                </p>
-              </div>
-
-              {/* Line 7 - Requester / Account numbers */}
-              <div className="border-b border-black px-3 py-1">
-                <div className="flex gap-4">
-                  <div className="flex-1">
-                    <p className="text-[9px] text-gray-600">
-                      7 List account number(s) here (optional)
-                    </p>
-                    <p className="min-h-[18px] text-[10px]">{accountNumbers || "\u00A0"}</p>
-                  </div>
-                  <div className="flex-1 border-l border-black pl-3">
-                    <p className="text-[9px] text-gray-600">
-                      Requester&apos;s name and address (optional)
-                    </p>
-                    <p className="min-h-[18px] text-[10px]">{requesterName || "\u00A0"}</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Part I - TIN */}
-              <div className="border-b-2 border-black px-3 py-2 bg-gray-50">
-                <p className="font-bold text-xs mb-1">Part I - Taxpayer Identification Number (TIN)</p>
-                <p className="text-[9px] text-gray-600 mb-2">
-                  Enter your TIN in the appropriate box. For individuals, this is generally your social security number (SSN).
-                </p>
-                <div className="flex gap-8">
-                  <div>
-                    <p className="text-[9px] font-medium">Social security number</p>
-                    <p className="font-mono text-sm border border-black px-2 py-1 bg-white min-w-[120px]">
-                      {tinType === "ssn" ? formatTin(tin) : "___-__-____"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] font-medium">or Employer identification number</p>
-                    <p className="font-mono text-sm border border-black px-2 py-1 bg-white min-w-[120px]">
-                      {tinType === "ein" ? formatTin(tin) : "__-_______"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Part II - Certification */}
-              <div className="px-3 py-2">
-                <p className="font-bold text-xs mb-1">Part II - Certification</p>
-                <p className="text-[9px] text-gray-600 mb-2">
-                  Under penalties of perjury, I certify that: (1) The number shown on this form is my
-                  correct taxpayer identification number, (2) I am not subject to backup withholding,
-                  (3) I am a U.S. citizen or other U.S. person, and (4) The FATCA code(s) entered on
-                  this form (if any) indicating that I am exempt from FATCA reporting is correct.
-                </p>
-                <div className="flex gap-8 items-end mt-3">
-                  <div className="flex-1 border-b border-black">
-                    <p className="text-[9px] text-gray-600">Signature of U.S. person</p>
-                  </div>
-                  <div className="border-b border-black w-32">
-                    <p className="text-[9px] text-gray-600">Date</p>
-                  </div>
-                </div>
-              </div>
+            <h2 className="text-sm font-medium mb-2">Official IRS W-9 Form</h2>
+            <div className="border border-[var(--border)] rounded-lg overflow-hidden" style={{ height: "85vh" }}>
+              <iframe
+                src="/forms/w9-blank.pdf"
+                title="Official IRS Form W-9"
+                className="w-full h-full"
+                style={{ border: "none" }}
+              />
             </div>
+            <p className="text-xs text-[var(--muted)] mt-2">
+              This is the official IRS Form W-9 (Rev. March 2024). Use the form on the left to prepare your information, then{" "}
+              <a
+                href="https://www.irs.gov/pub/irs-pdf/fw9.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] hover:underline"
+              >
+                download a fillable copy from IRS.gov
+              </a>{" "}
+              to complete and submit.
+            </p>
           </div>
         </div>
       </div>

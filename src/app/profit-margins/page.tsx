@@ -60,29 +60,29 @@ export default function ProfitMarginsIndex() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-4xl font-bold text-blue-600">{industries.length}</div>
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-4xl font-bold text-[var(--accent)]">{industries.length}</div>
           <div className="text-gray-500 mt-1">Industries Covered</div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-4xl font-bold text-blue-600">{avgOverall}%</div>
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-4xl font-bold text-[var(--accent)]">{avgOverall}%</div>
           <div className="text-gray-500 mt-1">Average Across All Industries</div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
-          <div className="text-4xl font-bold text-blue-600">
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 text-center">
+          <div className="text-4xl font-bold text-[var(--accent)]">
             {industryCategories.length}
           </div>
           <div className="text-gray-500 mt-1">Business Categories</div>
         </div>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-12 text-center">
-        <p className="text-blue-800 mb-4">
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 mb-12 text-center">
+        <p className="text-[var(--foreground)] mb-4">
           Want to calculate your own profit margin and see how you compare?
         </p>
         <Link
           href="/tools/profit-margin-calculator"
-          className="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+          className="inline-block bg-[var(--accent)] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[var(--accent-hover)] transition-colors"
         >
           Use the Free Profit Margin Calculator →
         </Link>
@@ -120,10 +120,10 @@ export default function ProfitMarginsIndex() {
                 <Link
                   key={industry.slug}
                   href={`/profit-margins/${industry.slug}`}
-                  className="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-md transition-all group"
+                  className="block bg-[var(--surface)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)] hover:shadow-md transition-all group"
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-semibold text-gray-900 group-hover:text-[var(--accent)] transition-colors">
                       {industry.name}
                     </h3>
                     <span
@@ -142,7 +142,7 @@ export default function ProfitMarginsIndex() {
         );
       })}
 
-      <section className="mt-16 bg-gray-50 rounded-xl p-8">
+      <section className="mt-16 bg-[var(--surface)] rounded-xl p-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
           Understanding Profit Margins
         </h2>

@@ -262,7 +262,7 @@ export default function CashFlowForecast() {
                                 updateMonth(i, "extraIncome", Number(e.target.value) || 0)
                               }
                               onClick={(e) => e.stopPropagation()}
-                              className="w-full border border-[var(--border)] rounded px-2 py-1.5 bg-white text-[var(--foreground)]"
+                              className="w-full border border-[var(--border)] rounded px-2 py-1.5 bg-[var(--background)] text-[var(--foreground)]"
                               placeholder="e.g., 2000 for a one-time project"
                             />
                           </div>
@@ -280,7 +280,7 @@ export default function CashFlowForecast() {
                                 updateMonth(i, "extraExpense", Number(e.target.value) || 0)
                               }
                               onClick={(e) => e.stopPropagation()}
-                              className="w-full border border-[var(--border)] rounded px-2 py-1.5 bg-white text-[var(--foreground)]"
+                              className="w-full border border-[var(--border)] rounded px-2 py-1.5 bg-[var(--background)] text-[var(--foreground)]"
                               placeholder="e.g., 5000 for equipment"
                             />
                           </div>

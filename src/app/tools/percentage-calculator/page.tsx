@@ -211,7 +211,7 @@ export default function PercentageCalculator() {
               <p className="text-xs font-medium text-[var(--muted)] mb-2">
                 Formula
               </p>
-              <code className="text-sm bg-white px-3 py-1.5 rounded border border-[var(--border)] inline-block mb-3">
+              <code className="text-sm bg-[var(--background)] px-3 py-1.5 rounded border border-[var(--border)] inline-block mb-3">
                 {formula}
               </code>
               <p className="text-xs font-medium text-[var(--muted)] mb-2">
