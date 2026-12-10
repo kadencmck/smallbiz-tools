@@ -81,7 +81,7 @@ export default function EmailCapture() {
             marginBottom: "1.5rem",
           }}
         >
-          Join 1,000+ small business owners. No spam, unsubscribe anytime.
+          Free weekly tips for small business owners. No spam, unsubscribe anytime.
         </p>
         <form
           onSubmit={handleSubmit}

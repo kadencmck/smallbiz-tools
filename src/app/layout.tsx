@@ -63,6 +63,20 @@ function Footer() {
   return (
     <footer className="border-t border-[var(--border)] mt-auto no-print">
       <div className="max-w-6xl mx-auto px-4 py-8 text-sm text-[var(--muted)]">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 mb-4">
+          <Link href="/about" className="hover:text-[var(--foreground)]">
+            About
+          </Link>
+          <Link href="/contact" className="hover:text-[var(--foreground)]">
+            Contact
+          </Link>
+          <Link href="/privacy" className="hover:text-[var(--foreground)]">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="hover:text-[var(--foreground)]">
+            Terms of Service
+          </Link>
+        </nav>
         <p>&copy; 2026 SmallBiz Tools. All tools are free to use. No signup required.</p>
       </div>
     </footer>
