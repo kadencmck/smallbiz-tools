@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
 
@@ -81,8 +82,101 @@ export default function W9FormGenerator() {
     if (digits.length <= 9) setTin(digits);
   }
 
-  function handlePrint() {
-    window.print();
+  const [downloading, setDownloading] = useState(false);
+
+  async function handleDownloadW9() {
+    setDownloading(true);
+    try {
+      // Load the official IRS W-9 PDF
+      const resp = await fetch(new URL("/forms/w9-blank.pdf", window.location.origin));
+      if (!resp.ok) throw new Error(`Failed to load W-9 PDF: ${resp.status}`);
+      const pdfBytes = await resp.arrayBuffer();
+      const pdfDoc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const page = pdfDoc.getPages()[0]; // All fields are on page 1
+
+      const fontSize = 10;
+      const checkSize = 8;
+
+      // Field coordinates from the actual PDF form fields (y is from bottom)
+      // Line 1: Name
+      page.drawText(name, { x: 62, y: 664, size: fontSize, font });
+      // Line 2: Business name
+      page.drawText(businessName, { x: 62, y: 640, size: fontSize, font });
+
+      // Line 3: Tax classification checkboxes
+      // Checkbox positions from the PDF: individual=73, c-corp=180, s-corp=252, partnership=324, trust=388.8, llc=73(row2), other=73(row3)
+      const checkmark = "X";
+      if (taxClass === "individual") page.drawText(checkmark, { x: 74, y: 604, size: checkSize, font });
+      if (taxClass === "c-corp") page.drawText(checkmark, { x: 181, y: 604, size: checkSize, font });
+      if (taxClass === "s-corp") page.drawText(checkmark, { x: 253, y: 604, size: checkSize, font });
+      if (taxClass === "partnership") page.drawText(checkmark, { x: 325, y: 604, size: checkSize, font });
+      if (taxClass === "trust") page.drawText(checkmark, { x: 390, y: 604, size: checkSize, font });
+      if (taxClass === "llc") {
+        page.drawText(checkmark, { x: 74, y: 591, size: checkSize, font });
+        page.drawText(llcClass, { x: 422, y: 591, size: fontSize, font });
+      }
+      if (taxClass === "other") {
+        page.drawText(checkmark, { x: 74, y: 555, size: checkSize, font });
+        page.drawText(otherDesc, { x: 166, y: 555, size: fontSize, font });
+      }
+
+      // 3b checkbox (applies to accounts outside US) — skip unless user checked it
+      // Exempt payee code (line 4)
+      page.drawText(exemptPayee, { x: 547, y: 591, size: fontSize, font });
+      // FATCA exemption code
+      page.drawText(exemptFatca, { x: 504, y: 555, size: fontSize, font });
+
+      // Line 5: Address
+      page.drawText(address, { x: 62, y: 496, size: fontSize, font });
+      // Line 6: City, state, ZIP
+      const cityStateZip = [city, state].filter(Boolean).join(", ") + (zip ? ` ${zip}` : "");
+      page.drawText(cityStateZip, { x: 62, y: 472, size: fontSize, font });
+
+      // Requester's name and address (right side)
+      page.drawText(requesterName, { x: 393, y: 482, size: 8, font });
+
+      // Line 7: Account numbers
+      page.drawText(accountNumbers, { x: 62, y: 448, size: fontSize, font });
+
+      // Part I: TIN — SSN boxes (3-2-4 digit groups)
+      const digits = tin.replace(/\D/g, "");
+      if (tinType === "ssn" && digits.length > 0) {
+        // SSN: first 3 digits, next 2, last 4
+        const ssn1 = digits.slice(0, 3);
+        const ssn2 = digits.slice(3, 5);
+        const ssn3 = digits.slice(5, 9);
+        // Field positions from PDF: f1_11 (x:417.6, y:395.968, w:43.2), f1_12 (x:475.2, w:28.8), f1_13 (x:518.4, w:57.6)
+        page.drawText(ssn1, { x: 425, y: 402, size: 12, font });
+        page.drawText(ssn2, { x: 480, y: 402, size: 12, font });
+        page.drawText(ssn3, { x: 525, y: 402, size: 12, font });
+      }
+      if (tinType === "ein" && digits.length > 0) {
+        // EIN: first 2 digits, last 7
+        const ein1 = digits.slice(0, 2);
+        const ein2 = digits.slice(2, 9);
+        // Field positions: f1_14 (x:417.6, y:347.966, w:28.8), f1_15 (x:460.8, w:100.8)
+        page.drawText(ein1, { x: 425, y: 354, size: 12, font });
+        page.drawText(ein2, { x: 467, y: 354, size: 12, font });
+      }
+
+      // Save and download
+      const filledBytes = await pdfDoc.save();
+      const blob = new Blob([filledBytes as unknown as BlobPart], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `W-9_${name.replace(/\s+/g, "_") || "form"}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("PDF generation error:", err);
+      alert("There was an error generating the PDF. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
   }
 
   const taxClassLabels: Record<TaxClassification, string> = {
@@ -326,25 +420,29 @@ export default function W9FormGenerator() {
                 className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm font-mono"
               />
               <p className="text-xs text-[var(--muted)]">
-                Your TIN is never stored or transmitted. It only appears in the preview on this page.
+                Your TIN is never stored or transmitted. It is written directly into the PDF on your device.
               </p>
             </div>
           </fieldset>
 
           <div className="space-y-3">
             <button
-              onClick={handlePrint}
-              className="w-full bg-[var(--accent)] text-white px-4 py-3 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm"
+              onClick={handleDownloadW9}
+              disabled={downloading || !name}
+              className="w-full bg-[var(--accent)] text-white px-4 py-3 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Print / Save as PDF
+              {downloading ? "Generating PDF..." : "Download Filled W-9 PDF"}
             </button>
+            {!name && (
+              <p className="text-xs text-center text-[var(--muted)]">Enter your name above to enable download</p>
+            )}
             <a
               href="https://www.irs.gov/pub/irs-pdf/fw9.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="block text-center text-sm text-[var(--accent)] hover:underline"
             >
-              Download official blank W-9 from IRS.gov
+              Download blank W-9 from IRS.gov
             </a>
           </div>
 
@@ -475,7 +573,7 @@ export default function W9FormGenerator() {
             { step: "Add your business name if different", desc: "If you operate under a DBA (\"doing business as\") or trade name, enter it here. Leave blank if it matches your legal name." },
             { step: "Select your tax classification", desc: "Choose individual/sole proprietor, LLC, C-Corp, S-Corp, partnership, or trust/estate. This determines how the payer reports your income." },
             { step: "Enter your TIN", desc: "Provide your SSN (for individuals) or EIN (for businesses). The tool formats and validates the number automatically." },
-            { step: "Review, sign, and download", desc: "Verify all information matches your tax records, add your electronic signature and date, then download the completed W-9 as a PDF." },
+            { step: "Download and sign", desc: "Click \"Download Filled W-9 PDF\" to get the official IRS form with your information filled in. Print it, sign, date, and send to the requester." },
           ].map((item, i) => (
             <li key={i} className="flex gap-3">
               <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
