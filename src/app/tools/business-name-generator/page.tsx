@@ -316,6 +316,8 @@ export default function BusinessNameGenerator() {
 
       <AdPlaceholder size="rectangle" />
 
+      <AdPlaceholder size="banner" className="no-print" />
+
       {/* FAQ Section */}
       <section className="max-w-4xl mx-auto px-4 py-12 no-print">
         <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
