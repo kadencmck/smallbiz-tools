@@ -36,4 +36,35 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 1 — 2026-12-10 (SEO Fixes)
+
+### Measured
+- SEO audit: Average 99/100, 0 errors, 6 warnings
+- Tool quality audit: Average 88/100, all 35 tools rated "great" (80+)
+- Performance audit: No metrics data (Google credentials not configured)
+- 2 thin content pages flagged (invoice-generator ~219 words, profit-margin-calculator ~214 words)
+- 4 pages with titles over 60 chars
+
+### Actions Taken
+1. **Expanded thin content** on invoice-generator — added "Types of Invoices," "Common Invoicing Mistakes," and "Invoice Payment Terms" sections (~500+ words now)
+2. **Expanded thin content** on profit-margin-calculator — added "Margin Benchmarks by Industry," "Strategies to Improve Margins," and "When to Worry" sections (~500+ words now)
+3. **Shortened 4 page titles** to under 60 chars:
+   - contract-generator: 75 → 60 chars
+   - employee-handbook-generator: 75 → 49 chars
+   - expense-report-generator: 72 → 46 chars
+   - proposal-generator: 79 → 60 chars
+
+### Why
+- Pre-data priority: fix SEO basics before traffic data is available
+- Thin content hurts rankings and ad revenue (less content = worse ad matching)
+- Long titles get truncated in Google search results, reducing CTR
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling
+2. Deploy to Vercel
+3. Connect Google Analytics + Search Console
+4. Apply for AdSense once site has 30 days of content
+
+---
+
 <!-- Future cycles go above this line, newest first -->

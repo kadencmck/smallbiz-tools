@@ -555,6 +555,44 @@ export default function InvoiceGenerator() {
           professional invoice without monthly fees. Your data stays in your
           browser — nothing is stored on our servers.
         </p>
+        <h3 className="text-lg font-semibold mb-2">
+          Types of Invoices for Small Businesses
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          Different business situations call for different invoice types. A <strong>standard invoice</strong> is
+          the most common, sent after delivering goods or services with a set payment due date. A <strong>recurring
+          invoice</strong> is used for ongoing services billed at regular intervals, such as monthly retainers or
+          subscriptions. A <strong>proforma invoice</strong> is a preliminary estimate sent before work begins,
+          giving the client an idea of expected costs. A <strong>credit memo</strong> adjusts a previous invoice
+          downward when a refund or discount is issued. Understanding which type fits your situation helps you
+          maintain clear financial records and set proper expectations with clients.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">
+          Common Invoicing Mistakes to Avoid
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          One of the most frequent invoicing errors is sending invoices late. The longer you wait after
+          completing work, the longer it takes to get paid. Another common mistake is using vague descriptions
+          on line items. Instead of &quot;consulting services,&quot; write &quot;website redesign consultation,
+          2 hours on January 15.&quot; Clients are more likely to pay promptly when they can clearly see what
+          they are being charged for. Failing to include payment instructions is another pitfall — always list
+          your accepted payment methods and account details directly on the invoice. Finally, not following up
+          on overdue invoices costs small businesses thousands of dollars each year. Set a reminder to follow
+          up 3 days after the due date with a polite payment reminder.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">
+          Invoice Payment Terms Explained
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          Payment terms define when and how your client should pay. <strong>Net 30</strong> means payment is
+          due within 30 calendar days of the invoice date. <strong>Net 15</strong> gives clients 15 days and is
+          better for cash flow. <strong>Due on receipt</strong> requests immediate payment but can strain client
+          relationships if not agreed upon in advance. Some businesses offer <strong>2/10 Net 30</strong>, which
+          gives clients a 2% discount if they pay within 10 days, otherwise the full amount is due in 30 days.
+          For larger projects, consider requiring a deposit upfront (typically 25-50%) with the balance due on
+          completion. Choosing the right payment terms depends on your industry norms, your cash flow needs,
+          and your relationship with each client.
+        </p>
       </section>
     </div>
   );

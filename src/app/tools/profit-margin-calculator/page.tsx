@@ -382,6 +382,43 @@ export default function ProfitMarginCalculator() {
           This is the most important margin for understanding your business&apos;s
           true profitability. Formula: Net Profit / Revenue &times; 100
         </p>
+        <h3 className="text-lg font-semibold mb-2">Profit Margin Benchmarks by Industry</h3>
+        <p className="text-[var(--muted)] mb-4">
+          Profit margins vary dramatically across industries, so comparing your numbers to the right
+          benchmark is essential. Software and technology companies often see net margins of 15-25% due
+          to low marginal costs. Professional services firms like accounting, consulting, and legal
+          practices typically achieve 10-20% net margins. Restaurants and food service businesses
+          operate on thin margins of 3-9%, while grocery and retail stores average just 1-3%. Construction
+          companies generally fall in the 5-10% range. Healthcare practices can range from 5% for primary
+          care to 20% or more for specialized services. If your margin falls significantly below your
+          industry average, it signals an opportunity to either raise prices, reduce costs, or both.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Strategies to Improve Your Profit Margin</h3>
+        <p className="text-[var(--muted)] mb-4">
+          Improving profit margins comes down to two levers: increasing revenue per sale or decreasing
+          costs. On the revenue side, consider raising prices by 5-10% — many small businesses undercharge
+          and discover that modest price increases have minimal impact on customer retention. Upselling
+          and cross-selling higher-margin products or services to existing customers is another effective
+          approach. Bundling services together at a slight premium can increase average transaction value
+          while delivering more perceived value to the client.
+        </p>
+        <p className="text-[var(--muted)] mb-4">
+          On the cost side, renegotiating supplier contracts annually can yield savings of 5-15%.
+          Automating repetitive tasks reduces labor costs and frees your team for higher-value work.
+          Reviewing subscriptions and recurring expenses quarterly often reveals tools and services you
+          no longer need. Reducing waste and improving inventory management prevents money from sitting
+          on shelves. Finally, outsourcing non-core functions like bookkeeping or IT support can be more
+          cost-effective than hiring full-time staff, especially for businesses with fewer than 20 employees.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">When to Worry About Your Margins</h3>
+        <p className="text-[var(--muted)] mb-4">
+          Declining margins over three or more consecutive months is a warning sign that requires
+          investigation. Common causes include supplier price increases that were not passed along to
+          customers, scope creep on projects that erodes effective hourly rates, discounting too heavily
+          to win business, and rising overhead costs from growth without proportional revenue increases.
+          Tracking your margins monthly using this calculator helps you spot trends early, before a
+          temporary dip becomes a structural problem that threatens your business.
+        </p>
       </section>
 
       <AffiliateLink

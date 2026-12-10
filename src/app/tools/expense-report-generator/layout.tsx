@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import RelatedTools from "@/components/RelatedTools";
 
 export const metadata: Metadata = {
-  title: "Free Expense Report Generator - Track Business Expenses | SmallBiz Tools",
+  title: "Free Expense Report Generator | SmallBiz Tools",
   description:
     "Create professional expense reports for your small business. Add line items by category, calculate totals automatically, and print or save as PDF. Free online tool.",
 };

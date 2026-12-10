@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import RelatedTools from "@/components/RelatedTools";
 
 export const metadata: Metadata = {
-  title: "Free Employee Handbook Generator - Create Company Policies | SmallBiz Tools",
+  title: "Free Employee Handbook Generator | SmallBiz Tools",
   description:
     "Generate a customized employee handbook for your small business. Select policies to include, add your company name, and get a ready-to-use handbook. Free online tool.",
 };

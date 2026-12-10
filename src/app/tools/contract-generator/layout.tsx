@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import RelatedTools from "@/components/RelatedTools";
 
 export const metadata: Metadata = {
-  title: "Free Contract Generator - Create Business Contracts Online | SmallBiz Tools",
+  title: "Free Contract Generator - Business Contracts | SmallBiz Tools",
   description:
     "Generate professional business contracts in minutes. Choose from service agreements, freelance contracts, consulting agreements, and more. Free template generator.",
 };

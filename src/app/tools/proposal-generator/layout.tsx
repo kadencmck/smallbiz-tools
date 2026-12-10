@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import RelatedTools from "@/components/RelatedTools";
 
 export const metadata: Metadata = {
-  title: "Free Proposal Generator - Create Professional Estimates Online | SmallBiz Tools",
+  title: "Free Proposal Generator - Business Estimates | SmallBiz Tools",
   description:
     "Generate professional business proposals and estimates in minutes. Add line items, terms, and scope of work. Print or save as PDF. Free for small businesses.",
 };
