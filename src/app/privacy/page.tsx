@@ -251,7 +251,71 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            7. Data Security
+            7. California Privacy Rights (CCPA)
+          </h2>
+          <p>
+            If you are a California resident, the California Consumer Privacy Act
+            (CCPA) provides you with additional rights regarding your personal
+            information:
+          </p>
+          <ul className="list-disc pl-6 mt-2 space-y-1 text-[var(--muted)]">
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Right to know:
+              </strong>{" "}
+              You may request that we disclose what personal information we have
+              collected about you, the sources of that information, the business
+              purpose for collecting it, and the categories of third parties with
+              whom we share it.
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Right to delete:
+              </strong>{" "}
+              You may request that we delete the personal information we have
+              collected about you, subject to certain exceptions.
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Right to opt out of sale:
+              </strong>{" "}
+              We do not sell your personal information in the traditional sense.
+              However, the use of advertising cookies by Google AdSense may
+              constitute a &quot;sale&quot; under the CCPA. You can opt out of
+              personalized advertising by visiting{" "}
+              <a
+                href="https://www.google.com/settings/ads"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
+              >
+                Google Ads Settings
+              </a>{" "}
+              or by declining cookies when prompted on our Site.
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Right to non-discrimination:
+              </strong>{" "}
+              We will not discriminate against you for exercising any of your
+              CCPA rights.
+            </li>
+          </ul>
+          <p className="mt-3">
+            To exercise your CCPA rights, contact us at{" "}
+            <a
+              href="mailto:hello@smallbiztools.com"
+              className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
+            >
+              hello@smallbiztools.com
+            </a>{" "}
+            with the subject line &quot;CCPA Request.&quot;
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold mb-3">
+            8. Data Security
           </h2>
           <p>
             We take reasonable measures to protect the information collected
@@ -264,7 +328,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            8. Children&apos;s Privacy
+            9. Children&apos;s Privacy
           </h2>
           <p>
             Our Site is not directed to children under the age of 13. We do not
@@ -277,7 +341,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            9. Changes to This Policy
+            10. Changes to This Policy
           </h2>
           <p>
             We may update this Privacy Policy from time to time. We will notify
@@ -289,7 +353,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3">10. Contact Us</h2>
+          <h2 className="text-xl font-semibold mb-3">11. Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact
             us:

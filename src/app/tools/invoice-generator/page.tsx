@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
+import type Html2Pdf from "html2pdf.js";
 
 interface LineItem {
   id: string;
@@ -71,8 +72,31 @@ export default function InvoiceGenerator() {
   const tax = subtotal * (taxRate / 100);
   const total = subtotal + tax;
 
+  const [downloading, setDownloading] = useState(false);
+
   function handlePrint() {
     window.print();
+  }
+
+  async function handleDownloadPdf() {
+    if (!printRef.current || downloading) return;
+    setDownloading(true);
+    try {
+      const html2pdf: typeof Html2Pdf = (await import("html2pdf.js")).default;
+      const filename = `${invoiceNumber || "invoice"}.pdf`;
+      await html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(printRef.current)
+        .save();
+    } finally {
+      setDownloading(false);
+    }
   }
 
   return (
@@ -264,12 +288,21 @@ export default function InvoiceGenerator() {
             </div>
           </fieldset>
 
-          <button
-            onClick={handlePrint}
-            className="w-full bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors"
-          >
-            Print / Save as PDF
-          </button>
+          <div className="flex gap-3">
+            <button
+              onClick={handleDownloadPdf}
+              disabled={downloading}
+              className="flex-1 bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-60"
+            >
+              {downloading ? "Generating PDF..." : "Download PDF"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="px-6 border border-[var(--border)] rounded-lg py-3 font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            >
+              Print
+            </button>
+          </div>
         </div>
 
         {/* Preview Side */}
@@ -460,7 +493,7 @@ export default function InvoiceGenerator() {
           },
           {
             q: "How do I save my invoice as a PDF?",
-            a: "Click the \"Print / Save as PDF\" button at the bottom of the form. In the print dialog that appears, select \"Save as PDF\" as the destination instead of a physical printer. This works in Chrome, Firefox, Safari, and Edge. The PDF will include all your invoice details formatted professionally."
+            a: "Click the \"Download PDF\" button at the bottom of the form. Your invoice will be generated as a professional PDF file and downloaded directly to your computer — no print dialog needed. You can also use the \"Print\" button if you prefer to print a physical copy or use your browser's built-in Save as PDF option."
           },
           {
             q: "Can I add my business logo to the invoice?",

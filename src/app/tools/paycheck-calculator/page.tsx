@@ -16,30 +16,30 @@ function formatPercent(n: number) {
   return n.toFixed(2) + "%";
 }
 
-// 2024 Federal tax brackets (single)
+// 2025 Federal tax brackets (single)
 const singleBrackets = [
-  { min: 0, max: 11600, rate: 0.10 },
-  { min: 11600, max: 47150, rate: 0.12 },
-  { min: 47150, max: 100525, rate: 0.22 },
-  { min: 100525, max: 191950, rate: 0.24 },
-  { min: 191950, max: 243725, rate: 0.32 },
-  { min: 243725, max: 609350, rate: 0.35 },
-  { min: 609350, max: Infinity, rate: 0.37 },
+  { min: 0, max: 11925, rate: 0.10 },
+  { min: 11925, max: 48475, rate: 0.12 },
+  { min: 48475, max: 103350, rate: 0.22 },
+  { min: 103350, max: 197300, rate: 0.24 },
+  { min: 197300, max: 250525, rate: 0.32 },
+  { min: 250525, max: 626350, rate: 0.35 },
+  { min: 626350, max: Infinity, rate: 0.37 },
 ];
 
-// 2024 Federal tax brackets (married filing jointly)
+// 2025 Federal tax brackets (married filing jointly)
 const marriedBrackets = [
-  { min: 0, max: 23200, rate: 0.10 },
-  { min: 23200, max: 94300, rate: 0.12 },
-  { min: 94300, max: 201050, rate: 0.22 },
-  { min: 201050, max: 383900, rate: 0.24 },
-  { min: 383900, max: 487450, rate: 0.32 },
-  { min: 487450, max: 731200, rate: 0.35 },
-  { min: 731200, max: Infinity, rate: 0.37 },
+  { min: 0, max: 23850, rate: 0.10 },
+  { min: 23850, max: 96950, rate: 0.12 },
+  { min: 96950, max: 206700, rate: 0.22 },
+  { min: 206700, max: 394600, rate: 0.24 },
+  { min: 394600, max: 501050, rate: 0.32 },
+  { min: 501050, max: 751600, rate: 0.35 },
+  { min: 751600, max: Infinity, rate: 0.37 },
 ];
 
 function calcFederalTax(annualIncome: number, filingStatus: string, allowances: number): number {
-  const standardDeduction = filingStatus === "married" ? 29200 : 14600;
+  const standardDeduction = filingStatus === "married" ? 30000 : 15000;
   const allowanceDeduction = allowances * 4300;
   const taxableIncome = Math.max(0, annualIncome - standardDeduction - allowanceDeduction);
 
@@ -80,8 +80,8 @@ export default function PaycheckCalculator() {
   // State tax (simple percentage)
   const stateTax = grossPay * (stateTaxRate / 100);
 
-  // Social Security: 6.2% up to $168,600 (2024)
-  const ssWageCap = 168600;
+  // Social Security: 6.2% up to $176,100 (2025)
+  const ssWageCap = 176100;
   const ssPeriodCap = ssWageCap / periodsPerYear;
   const ssBase = Math.min(grossPay, ssPeriodCap);
   const socialSecurity = ssBase * 0.062;
@@ -353,7 +353,7 @@ export default function PaycheckCalculator() {
         </p>
         <h3 className="text-lg font-semibold mb-2">FICA Taxes: Social Security and Medicare</h3>
         <p className="text-[var(--muted)] mb-4">
-          FICA taxes fund Social Security and Medicare. Social Security tax is 6.2% of your gross pay up to the annual wage base limit ($168,600 in 2024). Medicare tax is 1.45% with no income cap. Together, these taxes represent a significant portion of payroll deductions. Your employer also pays a matching amount for both taxes, making the total FICA contribution 15.3% of your wages.
+          FICA taxes fund Social Security and Medicare. Social Security tax is 6.2% of your gross pay up to the annual wage base limit ($176,100 in 2025). Medicare tax is 1.45% with no income cap. Together, these taxes represent a significant portion of payroll deductions. Your employer also pays a matching amount for both taxes, making the total FICA contribution 15.3% of your wages.
         </p>
         <h3 className="text-lg font-semibold mb-2">State Income Tax</h3>
         <p className="text-[var(--muted)] mb-4">
@@ -424,7 +424,7 @@ export default function PaycheckCalculator() {
             },
             {
               q: "What are FICA taxes and why are they deducted?",
-              a: "FICA stands for the Federal Insurance Contributions Act and includes two taxes: Social Security (6.2% of gross pay up to $168,600 in 2024) and Medicare (1.45% with no cap). These taxes fund retirement benefits and healthcare for seniors and disabled individuals. Your employer matches your FICA contribution, so the total rate is actually 15.3% split equally between you and your employer."
+              a: "FICA stands for the Federal Insurance Contributions Act and includes two taxes: Social Security (6.2% of gross pay up to $176,100 in 2025) and Medicare (1.45% with no cap). These taxes fund retirement benefits and healthcare for seniors and disabled individuals. Your employer matches your FICA contribution, so the total rate is actually 15.3% split equally between you and your employer."
             },
             {
               q: "How do allowances affect my paycheck?",
