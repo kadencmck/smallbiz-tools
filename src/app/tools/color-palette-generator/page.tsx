@@ -151,6 +151,8 @@ export default function ColorPaletteGenerator() {
   const [paletteType, setPaletteType] = useState<PaletteType>("complementary");
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [exportFormat, setExportFormat] = useState<"css" | "scss" | "tailwind" | "json">("css");
+  const [copiedAll, setCopiedAll] = useState(false);
 
   const palette = generatePalette(baseColor, paletteType);
   const [h, s, l] = hexToHsl(baseColor);
@@ -298,11 +300,50 @@ export default function ColorPaletteGenerator() {
             })}
           </div>
 
-          {/* CSS Output */}
+          {/* Export Output */}
           <div className="border border-[var(--border)] rounded-lg p-4">
-            <h3 className="text-sm font-medium mb-2">CSS Variables</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium">Export Palette</h3>
+              <div className="flex items-center gap-2">
+                <select
+                  value={exportFormat}
+                  onChange={(e) => setExportFormat(e.target.value as typeof exportFormat)}
+                  className="text-xs border border-[var(--border)] rounded px-2 py-1"
+                >
+                  <option value="css">CSS Variables</option>
+                  <option value="scss">SCSS Variables</option>
+                  <option value="tailwind">Tailwind Config</option>
+                  <option value="json">JSON</option>
+                </select>
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(
+                      exportFormat === "css"
+                        ? `:root {\n${palette.map((sw, i) => `  --color-${i + 1}: ${sw.hex}; /* ${sw.label} */`).join("\n")}\n}`
+                        : exportFormat === "scss"
+                        ? palette.map((sw, i) => `$color-${i + 1}: ${sw.hex}; // ${sw.label}`).join("\n")
+                        : exportFormat === "tailwind"
+                        ? `// tailwind.config.js\ncolors: {\n  brand: {\n${palette.map((sw, i) => `    ${i === 0 ? "DEFAULT" : i * 100}: '${sw.hex}', // ${sw.label}`).join("\n")}\n  }\n}`
+                        : JSON.stringify(palette.map((sw) => ({ label: sw.label, hex: sw.hex, rgb: hexToRgb(sw.hex), hsl: hexToHsl(sw.hex) })), null, 2)
+                    ).then(() => {
+                      setCopiedAll(true);
+                      setTimeout(() => setCopiedAll(false), 1500);
+                    });
+                  }}
+                  className="text-xs bg-[var(--accent)] text-white px-3 py-1 rounded hover:bg-[var(--accent-hover)] transition-colors"
+                >
+                  {copiedAll ? "Copied!" : "Copy"}
+                </button>
+              </div>
+            </div>
             <pre className="text-xs text-[var(--muted)] font-mono bg-[var(--surface)] rounded p-3 overflow-x-auto">
-              {`:root {\n${palette.map((sw, i) => `  --color-${i + 1}: ${sw.hex}; /* ${sw.label} */`).join("\n")}\n}`}
+              {exportFormat === "css"
+                ? `:root {\n${palette.map((sw, i) => `  --color-${i + 1}: ${sw.hex}; /* ${sw.label} */`).join("\n")}\n}`
+                : exportFormat === "scss"
+                ? palette.map((sw, i) => `$color-${i + 1}: ${sw.hex}; // ${sw.label}`).join("\n")
+                : exportFormat === "tailwind"
+                ? `// tailwind.config.js\ncolors: {\n  brand: {\n${palette.map((sw, i) => `    ${i === 0 ? "DEFAULT" : i * 100}: '${sw.hex}', // ${sw.label}`).join("\n")}\n  }\n}`
+                : JSON.stringify(palette.map((sw) => ({ label: sw.label, hex: sw.hex, rgb: hexToRgb(sw.hex), hsl: hexToHsl(sw.hex) })), null, 2)}
             </pre>
           </div>
         </div>
@@ -332,6 +373,79 @@ export default function ColorPaletteGenerator() {
         <p className="text-[var(--muted)] mb-4">
           When selecting brand colors, accessibility should be a priority. The Web Content Accessibility Guidelines (WCAG) recommend a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text. Ensure your text colors have sufficient contrast against their backgrounds so all users, including those with visual impairments, can read your content. Avoid relying on color alone to convey information and always test your palette across different screens and devices.
         </p>
+      </section>
+
+      {/* Color Psychology Table */}
+      <section className="mt-12 max-w-4xl mx-auto px-4">
+        <h2 className="text-xl font-bold mb-4">Color Psychology for Business</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Color</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Emotions</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Best For</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { color: "Blue", swatch: "#2563eb", emotions: "Trust, stability, calm", bestFor: "Finance, tech, healthcare", examples: "PayPal, IBM, LinkedIn" },
+                { color: "Red", swatch: "#dc2626", emotions: "Urgency, passion, energy", bestFor: "Food, entertainment, sales", examples: "Coca-Cola, YouTube, Netflix" },
+                { color: "Green", swatch: "#16a34a", emotions: "Growth, health, nature", bestFor: "Health, eco, finance", examples: "Whole Foods, Spotify, Starbucks" },
+                { color: "Purple", swatch: "#9333ea", emotions: "Luxury, creativity, wisdom", bestFor: "Beauty, luxury, education", examples: "Cadbury, Hallmark, Twitch" },
+                { color: "Orange", swatch: "#ea580c", emotions: "Warmth, enthusiasm, fun", bestFor: "Retail, food, fitness", examples: "Home Depot, Fanta, Etsy" },
+                { color: "Yellow", swatch: "#eab308", emotions: "Optimism, clarity, warmth", bestFor: "Children, food, leisure", examples: "McDonald's, IKEA, Snapchat" },
+                { color: "Black", swatch: "#171717", emotions: "Sophistication, power, elegance", bestFor: "Luxury, fashion, tech", examples: "Chanel, Nike, Apple" },
+              ].map((row) => (
+                <tr key={row.color} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-4 h-4 rounded-full inline-block border border-[var(--border)]" style={{ backgroundColor: row.swatch }} />
+                      {row.color}
+                    </span>
+                  </td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.emotions}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.bestFor}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.examples}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Palette Type Comparison */}
+      <section className="mt-8 max-w-4xl mx-auto px-4">
+        <h2 className="text-xl font-bold mb-4">Palette Type Comparison</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Type</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Contrast</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Harmony</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { type: "Complementary", contrast: "High", harmony: "Medium", use: "CTAs, bold branding, high-energy designs" },
+                { type: "Analogous", contrast: "Low", harmony: "High", use: "Calm layouts, nature brands, cohesive sites" },
+                { type: "Triadic", contrast: "Medium", harmony: "Medium", use: "Playful designs, children's brands, diverse palettes" },
+                { type: "Split Comp.", contrast: "Medium-High", harmony: "Medium", use: "Balanced contrast without tension" },
+                { type: "Monochromatic", contrast: "Low", harmony: "Very High", use: "Minimalist, luxury, professional brands" },
+              ].map((row) => (
+                <tr key={row.type} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">{row.type}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.contrast}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.harmony}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Tips Section */}

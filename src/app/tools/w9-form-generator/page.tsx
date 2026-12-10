@@ -158,6 +158,75 @@ export default function W9FormGenerator() {
         </p>
       </section>
 
+      {/* Tax Form Comparison Table */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">IRS Tax Forms Comparison</h2>
+        <p className="text-sm text-[var(--muted)] mb-4">Not sure which form you need? Here is how the most common IRS tax forms compare:</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Form</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Purpose</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Who Fills It Out</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Filed With IRS?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { form: "W-9", purpose: "Provide TIN to a business paying you", who: "Contractors, freelancers, vendors", filed: "No — given to the payer" },
+                { form: "W-4", purpose: "Set tax withholding from paycheck", who: "W-2 employees", filed: "No — given to employer" },
+                { form: "W-2", purpose: "Report annual wages and taxes withheld", who: "Employer prepares it", filed: "Yes — by the employer" },
+                { form: "1099-NEC", purpose: "Report non-employee compensation ($600+)", who: "Payer prepares it", filed: "Yes — by the payer" },
+                { form: "1099-MISC", purpose: "Report rents, royalties, other income", who: "Payer prepares it", filed: "Yes — by the payer" },
+                { form: "1099-K", purpose: "Report payment card/app transactions ($600+)", who: "Payment processor prepares it", filed: "Yes — by the processor" },
+              ].map((row) => (
+                <tr key={row.form} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">{row.form}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.purpose}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.who}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.filed}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Tax Classification Comparison */}
+      <section className="max-w-4xl mx-auto px-4 py-4 no-print">
+        <h2 className="text-xl font-bold mb-4">W-9 Tax Classification Guide</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Entity Type</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">W-9 Classification</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">TIN to Use</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">1099 Received?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { entity: "Sole proprietor", classification: "Individual/sole proprietor", tin: "SSN or EIN", receives1099: "Yes" },
+                { entity: "Single-member LLC", classification: "Individual/sole proprietor", tin: "SSN or EIN", receives1099: "Yes" },
+                { entity: "Multi-member LLC", classification: "LLC (C/S/P)", tin: "EIN", receives1099: "Yes (if partnership)" },
+                { entity: "C Corporation", classification: "C Corporation", tin: "EIN", receives1099: "Usually no" },
+                { entity: "S Corporation", classification: "S Corporation", tin: "EIN", receives1099: "Usually no" },
+                { entity: "Partnership", classification: "Partnership", tin: "EIN", receives1099: "Yes" },
+              ].map((row) => (
+                <tr key={row.entity} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">{row.entity}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.classification}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.tin}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.receives1099}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Tips Section */}
       <section className="max-w-4xl mx-auto px-4 py-8 no-print">
         <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>

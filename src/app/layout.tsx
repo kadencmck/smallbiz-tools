@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  verification: {
+    google: "BE_wgteCj09khl05QGf_LwM6AXH7WMzEoWDrqy3Y0As",
+  },
 };
 
 function Header() {

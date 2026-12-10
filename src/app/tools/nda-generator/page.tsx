@@ -3,6 +3,18 @@
 import { useState, useEffect, useRef } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
+import type Html2Pdf from "html2pdf.js";
+
+type NDAPreset = "custom" | "employee" | "contractor" | "investor" | "partnership" | "vendor";
+
+const NDA_PRESETS: Record<NDAPreset, { label: string; purpose: string; mutual: boolean; duration: number; description: string }> = {
+  custom: { label: "Custom NDA", purpose: "", mutual: false, duration: 2, description: "Build your own NDA from scratch with fully customizable fields." },
+  employee: { label: "Employee NDA", purpose: "Protecting proprietary business information, trade secrets, and client data disclosed to the employee during the course of employment", mutual: false, duration: 2, description: "One-way agreement for new hires who will access company secrets." },
+  contractor: { label: "Contractor / Freelancer NDA", purpose: "Protecting confidential business information, project specifications, and proprietary processes shared with the contractor for the purpose of performing contracted services", mutual: false, duration: 3, description: "One-way agreement for independent contractors and freelancers." },
+  investor: { label: "Investor NDA", purpose: "Evaluating a potential investment opportunity, including review of business plans, financial projections, and proprietary technology", mutual: false, duration: 2, description: "Protects your business plan and financials during fundraising." },
+  partnership: { label: "Business Partnership NDA", purpose: "Exploring a potential business partnership or joint venture, including the exchange of proprietary business strategies, client information, and financial data", mutual: true, duration: 3, description: "Mutual NDA for two businesses exploring a collaboration." },
+  vendor: { label: "Vendor / Supplier NDA", purpose: "Sharing proprietary product specifications, pricing structures, and supply chain information for the purpose of evaluating a potential vendor relationship", mutual: false, duration: 2, description: "Protects your specs and pricing when vetting suppliers." },
+};
 
 const US_STATES = [
   "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut",
@@ -22,7 +34,9 @@ function generateNDAText(
   duration: number,
   mutual: boolean,
   effectiveDate: string,
-  governingState: string
+  governingState: string,
+  includeNonSolicit: boolean = false,
+  includeNonCompete: boolean = false
 ) {
   const dp = disclosingParty || "[DISCLOSING PARTY]";
   const rp = receivingParty || "[RECEIVING PARTY]";
@@ -99,19 +113,27 @@ ALL CONFIDENTIAL INFORMATION IS PROVIDED "AS IS." ${mutual ? "NEITHER PARTY" : "
 
 ${mutual ? "Each Party acknowledges" : "The Receiving Party acknowledges"} that any breach of this Agreement may cause irreparable harm for which monetary damages would be inadequate. Therefore, ${mutual ? "the disclosing Party" : "the Disclosing Party"} shall be entitled to seek equitable relief, including injunction and specific performance, in addition to all other remedies available at law or in equity.
 
-9. GOVERNING LAW
+${includeNonSolicit ? `9. NON-SOLICITATION
+
+${mutual ? "Neither Party" : "The Receiving Party"} agrees that during the term of this Agreement and for a period of ${duration} year${duration > 1 ? "s" : ""} after its termination, ${mutual ? "neither Party" : "the Receiving Party"} shall, directly or indirectly, solicit, recruit, or hire any employee, contractor, or consultant of ${mutual ? "the other Party" : "the Disclosing Party"}, or encourage any such person to leave the employment or engagement of ${mutual ? "the other Party" : "the Disclosing Party"}.
+
+` : ""}${includeNonCompete ? `${includeNonSolicit ? "10" : "9"}. NON-COMPETE
+
+${mutual ? "Neither Party" : "The Receiving Party"} agrees that during the term of this Agreement and for a period of ${duration} year${duration > 1 ? "s" : ""} after its termination, ${mutual ? "neither Party" : "the Receiving Party"} shall not, directly or indirectly, engage in any business activity that is competitive with the business of ${mutual ? "the other Party" : "the Disclosing Party"} as it relates to the Purpose described herein, within any geographic area where ${mutual ? "the other Party" : "the Disclosing Party"} conducts business.
+
+` : ""}${includeNonSolicit && includeNonCompete ? "11" : includeNonSolicit || includeNonCompete ? "10" : "9"}. GOVERNING LAW
 
 This Agreement shall be governed by and construed in accordance with the laws of the State of ${state}, without regard to its conflict of laws principles.
 
-10. ENTIRE AGREEMENT
+${includeNonSolicit && includeNonCompete ? "12" : includeNonSolicit || includeNonCompete ? "11" : "10"}. ENTIRE AGREEMENT
 
 This Agreement constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior and contemporaneous agreements, representations, and understandings.
 
-11. AMENDMENTS
+${includeNonSolicit && includeNonCompete ? "13" : includeNonSolicit || includeNonCompete ? "12" : "11"}. AMENDMENTS
 
 This Agreement may not be amended or modified except by a written instrument signed by both Parties.
 
-12. SEVERABILITY
+${includeNonSolicit && includeNonCompete ? "14" : includeNonSolicit || includeNonCompete ? "13" : "12"}. SEVERABILITY
 
 If any provision of this Agreement is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.
 
@@ -146,6 +168,10 @@ export default function NDAGenerator() {
   const [governingState, setGoverningState] = useState("");
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [preset, setPreset] = useState<NDAPreset>("custom");
+  const [includeNonSolicit, setIncludeNonSolicit] = useState(false);
+  const [includeNonCompete, setIncludeNonCompete] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -156,6 +182,37 @@ export default function NDAGenerator() {
     setEffectiveDate(`${yyyy}-${mm}-${dd}`);
   }, []);
 
+  function applyPreset(key: NDAPreset) {
+    setPreset(key);
+    const p = NDA_PRESETS[key];
+    if (key !== "custom") {
+      setPurpose(p.purpose);
+      setMutual(p.mutual);
+      setDuration(p.duration);
+    }
+  }
+
+  async function handleDownloadPdf() {
+    if (!previewRef.current || downloading) return;
+    setDownloading(true);
+    try {
+      const html2pdf: typeof Html2Pdf = (await import("html2pdf.js")).default;
+      const filename = `NDA-${disclosingParty || "Agreement"}.pdf`.replace(/\s+/g, "-");
+      await html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(previewRef.current)
+        .save();
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   const ndaText = generateNDAText(
     disclosingParty,
     receivingParty,
@@ -163,7 +220,9 @@ export default function NDAGenerator() {
     duration,
     mutual,
     effectiveDate,
-    governingState
+    governingState,
+    includeNonSolicit,
+    includeNonCompete
   );
 
   function handleCopy() {
@@ -190,6 +249,28 @@ export default function NDAGenerator() {
       <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
         {/* Inputs */}
         <div className="space-y-6 no-print">
+          <fieldset className="border border-[var(--border)] rounded-lg p-4">
+            <legend className="text-sm font-medium px-2">NDA Template</legend>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {(Object.keys(NDA_PRESETS) as NDAPreset[]).map((key) => (
+                <button
+                  key={key}
+                  onClick={() => applyPreset(key)}
+                  className={`text-left border rounded-lg p-2 text-xs transition-colors ${
+                    preset === key
+                      ? "border-[var(--accent)] bg-[var(--accent)]/10 font-medium"
+                      : "border-[var(--border)] hover:bg-[var(--surface)]"
+                  }`}
+                >
+                  {NDA_PRESETS[key].label}
+                </button>
+              ))}
+            </div>
+            {preset !== "custom" && (
+              <p className="text-xs text-[var(--muted)] mt-2">{NDA_PRESETS[preset].description}</p>
+            )}
+          </fieldset>
+
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
             <legend className="text-sm font-medium px-2">Agreement Type</legend>
             <div className="flex gap-4">
@@ -313,18 +394,51 @@ export default function NDAGenerator() {
             </div>
           </fieldset>
 
+          <fieldset className="border border-[var(--border)] rounded-lg p-4">
+            <legend className="text-sm font-medium px-2">Optional Clauses</legend>
+            <div className="space-y-2">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeNonSolicit}
+                  onChange={(e) => setIncludeNonSolicit(e.target.checked)}
+                  className="accent-[var(--accent)]"
+                />
+                <span className="text-sm">Non-Solicitation Clause</span>
+              </label>
+              <p className="text-xs text-[var(--muted)] ml-6">Prevents the receiving party from recruiting your employees or contractors.</p>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeNonCompete}
+                  onChange={(e) => setIncludeNonCompete(e.target.checked)}
+                  className="accent-[var(--accent)]"
+                />
+                <span className="text-sm">Non-Compete Clause</span>
+              </label>
+              <p className="text-xs text-[var(--muted)] ml-6">Restricts the receiving party from engaging in competing business activities.</p>
+            </div>
+          </fieldset>
+
           <div className="flex gap-3">
             <button
-              onClick={handleCopy}
-              className="flex-1 bg-[var(--accent)] text-white px-4 py-2 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm"
+              onClick={handleDownloadPdf}
+              disabled={downloading}
+              className="flex-1 bg-[var(--accent)] text-white px-4 py-2 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm disabled:opacity-60"
             >
-              {copied ? "Copied!" : "Copy to Clipboard"}
+              {downloading ? "Generating PDF..." : "Download PDF"}
+            </button>
+            <button
+              onClick={handleCopy}
+              className="flex-1 border border-[var(--border)] px-4 py-2 rounded font-medium hover:bg-[var(--surface)] transition-colors text-sm"
+            >
+              {copied ? "Copied!" : "Copy Text"}
             </button>
             <button
               onClick={handlePrint}
-              className="flex-1 border border-[var(--border)] px-4 py-2 rounded font-medium hover:bg-[var(--surface)] transition-colors text-sm"
+              className="border border-[var(--border)] px-4 py-2 rounded font-medium hover:bg-[var(--surface)] transition-colors text-sm"
             >
-              Print / Save PDF
+              Print
             </button>
           </div>
 
@@ -409,7 +523,130 @@ export default function NDAGenerator() {
           enforceable but broad enough to cover all sensitive information that
           may be shared during the business relationship.
         </p>
+        <h3 className="text-lg font-semibold mb-2">
+          Common NDA Mistakes to Avoid
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          One of the most frequent mistakes is making the definition of confidential
+          information too broad or too vague. Courts have invalidated NDAs that
+          attempt to classify &quot;all information&quot; as confidential because such
+          blanket terms are considered unreasonable. Another common error is using
+          excessively long durations. While trade secrets can justify 5+ year terms,
+          most business information loses its competitive value within 2-3 years, and
+          courts in many states will not enforce unreasonably long restrictions. Failing
+          to include proper exclusions is another pitfall — if your NDA does not carve
+          out publicly available information and independently developed work, the
+          receiving party may argue the entire agreement is unenforceable. Finally,
+          many businesses make the mistake of using a one-way NDA when a mutual NDA
+          is appropriate. If both parties will share sensitive information during the
+          relationship, a mutual NDA protects everyone and is easier to negotiate.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">
+          State-by-State NDA Considerations
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          NDA enforceability varies significantly by state. California is notably
+          restrictive — it generally does not enforce non-compete clauses within NDAs,
+          though the confidentiality provisions themselves remain valid. New York
+          courts require NDAs to be reasonable in scope and duration, and may reform
+          (narrow) overly broad terms rather than void the entire agreement. Texas
+          requires that NDAs be ancillary to an otherwise enforceable agreement and
+          supported by consideration. States like Florida and Georgia tend to be more
+          employer-friendly and enforce broader confidentiality restrictions. Regardless
+          of state, all NDAs must have adequate consideration (something of value
+          exchanged by both parties) to be enforceable. When in doubt, selecting the
+          governing state where the disclosing party does business is generally the
+          safest approach.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">
+          Industry-Specific NDA Tips
+        </h3>
+        <p className="text-[var(--muted)] mb-4">
+          <strong>Technology and SaaS:</strong> Include specific references to source
+          code, algorithms, API specifications, and customer usage data. Consider adding
+          provisions about data handling and destruction of digital copies.
+          {" "}<strong>Healthcare:</strong> NDAs in healthcare settings should reference
+          HIPAA compliance and explicitly cover protected health information (PHI).
+          {" "}<strong>Financial services:</strong> Include provisions for regulatory
+          compliance and note that certain disclosures required by financial regulators
+          are excluded from the confidentiality obligation.
+          {" "}<strong>Manufacturing:</strong> Focus on protecting manufacturing
+          processes, supplier relationships, and product specifications. Include
+          provisions about physical prototypes and samples.
+          {" "}<strong>Startups seeking investment:</strong> Keep investor NDAs
+          narrow in scope — many VCs will not sign broad NDAs. Focus on protecting
+          your specific proprietary technology or data rather than general business
+          strategies.
+        </p>
       </section>
+
+      {/* Comparison Table: NDA Types */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">NDA Types Compared</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Feature</th>
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">One-Way (Unilateral)</th>
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Mutual (Bilateral)</th>
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Multilateral</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { feature: "Who is protected?", oneWay: "Only the disclosing party", mutual: "Both parties equally", multi: "All parties (3+)" },
+                { feature: "Common use case", oneWay: "Hiring employees, contractors", mutual: "Partnerships, joint ventures", multi: "Multi-party deals, consortiums" },
+                { feature: "Complexity", oneWay: "Simple", mutual: "Moderate", multi: "High" },
+                { feature: "Negotiation difficulty", oneWay: "Easy — one side sets terms", mutual: "Moderate — both sides review", multi: "Difficult — multiple interests" },
+                { feature: "Typical duration", oneWay: "1-3 years", mutual: "2-5 years", multi: "Varies by project" },
+                { feature: "Cost to draft with attorney", oneWay: "$200-$500", mutual: "$300-$800", multi: "$500-$2,000+" },
+                { feature: "Available in this tool?", oneWay: "Yes", mutual: "Yes", multi: "No (use an attorney)" },
+              ].map((row, i) => (
+                <tr key={i} className={i % 2 === 0 ? "" : "bg-[var(--surface)]/50"}>
+                  <td className="px-4 py-2 border-b border-[var(--border)] font-medium">{row.feature}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{row.oneWay}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{row.mutual}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{row.multi}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* NDA vs. Other Agreements */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">NDA vs. Other Confidentiality Agreements</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Agreement</th>
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Purpose</th>
+                <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">When to Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { name: "NDA (Non-Disclosure Agreement)", purpose: "Prevents sharing of confidential information", when: "Before sharing trade secrets, business plans, or proprietary data" },
+                { name: "Non-Compete Agreement", purpose: "Restricts working for or starting a competing business", when: "Employment contracts, business sales, partnership exits" },
+                { name: "Non-Solicitation Agreement", purpose: "Prevents poaching employees or clients", when: "When an employee or partner leaves your company" },
+                { name: "Confidentiality Clause (in a contract)", purpose: "Embedded confidentiality terms within a larger agreement", when: "Service agreements, vendor contracts, licensing deals" },
+                { name: "Trade Secret Policy", purpose: "Internal company policy for handling secrets", when: "Company-wide employee handbook or onboarding materials" },
+              ].map((row, i) => (
+                <tr key={i} className={i % 2 === 0 ? "" : "bg-[var(--surface)]/50"}>
+                  <td className="px-4 py-2 border-b border-[var(--border)] font-medium">{row.name}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{row.purpose}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{row.when}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <AdPlaceholder size="leaderboard" className="no-print" />
 
       {/* Tips Section */}
       <section className="max-w-4xl mx-auto px-4 py-8 no-print">
@@ -436,11 +673,12 @@ export default function NDAGenerator() {
         <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
         <ol className="space-y-3">
           {[
-            { step: "Select agreement type", desc: "Choose between a one-way NDA (one party discloses) or a mutual NDA (both parties share confidential information)." },
+            { step: "Choose a template", desc: "Select a preset template (Employee, Contractor, Investor, Partnership, or Vendor) to auto-fill common settings, or choose Custom to build from scratch." },
+            { step: "Select agreement type", desc: "Choose between a one-way NDA (one party discloses) or a mutual NDA (both parties share confidential information). Presets set this automatically." },
             { step: "Enter party names and details", desc: "Fill in the full legal names of the disclosing and receiving parties, the purpose of disclosure, and the governing state." },
             { step: "Set the duration", desc: "Choose how long the confidentiality obligation should last. Two years is the most common default for general business relationships." },
             { step: "Review the preview", desc: "Check the live document preview on the right side to make sure all details are correct and the language fits your situation." },
-            { step: "Copy or print your NDA", desc: "Click 'Copy to Clipboard' to paste into a word processor for further editing, or use 'Print / Save PDF' to generate a printable document." },
+            { step: "Download, copy, or print your NDA", desc: "Click 'Download PDF' to save a professional PDF, 'Copy Text' to paste into a word processor, or 'Print' to send directly to your printer." },
           ].map((item, i) => (
             <li key={i} className="flex gap-3">
               <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
