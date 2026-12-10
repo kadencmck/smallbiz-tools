@@ -267,7 +267,7 @@ export default function QRCodeGenerator() {
         <div className="space-y-6">
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
             <legend className="text-sm font-medium px-2">QR Code Type</legend>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               {qrTypes.map((t) => (
                 <button
                   key={t.value}

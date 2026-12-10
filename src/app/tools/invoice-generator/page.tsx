@@ -149,7 +149,7 @@ export default function InvoiceGenerator() {
             <legend className="text-sm font-medium px-2">
               Invoice Details
             </legend>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs text-[var(--muted)]">
                   Invoice #

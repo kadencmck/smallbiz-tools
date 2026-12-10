@@ -69,12 +69,12 @@ export default function AdPlaceholder({ size, className, category }: AdPlacehold
       <div
         className={className}
         data-ad-category={category}
-        style={{ textAlign: "center", margin: "1.5rem auto", maxWidth: dimensions.width }}
+        style={{ textAlign: "center", margin: "1.5rem auto", maxWidth: "100%", width: "100%" }}
       >
         <ins
           ref={adRef}
           className="adsbygoogle"
-          style={{ display: "block", width: dimensions.width, height: dimensions.height }}
+          style={{ display: "block", width: "100%", maxWidth: dimensions.width, height: "auto", minHeight: dimensions.height }}
           data-ad-client={adClient}
           data-ad-slot={adSlot}
           data-ad-format="auto"
@@ -92,7 +92,8 @@ export default function AdPlaceholder({ size, className, category }: AdPlacehold
       style={{
         width: "100%",
         maxWidth: dimensions.width,
-        height: dimensions.height,
+        aspectRatio: `${dimensions.width} / ${dimensions.height}`,
+        maxHeight: dimensions.height,
         border: "1px solid var(--border)",
         borderRadius: "0.375rem",
         display: "flex",

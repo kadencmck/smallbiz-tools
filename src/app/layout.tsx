@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Analytics from "@/components/Analytics";
+import CookieConsent from "@/components/CookieConsent";
 import EmailCapture from "@/components/EmailCapture";
 import JsonLd from "@/components/JsonLd";
 import "./globals.css";
@@ -117,6 +118,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <EmailCapture />
         </Suspense>
         <Footer />
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
       </body>
     </html>
   );

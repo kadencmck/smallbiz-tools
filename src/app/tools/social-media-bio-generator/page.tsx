@@ -35,10 +35,10 @@ function pickFromSeed(arr: string[], seed: number, offset: number): string {
 }
 
 const toneEmojis: Record<Tone, string[]> = {
-  professional: [""],
-  casual: [""],
-  fun: [""],
-  bold: [""],
+  professional: ["\u{1F4BC}", "\u{2728}", "\u{1F3AF}", "\u{1F4C8}", "\u{1F31F}"],
+  casual: ["\u{1F44B}", "\u{2615}", "\u{1F60A}", "\u{1F33F}", "\u{270C}\uFE0F"],
+  fun: ["\u{1F389}", "\u{1F525}", "\u{1F680}", "\u{1F308}", "\u{1F381}"],
+  bold: ["\u{1F4A5}", "\u{26A1}", "\u{1F525}", "\u{1F3C6}", "\u{1F947}"],
 };
 
 const toneConnectors: Record<Tone, string[]> = {

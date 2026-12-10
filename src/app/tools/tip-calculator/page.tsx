@@ -69,7 +69,7 @@ export default function TipCalculator() {
         {/* Tip Percentage */}
         <div>
           <label className="text-sm font-medium mb-2 block">Tip Percentage</label>
-          <div className="grid grid-cols-4 gap-2 mb-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mb-3">
             {TIP_PRESETS.map((pct) => (
               <button
                 key={pct}

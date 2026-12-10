@@ -363,7 +363,7 @@ export default function LogoTextGenerator() {
 
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
             <legend className="text-sm font-medium px-2">Icon Shape</legend>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               {shapeOptions.map((s) => (
                 <button
                   key={s.value}
