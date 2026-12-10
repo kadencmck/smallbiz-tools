@@ -101,8 +101,7 @@ export default function W9FormGenerator() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2 no-print">W-9 Form Generator</h1>
       <p className="text-[var(--muted)] mb-8 no-print">
-        Fill out the fields below to generate a W-9 form preview. Print or save
-        as PDF when finished.
+        Fill out the fields below, then download the official IRS W-9 PDF with your information filled in. Your data never leaves your browser.
       </p>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -334,13 +333,21 @@ export default function W9FormGenerator() {
             </div>
           </fieldset>
 
-          <div className="flex gap-3">
+          <div className="space-y-3">
             <button
               onClick={handlePrint}
-              className="flex-1 bg-[var(--accent)] text-white px-4 py-2 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm"
+              className="w-full bg-[var(--accent)] text-white px-4 py-3 rounded font-medium hover:bg-[var(--accent-hover)] transition-colors text-sm"
             >
               Print / Save as PDF
             </button>
+            <a
+              href="https://www.irs.gov/pub/irs-pdf/fw9.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-center text-sm text-[var(--accent)] hover:underline"
+            >
+              Download official blank W-9 from IRS.gov
+            </a>
           </div>
 
           <div className="border border-amber-300 bg-amber-50 rounded-lg p-4">

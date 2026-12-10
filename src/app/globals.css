@@ -11,7 +11,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0a0a0a;
     --foreground: #ededed;
     --muted: #9ca3af;
@@ -20,6 +20,16 @@
     --accent-hover: #60a5fa;
     --surface: #141414;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --muted: #9ca3af;
+  --border: #2e2e2e;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --surface: #141414;
 }
 
 @theme inline {
@@ -36,6 +46,36 @@ body {
 }
 
 @media print {
-  .no-print { display: none !important; }
-  body { background: white; color: black; }
+  /* Hide site chrome and non-print content */
+  .no-print,
+  header,
+  footer { display: none !important; }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Flatten grids so print-area fills the page */
+  *:has(> .print-area) {
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  /* Clean up the print area itself */
+  .print-area {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide sticky positioning in print */
+  .sticky {
+    position: static !important;
+  }
 }

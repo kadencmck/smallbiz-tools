@@ -18,6 +18,7 @@ export default function AffiliateLink({
       href={href}
       target="_blank"
       rel={sponsored ? "sponsored nofollow noopener" : "noopener noreferrer"}
+      className="no-print"
       style={{
         display: "block",
         border: "1px solid var(--border)",

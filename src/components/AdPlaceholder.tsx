@@ -67,7 +67,7 @@ export default function AdPlaceholder({ size, className, category }: AdPlacehold
 
     return (
       <div
-        className={className}
+        className={`no-print ${className || ""}`}
         data-ad-category={category}
         style={{ textAlign: "center", margin: "1.5rem auto", maxWidth: "100%", width: "100%" }}
       >
@@ -87,7 +87,7 @@ export default function AdPlaceholder({ size, className, category }: AdPlacehold
   // Development placeholder
   return (
     <div
-      className={className}
+      className={`no-print ${className || ""}`}
       data-ad-category={category}
       style={{
         width: "100%",

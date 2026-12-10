@@ -190,7 +190,7 @@ export default function RelatedTools({ currentSlug }: { currentSlug: string }) {
   if (!slugs || slugs.length === 0) return null;
 
   return (
-    <section style={{ marginTop: "3rem" }}>
+    <section className="no-print" style={{ marginTop: "3rem" }}>
       <h2
         style={{
           fontSize: "1.25rem",
