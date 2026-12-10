@@ -77,7 +77,8 @@ Just say: "Update all URLs from smallbiz-tools.vercel.app to mydomain.com"
    - Site too new (wait longer)
    - Not enough original content (the automation will keep adding)
    - Missing privacy policy or about page (we're adding these now)
-6. **If approved**: Add to Vercel env vars:
+6. **CRITICAL: Never ask friends/family to click ads.** Google detects coordinated clicks from the same social circle/geography and will permanently ban your account. You get one AdSense account ever — no appeals. Let real organic visitors interact with ads naturally.
+7. **If approved**: Add to Vercel env vars:
    - `NEXT_PUBLIC_ADSENSE_CLIENT` = `ca-pub-XXXXXXXXXX`
 7. In AdSense dashboard → Turn on **Auto Ads** (lets Google AI optimize ad placement)
 
