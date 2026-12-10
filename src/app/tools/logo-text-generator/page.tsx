@@ -1,516 +1,646 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
-import AffiliateLink from "@/components/AffiliateLink";
 
-const fontOptions = [
-  { label: "Inter (Modern Sans)", value: "Inter, system-ui, sans-serif", className: "" },
-  { label: "Georgia (Classic Serif)", value: "Georgia, 'Times New Roman', serif", className: "" },
-  { label: "Courier New (Mono)", value: "'Courier New', monospace", className: "" },
-  { label: "Arial Black (Bold Sans)", value: "'Arial Black', 'Helvetica Neue', sans-serif", className: "" },
-  { label: "Trebuchet MS (Friendly)", value: "'Trebuchet MS', 'Lucida Sans', sans-serif", className: "" },
-  { label: "Palatino (Elegant Serif)", value: "'Palatino Linotype', 'Book Antiqua', Palatino, serif", className: "" },
-  { label: "Impact (Display)", value: "Impact, 'Arial Narrow Bold', sans-serif", className: "" },
-  { label: "Verdana (Clean)", value: "Verdana, Geneva, sans-serif", className: "" },
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+const FULL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+
+const PRESET_SHIFTS = [
+  { label: "9:00 AM - 5:00 PM", start: "09:00", end: "17:00" },
+  { label: "8:00 AM - 4:00 PM", start: "08:00", end: "16:00" },
+  { label: "6:00 AM - 2:00 PM", start: "06:00", end: "14:00" },
+  { label: "2:00 PM - 10:00 PM", start: "14:00", end: "22:00" },
+  { label: "10:00 PM - 6:00 AM", start: "22:00", end: "06:00" },
+  { label: "7:00 AM - 3:00 PM", start: "07:00", end: "15:00" },
+  { label: "3:00 PM - 11:00 PM", start: "15:00", end: "23:00" },
+  { label: "OFF", start: "", end: "" },
 ];
 
-type Layout = "horizontal" | "stacked" | "centered";
-type Shape = "none" | "circle" | "square" | "diamond" | "hexagon";
+type Shift = {
+  start: string; // "HH:MM" 24h or ""
+  end: string;   // "HH:MM" 24h or ""
+  isOff: boolean;
+};
 
-const shapeOptions: { value: Shape; label: string }[] = [
-  { value: "none", label: "No Icon" },
-  { value: "circle", label: "Circle" },
-  { value: "square", label: "Square" },
-  { value: "diamond", label: "Diamond" },
-  { value: "hexagon", label: "Hexagon" },
-];
+type Employee = {
+  id: string;
+  name: string;
+  shifts: Record<string, Shift>; // key is day index "0"-"6"
+};
 
-function getInitials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
+let idCounter = 0;
+function generateId(): string {
+  idCounter++;
+  return "emp-" + idCounter;
 }
 
-function ShapeIcon({ shape, color, bgColor, initials, size }: {
-  shape: Shape;
-  color: string;
-  bgColor: string;
-  initials: string;
-  size: number;
-}) {
-  if (shape === "none") return null;
-
-  const iconSize = size;
-  const fontSize = iconSize * 0.4;
-
-  const shapeStyles: Record<string, React.CSSProperties> = {
-    circle: {
-      width: iconSize, height: iconSize, borderRadius: "50%",
-      backgroundColor: color, display: "flex", alignItems: "center", justifyContent: "center",
-    },
-    square: {
-      width: iconSize, height: iconSize, borderRadius: iconSize * 0.12,
-      backgroundColor: color, display: "flex", alignItems: "center", justifyContent: "center",
-    },
-    diamond: {
-      width: iconSize * 0.75, height: iconSize * 0.75, borderRadius: iconSize * 0.08,
-      backgroundColor: color, display: "flex", alignItems: "center", justifyContent: "center",
-      transform: "rotate(45deg)",
-    },
-    hexagon: {
-      width: iconSize, height: iconSize, backgroundColor: color,
-      clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-      display: "flex", alignItems: "center", justifyContent: "center",
-    },
-  };
-
-  return (
-    <div style={shapeStyles[shape]}>
-      <span
-        style={{
-          color: bgColor,
-          fontSize,
-          fontWeight: 700,
-          lineHeight: 1,
-          transform: shape === "diamond" ? "rotate(-45deg)" : undefined,
-        }}
-      >
-        {initials}
-      </span>
-    </div>
-  );
+function emptyShift(): Shift {
+  return { start: "", end: "", isOff: false };
 }
 
-function LogoPreview({
-  name, tagline, font, textColor, bgColor, layout, shape, scale,
-}: {
-  name: string; tagline: string; font: string; textColor: string;
-  bgColor: string; layout: Layout; shape: Shape; scale: number;
-}) {
-  const displayName = name || "Your Brand";
-  const initials = getInitials(displayName);
-  const baseFontSize = 32 * scale;
-  const taglineFontSize = 14 * scale;
-  const iconSize = 48 * scale;
-  const gap = 12 * scale;
-  const padding = 24 * scale;
-
-  const isStacked = layout === "stacked" || layout === "centered";
-  const isCentered = layout === "centered";
-
-  return (
-    <div
-      style={{
-        backgroundColor: bgColor,
-        padding,
-        display: "flex",
-        flexDirection: isStacked ? "column" : "row",
-        alignItems: isCentered ? "center" : isStacked ? "flex-start" : "center",
-        gap,
-        width: "100%",
-        minHeight: iconSize + padding * 2,
-      }}
-    >
-      <ShapeIcon shape={shape} color={textColor} bgColor={bgColor} initials={initials} size={iconSize} />
-      <div style={{ textAlign: isCentered ? "center" : "left" }}>
-        <div
-          style={{
-            fontFamily: font,
-            fontSize: baseFontSize,
-            fontWeight: 700,
-            color: textColor,
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {displayName}
-        </div>
-        {tagline && (
-          <div
-            style={{
-              fontFamily: font,
-              fontSize: taglineFontSize,
-              color: textColor,
-              opacity: 0.7,
-              marginTop: 4 * scale,
-              letterSpacing: "0.05em",
-              textTransform: "uppercase",
-            }}
-          >
-            {tagline}
-          </div>
-        )}
-      </div>
-    </div>
-  );
+function createEmployee(name: string): Employee {
+  const shifts: Record<string, Shift> = {};
+  for (let i = 0; i < 7; i++) {
+    shifts[String(i)] = emptyShift();
+  }
+  return { id: generateId(), name, shifts };
 }
 
-const logoFaqs = [
+function formatTime24to12(time24: string): string {
+  if (!time24) return "";
+  const [hStr, mStr] = time24.split(":");
+  let h = parseInt(hStr, 10);
+  const m = mStr || "00";
+  const ampm = h >= 12 ? "PM" : "AM";
+  if (h === 0) h = 12;
+  else if (h > 12) h -= 12;
+  return `${h}:${m} ${ampm}`;
+}
+
+function calculateShiftHours(shift: Shift): number {
+  if (shift.isOff || !shift.start || !shift.end) return 0;
+  const [sh, sm] = shift.start.split(":").map(Number);
+  const [eh, em] = shift.end.split(":").map(Number);
+  let startMin = sh * 60 + sm;
+  let endMin = eh * 60 + em;
+  // Handle overnight shifts
+  if (endMin <= startMin) {
+    endMin += 24 * 60;
+  }
+  return (endMin - startMin) / 60;
+}
+
+function getEmployeeTotalHours(emp: Employee): number {
+  let total = 0;
+  for (let i = 0; i < 7; i++) {
+    total += calculateShiftHours(emp.shifts[String(i)]);
+  }
+  return total;
+}
+
+function getShiftDisplay(shift: Shift): string {
+  if (shift.isOff) return "OFF";
+  if (!shift.start || !shift.end) return "";
+  return `${formatTime24to12(shift.start)} - ${formatTime24to12(shift.end)}`;
+}
+
+function getMonday(dateStr: string): string {
+  if (!dateStr) return "";
+  const d = new Date(dateStr + "T00:00:00");
+  const day = d.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diff);
+  return d.toISOString().split("T")[0];
+}
+
+function formatDateHeader(mondayStr: string, dayIndex: number): string {
+  if (!mondayStr) return DAYS[dayIndex];
+  const d = new Date(mondayStr + "T00:00:00");
+  d.setDate(d.getDate() + dayIndex);
+  const month = d.getMonth() + 1;
+  const date = d.getDate();
+  return `${DAYS[dayIndex]} ${month}/${date}`;
+}
+
+const scheduleFaqs = [
   {
-    q: "Can I use a text-based logo as my official business logo?",
-    a: "Absolutely. Many of the world's most iconic brands use text-based logos, also called wordmarks or logotypes. Google, Coca-Cola, FedEx, and Netflix all rely on typography as the core of their visual identity. A well-designed text logo is professional, versatile, and ensures your brand name is always front and center. It is an especially smart choice for new businesses establishing name recognition.",
+    q: "How many hours can an employee work per week before overtime applies?",
+    a: "Under the federal Fair Labor Standards Act (FLSA), non-exempt employees are entitled to overtime pay at 1.5 times their regular rate for any hours worked over 40 in a workweek. Some states have additional daily overtime rules. For example, California requires overtime after 8 hours in a single day and double time after 12 hours. Always check both federal and state labor laws for your location.",
   },
   {
-    q: "What font style works best for a business logo?",
-    a: "The best font depends on your industry and brand personality. Serif fonts like Georgia convey tradition, trust, and authority, making them ideal for law firms, financial services, and luxury brands. Sans-serif fonts like Inter feel modern and clean, suiting tech companies and startups. Display fonts add creative flair for design agencies and entertainment brands. Always prioritize legibility at small sizes.",
+    q: "Am I required to give employees a break during their shift?",
+    a: "Federal law does not require meal or rest breaks, but most states have their own requirements. Many states mandate a 30-minute unpaid meal break for shifts over 5 or 6 hours, and some require 10-minute paid rest breaks for every 4 hours worked. Check your state labor department website for specific break requirements that apply to your business.",
   },
   {
-    q: "What file format should I save my logo in?",
-    a: "For digital use, PNG is the most versatile format because it supports transparency and works across websites, social media, and email. For print, you ideally want a vector format like SVG or PDF. This generator exports PNG files, which work well for most small business needs including websites, social profiles, business cards, and digital marketing materials.",
+    q: "How far in advance should I post the employee schedule?",
+    a: "Best practice is to post schedules at least 2 weeks in advance so employees can plan their personal lives. Some cities and states have predictive scheduling laws that require 7 to 14 days advance notice, with penalties for last-minute changes. Industries like retail and food service are most commonly affected by these laws. Even without legal requirements, consistent advance scheduling reduces no-shows and improves morale.",
   },
   {
-    q: "How do I make my logo look good on both light and dark backgrounds?",
-    a: "Create multiple versions of your logo for different contexts. This generator includes color variation previews showing your logo on both dark and light backgrounds. Most brands maintain a primary full-color version, a monochrome version for formal documents, and a reversed (white-on-dark) version for dark backgrounds. The swap colors button makes it easy to preview reversed versions.",
+    q: "What is the best way to handle shift swaps between employees?",
+    a: "Establish a clear shift swap policy in your employee handbook. Require all swaps to be approved by a manager before they take effect. This protects you from liability issues such as overtime violations or minor labor law conflicts. Many businesses use a written swap request form or a shared communication channel. Always update the official schedule after approving a swap.",
   },
   {
-    q: "Should my logo include an icon or just text?",
-    a: "Starting with a text-only logo is perfectly fine and even recommended for new businesses. Text logos are simpler, more versatile, and immediately communicate your brand name. You can add an icon shape using this generator for a more polished look. As your business grows and your budget allows, consider hiring a professional designer to create a custom icon or logomark.",
+    q: "How do I schedule employees fairly to avoid favoritism complaints?",
+    a: "Rotate desirable and undesirable shifts (weekends, holidays, closing shifts) evenly among qualified staff. Use a consistent system such as seniority-based rotation or a round-robin approach. Document your scheduling criteria so employees understand how decisions are made. Transparency is the best defense against favoritism claims. Allow employees to state preferences, but make final decisions based on business needs and fair distribution.",
+  },
+  {
+    q: "Can I require employees to be on call without paying them?",
+    a: "It depends on how restricted the employee is during on-call time. If an employee must stay at or near the workplace and cannot use the time for personal activities, that time is generally considered compensable work time under the FLSA. If the employee is free to go about their normal activities and simply needs to be reachable, on-call time is typically not compensable. State laws may vary, so consult your state labor department or an employment attorney for guidance.",
   },
 ];
 
-export default function LogoTextGenerator() {
-  const [name, setName] = useState("Bright Studio");
-  const [tagline, setTagline] = useState("Design that delivers");
-  const [fontIdx, setFontIdx] = useState(0);
-  const [textColor, setTextColor] = useState("#1e293b");
-  const [bgColor, setBgColor] = useState("#ffffff");
-  const [layout, setLayout] = useState<Layout>("horizontal");
-  const [shape, setShape] = useState<Shape>("circle");
+export default function EmployeeScheduleMaker() {
+  const [businessName, setBusinessName] = useState("");
+  const [weekOf, setWeekOf] = useState("");
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [newEmpName, setNewEmpName] = useState("");
+  const [editingCell, setEditingCell] = useState<{ empId: string; dayIdx: number } | null>(null);
+  const [cellStart, setCellStart] = useState("");
+  const [cellEnd, setCellEnd] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+  const scheduleRef = useRef<HTMLDivElement>(null);
 
-  const font = fontOptions[fontIdx].value;
+  // Initialize date on client only
+  useEffect(() => {
+    const today = new Date();
+    const monday = getMonday(today.toISOString().split("T")[0]);
+    setWeekOf(monday);
+  }, []);
+
+  const handleWeekChange = useCallback((dateStr: string) => {
+    const monday = getMonday(dateStr);
+    setWeekOf(monday);
+  }, []);
+
+  const addEmployee = useCallback(() => {
+    const trimmed = newEmpName.trim();
+    if (!trimmed) return;
+    setEmployees((prev) => [...prev, createEmployee(trimmed)]);
+    setNewEmpName("");
+  }, [newEmpName]);
+
+  const removeEmployee = useCallback((id: string) => {
+    setEmployees((prev) => prev.filter((e) => e.id !== id));
+    if (editingCell?.empId === id) setEditingCell(null);
+  }, [editingCell]);
+
+  const openCellEditor = useCallback((empId: string, dayIdx: number) => {
+    const emp = employees.find((e) => e.id === empId);
+    if (!emp) return;
+    const shift = emp.shifts[String(dayIdx)];
+    setCellStart(shift.isOff ? "" : shift.start);
+    setCellEnd(shift.isOff ? "" : shift.end);
+    setEditingCell({ empId, dayIdx });
+  }, [employees]);
+
+  const applyShift = useCallback((start: string, end: string, isOff: boolean) => {
+    if (!editingCell) return;
+    setEmployees((prev) =>
+      prev.map((emp) => {
+        if (emp.id !== editingCell.empId) return emp;
+        const newShifts = { ...emp.shifts };
+        newShifts[String(editingCell.dayIdx)] = { start: isOff ? "" : start, end: isOff ? "" : end, isOff };
+        return { ...emp, shifts: newShifts };
+      })
+    );
+    setEditingCell(null);
+  }, [editingCell]);
+
+  const applyPreset = useCallback((preset: typeof PRESET_SHIFTS[number]) => {
+    if (preset.label === "OFF") {
+      applyShift("", "", true);
+    } else {
+      applyShift(preset.start, preset.end, false);
+    }
+  }, [applyShift]);
+
+  const quickFillAll = useCallback((mode: "fullweek" | "weekdays" | "clear") => {
+    setEmployees((prev) =>
+      prev.map((emp) => {
+        const newShifts: Record<string, Shift> = {};
+        for (let i = 0; i < 7; i++) {
+          if (mode === "clear") {
+            newShifts[String(i)] = emptyShift();
+          } else if (mode === "fullweek") {
+            newShifts[String(i)] = { start: "09:00", end: "17:00", isOff: false };
+          } else if (mode === "weekdays") {
+            if (i < 5) {
+              newShifts[String(i)] = { start: "09:00", end: "17:00", isOff: false };
+            } else {
+              newShifts[String(i)] = { start: "", end: "", isOff: true };
+            }
+          }
+        }
+        return { ...emp, shifts: newShifts };
+      })
+    );
+  }, []);
 
   const handlePrint = useCallback(() => {
-    const el = previewRef.current;
+    const el = scheduleRef.current;
     if (!el) return;
     const printWin = window.open("", "_blank");
     if (!printWin) return;
     printWin.document.write(`
       <!DOCTYPE html>
-      <html><head><title>Logo - ${name || "Your Brand"}</title>
+      <html><head><title>Schedule - ${businessName || "Employee Schedule"}</title>
       <style>
-        body { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-        @media print { body { margin: 0; } }
+        body { margin: 20px; font-family: system-ui, -apple-system, sans-serif; }
+        h2 { margin: 0 0 4px; }
+        p { margin: 0 0 16px; color: #666; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: center; }
+        th { background: #f5f5f5; font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; font-weight: 600; }
+        .off { color: #999; font-style: italic; }
+        .summary-row td { background: #f9f9f9; font-weight: 600; }
+        @media print { body { margin: 10px; } }
       </style>
-      </head><body>${el.innerHTML}</body></html>
+      </head><body>
+        ${el.querySelector(".print-content")?.innerHTML || el.innerHTML}
+      </body></html>
     `);
     printWin.document.close();
     printWin.focus();
     printWin.print();
-  }, [name]);
+  }, [businessName]);
 
-  const handleDownload = useCallback(() => {
-    const el = previewRef.current;
-    if (!el) return;
+  const handleCopy = useCallback(() => {
+    if (employees.length === 0) return;
+    const header = businessName ? `${businessName} - ` : "";
+    const weekLabel = weekOf ? `Week of ${weekOf}` : "Weekly Schedule";
+    let text = `${header}${weekLabel}\n\n`;
 
-    const canvas = document.createElement("canvas");
-    const scale = 3;
-    const width = el.offsetWidth * scale;
-    const height = el.offsetHeight * scale;
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const colWidths = [16, ...DAYS.map(() => 22)];
+    const divider = colWidths.map((w) => "-".repeat(w)).join("+") + "\n";
 
-    const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-        <foreignObject width="100%" height="100%">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="transform:scale(${scale});transform-origin:top left;">
-            ${el.innerHTML}
-          </div>
-        </foreignObject>
-      </svg>
-    `;
+    // Header row
+    text += "Employee".padEnd(colWidths[0]);
+    DAYS.forEach((d, i) => {
+      const label = weekOf ? formatDateHeader(weekOf, i) : d;
+      text += "|" + label.padEnd(colWidths[i + 1]);
+    });
+    text += "|Hours\n" + divider;
 
-    const img = new Image();
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0);
-      const link = document.createElement("a");
-      link.download = `logo-${(name || "brand").toLowerCase().replace(/\s+/g, "-")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }, [name]);
+    // Employee rows
+    employees.forEach((emp) => {
+      text += emp.name.padEnd(colWidths[0]);
+      for (let i = 0; i < 7; i++) {
+        const display = getShiftDisplay(emp.shifts[String(i)]) || "-";
+        text += "|" + display.padEnd(colWidths[i + 1]);
+      }
+      text += "|" + getEmployeeTotalHours(emp).toFixed(1) + "\n";
+    });
+
+    text += divider;
+
+    // Headcount row
+    text += "Headcount".padEnd(colWidths[0]);
+    let totalWeeklyHours = 0;
+    for (let i = 0; i < 7; i++) {
+      let count = 0;
+      employees.forEach((emp) => {
+        const shift = emp.shifts[String(i)];
+        if (!shift.isOff && shift.start && shift.end) count++;
+      });
+      text += "|" + String(count).padEnd(colWidths[i + 1]);
+    }
+    employees.forEach((emp) => { totalWeeklyHours += getEmployeeTotalHours(emp); });
+    text += "|" + totalWeeklyHours.toFixed(1) + "\n";
+
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, [employees, businessName, weekOf]);
+
+  // Compute summary stats
+  const dayCounts: number[] = [];
+  const dayHours: number[] = [];
+  let totalWeeklyHours = 0;
+  for (let i = 0; i < 7; i++) {
+    let count = 0;
+    let hours = 0;
+    employees.forEach((emp) => {
+      const shift = emp.shifts[String(i)];
+      if (!shift.isOff && shift.start && shift.end) {
+        count++;
+        hours += calculateShiftHours(shift);
+      }
+    });
+    dayCounts.push(count);
+    dayHours.push(hours);
+  }
+  employees.forEach((emp) => { totalWeeklyHours += getEmployeeTotalHours(emp); });
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Logo Text Generator</h1>
+        <h1 className="text-3xl font-bold mb-2">Employee Schedule Maker</h1>
         <p className="text-[var(--muted)]">
-          Design a professional text-based logo for your business. Choose fonts, colors, layouts, and icon shapes. Preview at multiple sizes.
+          Build a weekly employee work schedule. Add employees, assign shifts for each day, and see total hours at a glance. Print or copy when done.
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[320px,1fr] gap-8">
-        {/* Controls */}
-        <div className="space-y-5">
-          <fieldset className="border border-[var(--border)] rounded-lg p-4">
-            <legend className="text-sm font-medium px-2">Text</legend>
-            <div className="space-y-3">
-              <div>
-                <label className="text-sm text-[var(--muted)] mb-1 block">Business Name</label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your Business Name"
-                  className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="text-sm text-[var(--muted)] mb-1 block">Tagline (optional)</label>
-                <input
-                  type="text"
-                  value={tagline}
-                  onChange={(e) => setTagline(e.target.value)}
-                  placeholder="Your tagline or slogan"
-                  className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset className="border border-[var(--border)] rounded-lg p-4">
-            <legend className="text-sm font-medium px-2">Font</legend>
-            <div className="space-y-1">
-              {fontOptions.map((f, i) => (
-                <button
-                  key={i}
-                  onClick={() => setFontIdx(i)}
-                  className={`w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                    fontIdx === i
-                      ? "bg-[var(--accent)] text-white"
-                      : "hover:bg-[var(--surface)]"
-                  }`}
-                  style={{ fontFamily: fontIdx === i ? undefined : f.value }}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="border border-[var(--border)] rounded-lg p-4">
-            <legend className="text-sm font-medium px-2">Colors</legend>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="space-y-1">
-                <span className="text-sm text-[var(--muted)]">Text</span>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={textColor}
-                    onChange={(e) => setTextColor(e.target.value)}
-                    className="w-8 h-8 border border-[var(--border)] rounded cursor-pointer"
-                  />
-                  <input
-                    type="text"
-                    value={textColor}
-                    onChange={(e) => setTextColor(e.target.value)}
-                    className="flex-1 border border-[var(--border)] rounded px-2 py-1 text-xs font-mono"
-                  />
-                </div>
-              </label>
-              <label className="space-y-1">
-                <span className="text-sm text-[var(--muted)]">Background</span>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={bgColor}
-                    onChange={(e) => setBgColor(e.target.value)}
-                    className="w-8 h-8 border border-[var(--border)] rounded cursor-pointer"
-                  />
-                  <input
-                    type="text"
-                    value={bgColor}
-                    onChange={(e) => setBgColor(e.target.value)}
-                    className="flex-1 border border-[var(--border)] rounded px-2 py-1 text-xs font-mono"
-                  />
-                </div>
-              </label>
-            </div>
-            <button
-              onClick={() => { setTextColor(bgColor); setBgColor(textColor); }}
-              className="w-full mt-2 px-3 py-1.5 text-xs border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
-            >
-              Swap Colors
-            </button>
-          </fieldset>
-
-          <fieldset className="border border-[var(--border)] rounded-lg p-4">
-            <legend className="text-sm font-medium px-2">Layout</legend>
-            <div className="flex gap-2">
-              {(["horizontal", "stacked", "centered"] as Layout[]).map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLayout(l)}
-                  className={`flex-1 px-2 py-2 rounded text-xs capitalize transition-colors ${
-                    layout === l
-                      ? "bg-[var(--accent)] text-white"
-                      : "border border-[var(--border)] hover:bg-[var(--surface)]"
-                  }`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="border border-[var(--border)] rounded-lg p-4">
-            <legend className="text-sm font-medium px-2">Icon Shape</legend>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-              {shapeOptions.map((s) => (
-                <button
-                  key={s.value}
-                  onClick={() => setShape(s.value)}
-                  className={`px-2 py-2 rounded text-xs transition-colors ${
-                    shape === s.value
-                      ? "bg-[var(--accent)] text-white"
-                      : "border border-[var(--border)] hover:bg-[var(--surface)]"
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+      {/* Top Controls */}
+      <div className="grid sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label className="text-sm text-[var(--muted)] mb-1 block">Business Name (optional)</label>
+          <input
+            type="text"
+            value={businessName}
+            onChange={(e) => setBusinessName(e.target.value)}
+            placeholder="Acme Coffee Shop"
+            className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+          />
         </div>
-
-        {/* Preview */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-lg font-semibold mb-3">Live Preview</h2>
-
-            {/* Main preview */}
-            <div className="border border-[var(--border)] rounded-lg overflow-hidden mb-6" ref={previewRef}>
-              <LogoPreview
-                name={name} tagline={tagline} font={font} textColor={textColor}
-                bgColor={bgColor} layout={layout} shape={shape} scale={1}
-              />
-            </div>
-
-            {/* Action buttons */}
-            <div className="flex gap-3 mb-8">
-              <button
-                onClick={handleDownload}
-                className="flex-1 px-4 py-3 bg-[var(--accent)] text-white rounded-lg hover:bg-[var(--accent-hover)] transition-colors font-medium"
-              >
-                Download PNG
-              </button>
-              <button
-                onClick={handlePrint}
-                className="px-4 py-3 border border-[var(--border)] rounded-lg hover:bg-[var(--surface)] transition-colors font-medium"
-              >
-                Print
-              </button>
-            </div>
-          </div>
-
-          {/* Size previews */}
-          <div>
-            <h3 className="text-sm font-semibold mb-3 text-[var(--muted)]">Preview at Different Sizes</h3>
-            <div className="grid sm:grid-cols-3 gap-4">
-              <div className="border border-[var(--border)] rounded-lg overflow-hidden">
-                <div className="px-3 py-1.5 bg-[var(--surface)] border-b border-[var(--border)]">
-                  <span className="text-xs text-[var(--muted)]">Favicon / Small (32px)</span>
-                </div>
-                <div className="p-4 flex items-center justify-center">
-                  <div style={{ width: 32, height: 32, overflow: "hidden" }}>
-                    <LogoPreview
-                      name={name} tagline="" font={font} textColor={textColor}
-                      bgColor={bgColor} layout="centered" shape={shape !== "none" ? shape : "square"} scale={0.35}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="border border-[var(--border)] rounded-lg overflow-hidden">
-                <div className="px-3 py-1.5 bg-[var(--surface)] border-b border-[var(--border)]">
-                  <span className="text-xs text-[var(--muted)]">Social Media (120px)</span>
-                </div>
-                <div className="p-4 flex items-center justify-center">
-                  <div style={{ width: 120, height: 120, overflow: "hidden", borderRadius: 8 }}>
-                    <LogoPreview
-                      name={name} tagline="" font={font} textColor={textColor}
-                      bgColor={bgColor} layout="centered" shape={shape} scale={0.5}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="border border-[var(--border)] rounded-lg overflow-hidden">
-                <div className="px-3 py-1.5 bg-[var(--surface)] border-b border-[var(--border)]">
-                  <span className="text-xs text-[var(--muted)]">Website Header</span>
-                </div>
-                <div className="p-4">
-                  <div style={{ overflow: "hidden" }}>
-                    <LogoPreview
-                      name={name} tagline={tagline} font={font} textColor={textColor}
-                      bgColor={bgColor} layout="horizontal" shape={shape} scale={0.6}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Color variations */}
-          <div>
-            <h3 className="text-sm font-semibold mb-3 text-[var(--muted)]">Color Variations</h3>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="border border-[var(--border)] rounded-lg overflow-hidden">
-                <div className="px-3 py-1.5 bg-[var(--surface)] border-b border-[var(--border)]">
-                  <span className="text-xs text-[var(--muted)]">Dark Background</span>
-                </div>
-                <LogoPreview
-                  name={name} tagline={tagline} font={font}
-                  textColor="#ffffff" bgColor="#1e293b"
-                  layout={layout} shape={shape} scale={0.7}
-                />
-              </div>
-              <div className="border border-[var(--border)] rounded-lg overflow-hidden">
-                <div className="px-3 py-1.5 bg-[var(--surface)] border-b border-[var(--border)]">
-                  <span className="text-xs text-[var(--muted)]">Light Background</span>
-                </div>
-                <LogoPreview
-                  name={name} tagline={tagline} font={font}
-                  textColor="#1e293b" bgColor="#f8fafc"
-                  layout={layout} shape={shape} scale={0.7}
-                />
-              </div>
-            </div>
-          </div>
+        <div>
+          <label className="text-sm text-[var(--muted)] mb-1 block">Week Starting (Monday)</label>
+          <input
+            type="date"
+            value={weekOf}
+            onChange={(e) => handleWeekChange(e.target.value)}
+            className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+          />
         </div>
       </div>
+
+      {/* Add Employee */}
+      <div className="flex gap-2 mb-4">
+        <input
+          type="text"
+          value={newEmpName}
+          onChange={(e) => setNewEmpName(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") addEmployee(); }}
+          placeholder="Employee name"
+          className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+        />
+        <button
+          onClick={addEmployee}
+          className="px-4 py-2 bg-[var(--accent)] text-white rounded hover:bg-[var(--accent-hover)] transition-colors text-sm font-medium"
+        >
+          Add Employee
+        </button>
+      </div>
+
+      {/* Quick Fill Presets */}
+      {employees.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-4">
+          <span className="text-sm text-[var(--muted)] self-center mr-1">Quick fill all:</span>
+          <button
+            onClick={() => quickFillAll("fullweek")}
+            className="px-3 py-1.5 text-xs border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
+          >
+            Full Week 9-5
+          </button>
+          <button
+            onClick={() => quickFillAll("weekdays")}
+            className="px-3 py-1.5 text-xs border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
+          >
+            Weekdays Only
+          </button>
+          <button
+            onClick={() => quickFillAll("clear")}
+            className="px-3 py-1.5 text-xs border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
+          >
+            Clear All
+          </button>
+        </div>
+      )}
+
+      {/* Schedule Grid */}
+      <div ref={scheduleRef} className="mb-6">
+        <div className="print-content">
+          {businessName && <h2 style={{ margin: "0 0 4px" }}>{businessName}</h2>}
+          {weekOf && <p style={{ margin: "0 0 12px", color: "#666" }}>Week of {weekOf}</p>}
+
+          {employees.length === 0 ? (
+            <div className="border border-[var(--border)] rounded-lg p-12 text-center text-[var(--muted)]">
+              <p className="text-lg mb-2">No employees added yet</p>
+              <p className="text-sm">Enter a name above and click &quot;Add Employee&quot; to start building your schedule.</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm" style={{ minWidth: 800 }}>
+                <thead>
+                  <tr>
+                    <th
+                      className="border border-[var(--border)] px-3 py-2 text-left font-semibold"
+                      style={{ background: "var(--surface)", minWidth: 140 }}
+                    >
+                      Employee
+                    </th>
+                    {DAYS.map((day, i) => (
+                      <th
+                        key={day}
+                        className="border border-[var(--border)] px-2 py-2 text-center font-semibold"
+                        style={{ background: "var(--surface)", minWidth: 110 }}
+                      >
+                        {weekOf ? formatDateHeader(weekOf, i) : day}
+                      </th>
+                    ))}
+                    <th
+                      className="border border-[var(--border)] px-2 py-2 text-center font-semibold"
+                      style={{ background: "var(--surface)", minWidth: 70 }}
+                    >
+                      Hours
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {employees.map((emp) => {
+                    const empHours = getEmployeeTotalHours(emp);
+                    return (
+                      <tr key={emp.id}>
+                        <td className="border border-[var(--border)] px-3 py-2 font-medium">
+                          <div className="flex items-center justify-between gap-2">
+                            <span>{emp.name}</span>
+                            <button
+                              onClick={() => removeEmployee(emp.id)}
+                              className="text-[var(--muted)] hover:text-red-500 transition-colors text-lg leading-none flex-shrink-0 no-print"
+                              title="Remove employee"
+                            >
+                              &times;
+                            </button>
+                          </div>
+                        </td>
+                        {DAYS.map((_, dayIdx) => {
+                          const shift = emp.shifts[String(dayIdx)];
+                          const display = getShiftDisplay(shift);
+                          const isEditing = editingCell?.empId === emp.id && editingCell?.dayIdx === dayIdx;
+                          return (
+                            <td
+                              key={dayIdx}
+                              className="border border-[var(--border)] px-1 py-1 text-center relative"
+                              style={{ verticalAlign: "top" }}
+                            >
+                              {isEditing ? (
+                                <div
+                                  className="p-2 space-y-2"
+                                  style={{ background: "var(--surface)", borderRadius: 4, minWidth: 160 }}
+                                >
+                                  <div className="text-xs font-medium text-left mb-1">{FULL_DAYS[dayIdx]}</div>
+                                  <div className="grid grid-cols-2 gap-1">
+                                    <div>
+                                      <label className="text-xs text-[var(--muted)] block">Start</label>
+                                      <input
+                                        type="time"
+                                        value={cellStart}
+                                        onChange={(e) => setCellStart(e.target.value)}
+                                        className="w-full border border-[var(--border)] rounded px-1 py-0.5 text-xs"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="text-xs text-[var(--muted)] block">End</label>
+                                      <input
+                                        type="time"
+                                        value={cellEnd}
+                                        onChange={(e) => setCellEnd(e.target.value)}
+                                        className="w-full border border-[var(--border)] rounded px-1 py-0.5 text-xs"
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="flex gap-1">
+                                    <button
+                                      onClick={() => applyShift(cellStart, cellEnd, false)}
+                                      className="flex-1 px-2 py-1 bg-[var(--accent)] text-white rounded text-xs hover:bg-[var(--accent-hover)] transition-colors"
+                                    >
+                                      Set
+                                    </button>
+                                    <button
+                                      onClick={() => applyShift("", "", true)}
+                                      className="px-2 py-1 border border-[var(--border)] rounded text-xs hover:bg-[var(--surface)] transition-colors"
+                                    >
+                                      OFF
+                                    </button>
+                                    <button
+                                      onClick={() => setEditingCell(null)}
+                                      className="px-2 py-1 border border-[var(--border)] rounded text-xs hover:bg-[var(--surface)] transition-colors"
+                                    >
+                                      Cancel
+                                    </button>
+                                  </div>
+                                  <div className="border-t border-[var(--border)] pt-1">
+                                    <div className="text-xs text-[var(--muted)] mb-1">Presets:</div>
+                                    <div className="flex flex-wrap gap-1">
+                                      {PRESET_SHIFTS.map((p) => (
+                                        <button
+                                          key={p.label}
+                                          onClick={() => applyPreset(p)}
+                                          className="px-1.5 py-0.5 text-xs border border-[var(--border)] rounded hover:bg-[var(--accent)] hover:text-white transition-colors"
+                                        >
+                                          {p.label}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                              ) : (
+                                <button
+                                  onClick={() => openCellEditor(emp.id, dayIdx)}
+                                  className="w-full h-full min-h-[40px] flex items-center justify-center px-1 py-1 rounded hover:bg-[var(--surface)] transition-colors text-xs no-print-hover"
+                                  title={`Set shift for ${emp.name} on ${FULL_DAYS[dayIdx]}`}
+                                >
+                                  {display ? (
+                                    <span style={{ color: shift.isOff ? "var(--muted)" : "var(--foreground)", fontStyle: shift.isOff ? "italic" : "normal" }}>
+                                      {display}
+                                    </span>
+                                  ) : (
+                                    <span style={{ color: "var(--muted)" }}>+</span>
+                                  )}
+                                </button>
+                              )}
+                            </td>
+                          );
+                        })}
+                        <td
+                          className="border border-[var(--border)] px-2 py-2 text-center font-semibold"
+                          style={{ background: empHours > 40 ? "#fef2f2" : undefined, color: empHours > 40 ? "#dc2626" : undefined }}
+                        >
+                          {empHours > 0 ? empHours.toFixed(1) : "-"}
+                          {empHours > 40 && <div className="text-xs font-normal">OT</div>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+
+                  {/* Summary Row: Headcount */}
+                  <tr>
+                    <td
+                      className="border border-[var(--border)] px-3 py-2 font-semibold"
+                      style={{ background: "var(--surface)" }}
+                    >
+                      Headcount
+                    </td>
+                    {DAYS.map((_, i) => (
+                      <td
+                        key={i}
+                        className="border border-[var(--border)] px-2 py-2 text-center font-semibold"
+                        style={{ background: "var(--surface)" }}
+                      >
+                        {dayCounts[i]}
+                      </td>
+                    ))}
+                    <td
+                      className="border border-[var(--border)] px-2 py-2 text-center font-bold"
+                      style={{ background: "var(--surface)" }}
+                    >
+                      {totalWeeklyHours > 0 ? totalWeeklyHours.toFixed(1) : "-"}
+                    </td>
+                  </tr>
+
+                  {/* Summary Row: Day Hours */}
+                  <tr>
+                    <td
+                      className="border border-[var(--border)] px-3 py-2 font-semibold text-sm"
+                      style={{ background: "var(--surface)" }}
+                    >
+                      Day Hours
+                    </td>
+                    {DAYS.map((_, i) => (
+                      <td
+                        key={i}
+                        className="border border-[var(--border)] px-2 py-2 text-center text-sm"
+                        style={{ background: "var(--surface)" }}
+                      >
+                        {dayHours[i] > 0 ? dayHours[i].toFixed(1) : "-"}
+                      </td>
+                    ))}
+                    <td
+                      className="border border-[var(--border)] px-2 py-2 text-center"
+                      style={{ background: "var(--surface)" }}
+                    >
+                      Total
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      {employees.length > 0 && (
+        <div className="flex gap-3 mb-8">
+          <button
+            onClick={handlePrint}
+            className="flex-1 px-4 py-3 bg-[var(--accent)] text-white rounded-lg hover:bg-[var(--accent-hover)] transition-colors font-medium"
+          >
+            Print Schedule
+          </button>
+          <button
+            onClick={handleCopy}
+            className="px-4 py-3 border border-[var(--border)] rounded-lg hover:bg-[var(--surface)] transition-colors font-medium"
+          >
+            {copied ? "Copied!" : "Copy as Text"}
+          </button>
+        </div>
+      )}
+
+      <AdPlaceholder size="rectangle" />
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">
         <h2 className="text-2xl font-semibold mb-4">
-          DIY Logo Design: A Practical Guide for Startups
+          Free Employee Schedule Maker for Small Businesses
         </h2>
         <p className="text-[var(--muted)] mb-4">
-          A logo is the visual cornerstone of your brand identity. While hiring a professional designer is ideal for established businesses, startups and solopreneurs often need to get started quickly and affordably. A well-designed text-based logo, also known as a wordmark or logotype, can be just as effective as a complex graphic logo. Some of the world&apos;s most recognizable brands, including Google, Coca-Cola, and FedEx, use text-based logos.
+          Creating a clear, organized employee schedule is one of the most important operational tasks for any small business. Whether you manage a retail store, restaurant, medical office, or service business, having a reliable weekly schedule prevents understaffing, reduces overtime costs, and keeps your team informed and accountable. This free employee schedule maker lets you build a complete weekly work schedule in minutes without any sign-up or software to install.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Why Text Logos Work</h3>
+        <h3 className="text-lg font-semibold mb-2">Why a Visual Schedule Grid Matters</h3>
         <p className="text-[var(--muted)] mb-4">
-          Text logos are inherently clear about your brand name, requiring no explanation or association building. They work at any size, from favicons to billboards. They are simpler to reproduce across different media and materials. For new businesses without established brand recognition, a text logo ensures your name is front and center in every interaction. The typeface you choose communicates personality: serif fonts suggest tradition and reliability, sans-serif fonts feel modern and clean, and display fonts add creative flair.
+          A visual grid format with employees as rows and days as columns is the most intuitive way to plan and communicate a work schedule. Everyone can see at a glance who is working, when their shift starts and ends, and which days they have off. The headcount row shows daily staffing levels, making it easy to spot days that are over or understaffed. The total hours column helps you monitor overtime risk before it becomes a payroll surprise.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Choosing the Right Font</h3>
+        <h3 className="text-lg font-semibold mb-2">Managing Overtime and Labor Costs</h3>
         <p className="text-[var(--muted)] mb-4">
-          Font selection is the most important decision in text logo design. Consider your industry, target audience, and brand personality. A tech startup might choose a clean geometric sans-serif. A law firm benefits from a traditional serif. A creative agency can experiment with display or handwritten fonts. Avoid using more than two fonts in your logo, and ensure the font is legible at small sizes. Test your logo in both digital and print contexts to verify readability.
+          Overtime pay at 1.5 times the regular rate can quickly erode profit margins. This schedule maker automatically calculates weekly hours per employee and flags anyone over 40 hours. By catching overtime before the week starts, you can reassign shifts and keep labor costs under control. For businesses in states with daily overtime rules, pay attention to individual shift lengths as well.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Color Selection for Logos</h3>
+        <h3 className="text-lg font-semibold mb-2">Tips for Overnight and Split Shifts</h3>
         <p className="text-[var(--muted)] mb-4">
-          Your logo should work in full color, single color, and black and white. Start with a maximum of two to three colors. Consider how your colors will look on different backgrounds, including white, dark, and colored surfaces. High contrast between text and background ensures readability. Many brands create variations of their logo for different contexts: a full-color version for primary use, a monochrome version for formal documents, and a reversed version for dark backgrounds.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">When to Upgrade to a Professional Logo</h3>
-        <p className="text-[var(--muted)] mb-4">
-          A text logo is a great starting point, but as your business grows, consider investing in professional brand design. Signs that it is time to upgrade include expanding into new markets, preparing for significant funding rounds, or finding that your DIY logo does not adequately represent your evolved brand. Many successful businesses started with simple text logos and refined their visual identity as they scaled. Use this tool to create a functional logo now, and plan for a professional redesign when the time and budget are right.
+          If your business runs overnight shifts such as 10:00 PM to 6:00 AM, this tool handles that automatically. When the end time is earlier than the start time, it calculates the hours correctly by assuming the shift crosses midnight. For split shifts, enter each portion as a separate entry or combine the total hours manually. Always ensure split shift policies comply with your state labor laws, as some states require a split shift premium.
         </p>
       </section>
 
@@ -519,12 +649,12 @@ export default function LogoTextGenerator() {
         <h2 className="text-xl font-bold mb-4">Tips & Best Practices</h2>
         <div className="grid md:grid-cols-2 gap-4">
           {[
-            { title: "Keep It Simple", text: "The best logos are clean and uncluttered. Stick to one font, one or two colors, and avoid overloading with effects. Simplicity ensures your logo looks good at any size." },
-            { title: "Test at Small Sizes", text: "Your logo will appear as a favicon, social media avatar, and email signature. Use the size previews below the main design to verify readability at every scale." },
-            { title: "Create Light and Dark Versions", text: "Use the color variation previews and the swap colors button to ensure your logo works on both white and dark backgrounds. Most brands need at least two versions." },
-            { title: "Match Font to Brand Personality", text: "Serif fonts convey tradition and trust. Sans-serif fonts feel modern and approachable. Monospace fonts suggest tech and precision. Choose the font that fits your audience." },
-            { title: "Use an Icon Shape for Versatility", text: "Adding a circle, square, or hexagon icon gives you a standalone mark for social profiles and favicons, even when the full text logo does not fit." },
-            { title: "Download at High Resolution", text: "The PNG download uses 3x resolution for crisp output. For print materials, consider having a designer recreate your text logo as an SVG vector file." },
+            { title: "Post Schedules Early", text: "Give employees at least two weeks notice for upcoming schedules. Predictable scheduling improves morale, reduces no-shows, and may be legally required in your city or state." },
+            { title: "Track Overtime Proactively", text: "Review total hours per employee before finalizing the schedule. It is cheaper to redistribute shifts than to pay overtime. This tool highlights employees over 40 hours in red." },
+            { title: "Build in Coverage Buffers", text: "Schedule one or two extra staff during your busiest periods. If someone calls out sick, you have backup without scrambling. Use the headcount row to verify daily staffing levels." },
+            { title: "Rotate Undesirable Shifts", text: "Weekend, holiday, and closing shifts should be rotated fairly among all qualified employees. A transparent rotation system prevents favoritism complaints and builds team trust." },
+            { title: "Document Your Scheduling Policy", text: "Include scheduling rules in your employee handbook: how far in advance schedules are posted, the process for shift swaps, and consequences for no-shows. Clear policies reduce disputes." },
+            { title: "Use Consistent Shift Patterns", text: "Standardized shift times like 9-5, 6-2, and 2-10 simplify scheduling and make handoffs smoother. The preset shift buttons in this tool are designed around common patterns used across industries." },
           ].map((tip, i) => (
             <div key={i} className="border border-[var(--border)] rounded-lg p-4">
               <h3 className="font-semibold mb-1">{tip.title}</h3>
@@ -539,11 +669,11 @@ export default function LogoTextGenerator() {
         <h2 className="text-xl font-bold mb-4">How to Use This Tool</h2>
         <ol className="space-y-3">
           {[
-            { step: "Enter your business name and tagline", desc: "Type your brand name in the text field. Add an optional tagline or slogan that appears below the name in a smaller size." },
-            { step: "Choose a font", desc: "Browse through eight font options ranging from modern sans-serif to classic serif and display fonts. Click each to see it applied instantly." },
-            { step: "Customize colors and layout", desc: "Pick text and background colors using the color pickers, choose a layout (horizontal, stacked, or centered), and optionally add an icon shape." },
-            { step: "Preview at multiple sizes", desc: "Check how your logo looks as a favicon, social media icon, and website header using the built-in size previews below the main design." },
-            { step: "Download or print", desc: "Click 'Download PNG' to save a high-resolution image file, or use the Print button to generate a printable version of your logo." },
+            { step: "Set the week and business name", desc: "Choose the week start date using the date picker. The tool automatically snaps to Monday. Optionally enter your business name, which appears on the printed schedule." },
+            { step: "Add your employees", desc: "Type each employee name and click Add Employee or press Enter. Add as many employees as you need. Remove anyone with the X button on their row." },
+            { step: "Assign shifts for each day", desc: "Click any cell in the schedule grid to open the shift editor. Enter custom start and end times, pick a preset shift like 9-5 or 6-2, or mark the day as OFF." },
+            { step: "Review hours and headcount", desc: "Check the Hours column for each employee's total weekly hours. The Headcount row shows how many people are scheduled each day. Employees over 40 hours are flagged in red." },
+            { step: "Print or copy the schedule", desc: "Click Print Schedule to open a clean printable version. Click Copy as Text to paste the schedule into an email, message, or document." },
           ].map((item, i) => (
             <li key={i} className="flex gap-3">
               <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-sm flex items-center justify-center font-bold">{i + 1}</span>
@@ -562,7 +692,7 @@ export default function LogoTextGenerator() {
       <section className="max-w-4xl mx-auto px-4 py-12">
         <h2 className="text-2xl font-semibold mb-6">Frequently Asked Questions</h2>
         <div className="space-y-3">
-          {logoFaqs.map((faq, i) => (
+          {scheduleFaqs.map((faq, i) => (
             <div key={i} className="border border-[var(--border)] rounded-lg">
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -580,11 +710,6 @@ export default function LogoTextGenerator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
-      <AffiliateLink
-        href="https://www.fiverr.com/categories/graphics-design/creative-logo-design"
-        label="Need a professional custom logo?"
-        description="Hire talented logo designers on Fiverr starting at $5. Get multiple concepts, unlimited revisions, and commercial rights."
-      />
     </div>
   );
 }

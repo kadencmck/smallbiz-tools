@@ -126,8 +126,12 @@ const toolInfo: Record<string, { name: string; description: string }> = {
     description: "Create optimized bios for every platform.",
   },
   "logo-text-generator": {
-    name: "Logo Text Generator",
-    description: "Design a text-based logo with custom fonts.",
+    name: "Employee Schedule Maker",
+    description: "Build weekly work schedules and assign shifts.",
+  },
+  "employee-schedule-maker": {
+    name: "Employee Schedule Maker",
+    description: "Build weekly work schedules and assign shifts.",
   },
   "w9-form-generator": {
     name: "W-9 Form Generator",
@@ -172,13 +176,13 @@ const relatedMap: Record<string, string[]> = {
   "cash-flow-forecast": ["business-plan-generator", "break-even-calculator", "profit-margin-calculator"],
   "freelance-rate-calculator": ["hourly-to-salary-calculator", "proposal-generator", "invoice-generator"],
   "business-structure-comparison": ["business-plan-generator", "tax-deduction-checklist", "business-name-generator"],
-  "qr-code-generator": ["logo-text-generator", "color-palette-generator", "social-media-bio-generator"],
-  "color-palette-generator": ["logo-text-generator", "qr-code-generator", "social-media-bio-generator"],
-  "social-media-bio-generator": ["email-subject-line-tester", "business-name-generator", "logo-text-generator"],
-  "logo-text-generator": ["color-palette-generator", "qr-code-generator", "business-name-generator"],
+  "qr-code-generator": ["color-palette-generator", "social-media-bio-generator", "business-name-generator"],
+  "color-palette-generator": ["qr-code-generator", "social-media-bio-generator", "business-name-generator"],
+  "social-media-bio-generator": ["email-subject-line-tester", "business-name-generator", "color-palette-generator"],
+  "employee-schedule-maker": ["paycheck-calculator", "meeting-cost-calculator", "employee-handbook-generator"],
   "w9-form-generator": ["invoice-generator", "contract-generator", "tax-deduction-checklist"],
   "tax-deduction-checklist": ["w9-form-generator", "paycheck-calculator", "expense-report-generator"],
-  "domain-name-checker": ["business-name-generator", "logo-text-generator", "social-media-bio-generator"],
+  "domain-name-checker": ["business-name-generator", "social-media-bio-generator", "qr-code-generator"],
 };
 
 export default function RelatedTools({ currentSlug }: { currentSlug: string }) {

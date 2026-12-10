@@ -42,7 +42,7 @@ const tools = [
   { name: "QR Code Generator", description: "Generate QR codes for URLs, text, email, phone, and WiFi.", href: "/tools/qr-code-generator", category: "Marketing" },
   { name: "Color Palette Generator", description: "Generate brand color palettes from a single base color.", href: "/tools/color-palette-generator", category: "Marketing" },
   { name: "Social Media Bio Generator", description: "Create optimized bios for Instagram, LinkedIn, Twitter, and more.", href: "/tools/social-media-bio-generator", category: "Marketing" },
-  { name: "Logo Text Generator", description: "Design a simple text-based logo with custom fonts and colors.", href: "/tools/logo-text-generator", category: "Marketing" },
+  { name: "Employee Schedule Maker", description: "Build weekly work schedules for your team. Assign shifts, track hours, and print.", href: "/tools/logo-text-generator", category: "HR" },
   { name: "W-9 Form Generator", description: "Fill out and print a W-9 form for contractors and vendors.", href: "/tools/w9-form-generator", category: "Finance" },
   { name: "Tax Deduction Checklist", description: "Interactive checklist of tax deductions by business type.", href: "/tools/tax-deduction-checklist", category: "Finance" },
   { name: "Domain Name Checker", description: "Find available domain names and get suggestions for your brand.", href: "/tools/domain-name-checker", category: "Business" },
