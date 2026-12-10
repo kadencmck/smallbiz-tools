@@ -102,6 +102,7 @@ export default function DomainNameChecker() {
   const [input, setInput] = useState("");
   const [showResults, setShowResults] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const baseName = useMemo(() => sanitizeName(input), [input]);
   const domainScore = useMemo(() => getDomainScore(baseName), [baseName]);
@@ -113,6 +114,16 @@ export default function DomainNameChecker() {
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Enter") handleSearch();
+  }
+
+  function handleCopyAll() {
+    const primary = TLD_OPTIONS.map(({ tld }) => baseName + tld);
+    const alts = alternatives.map((a) => a + ".com");
+    const text = `Domain suggestions for "${baseName}"\n\nPrimary options:\n${primary.join("\n")}\n\nAlternative ideas:\n${alts.join("\n")}`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   return (
@@ -156,6 +167,16 @@ export default function DomainNameChecker() {
 
       {showResults && baseName && (
         <>
+          {/* Copy All Button */}
+          <div className="max-w-2xl mx-auto mb-4 flex justify-end">
+            <button
+              onClick={handleCopyAll}
+              className="text-sm px-3 py-1.5 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy all suggestions"}
+            </button>
+          </div>
+
           {/* Domain Score */}
           <div className="max-w-2xl mx-auto mb-8 border border-[var(--border)] rounded-lg p-4 bg-[var(--surface)]">
             <div className="flex items-center justify-between">
