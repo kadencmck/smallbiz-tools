@@ -6,7 +6,7 @@ Everything below is what only a human can do. The AI handles code, content, and 
 
 ## HONEST EXPECTATIONS FIRST
 
-The site has 35 tools, 248 pages, and an automated improvement system. That's a strong foundation. But here's the truth:
+The site has 35 tools, 252 pages, and an automated improvement system. That's a strong foundation. But here's the truth:
 
 - **Month 1-3**: Near-zero revenue. Google takes time to index and rank a new site.
 - **Month 3-6**: First real traffic. Maybe $50-200/month if things go well.
@@ -19,9 +19,20 @@ The competition is real. invoice-generator.com gets 2.1M visits/month. We're sta
 
 ---
 
-## PHASE 1: GET LIVE (Do This Week)
+## ALREADY DONE (by Claude)
 
-### 1. Buy a domain (~$10/year, 5 min)
+- [x] ~~Deploy to Vercel~~ — **LIVE at https://smallbiz-tools.vercel.app**
+- [x] ~~robots.txt~~ — AI crawlers (GPTBot, PerplexityBot, ClaudeBot, etc.) explicitly allowed
+- [x] ~~llms.txt~~ — AI-readable site summary for LLM recommendation engines
+- [x] ~~HowTo schema~~ — Added to 8 highest-value tools for Google AI Overviews
+- [x] ~~Daily improvement cron~~ — Installed, runs every morning at 9am
+- [x] ~~GitHub auto-deploy~~ — Connected, pushes auto-deploy to Vercel
+
+---
+
+## PHASE 1: FINISH SETUP (Do This Week)
+
+### 1. Buy a custom domain (~$10/year, 5 min)
 Go to [namecheap.com](https://www.namecheap.com/domains/domain-name-search/) and search for domains. Good options to try:
 - mybiztools.com
 - biztoolkit.com  
@@ -31,65 +42,48 @@ Go to [namecheap.com](https://www.namecheap.com/domains/domain-name-search/) and
 
 Pick one that's available. Buy it. ~$10/year.
 
-### 2. Deploy to Vercel (free, 10 min)
-1. Go to [vercel.com](https://vercel.com) → Sign in with GitHub
-2. Click "Add New Project" → Import `kadencmck/smallbiz-tools`
-3. Click Deploy
-4. Go to Settings → Domains → Add your custom domain
-5. Update DNS at Namecheap to point to Vercel (Vercel shows you exactly how)
+Then in Vercel: Settings → Domains → Add your custom domain. Vercel shows you exactly what DNS records to set at Namecheap.
 
-### 3. Set up Google Analytics (free, 5 min)
+**After you have the domain, tell Claude:** "Update all URLs from smallbiz-tools.vercel.app to mydomain.com" — Claude will update sitemap, metadata, JSON-LD, etc.
+
+### 2. Set up Google Analytics (free, 5 min)
 1. Go to [analytics.google.com](https://analytics.google.com)
 2. Create account → Create GA4 property for your domain
 3. Copy the Measurement ID (starts with `G-`)
-4. In Vercel → Settings → Environment Variables:
-   - Add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-XXXXXXXXXX`
-5. Redeploy (Vercel does this automatically when you add env vars)
+4. **Give Claude the ID** — Claude will add it to Vercel env vars via CLI
 
-### 4. Submit to Google Search Console (free, 5 min)
+### 3. Submit to Google Search Console (free, 5 min)
 1. Go to [search.google.com/search-console](https://search.google.com/search-console)
 2. Add your domain as a property
 3. Verify ownership (Vercel DNS method is easiest)
 4. Submit sitemap: `https://yourdomain.com/sitemap.xml`
 
-### 5. Update the site URL
-After you have your domain, tell Claude to update all references from `smallbiz-tools.vercel.app` to your actual domain. This affects:
-- src/app/sitemap.ts (BASE_URL)
-- src/app/page.tsx (JsonLd URL)
-- src/app/layout.tsx (metadataBase)
-- All layout.tsx files (JsonLd URLs)
-- ops/pull-metrics.ts (SEARCH_CONSOLE_SITE default)
-
-Just say: "Update all URLs from smallbiz-tools.vercel.app to mydomain.com"
-
 ---
 
 ## PHASE 2: START EARNING (Weeks 2-6)
 
-### 6. Apply for Google AdSense (free, 15 min)
-**Wait until your site has been live for at least 1-2 weeks with real content.**
+### 4. Apply for Google AdSense (free, 15 min)
+**Wait until your site has been live for at least 1-2 weeks.**
 
 1. Go to [adsense.google.com](https://www.google.com/adsense)
 2. Sign up with your Google account
 3. Add your site URL
 4. Google reviews your site (takes 1 day to 2 weeks)
-5. **If rejected**: They'll tell you why. Common reasons:
-   - Site too new (wait longer)
-   - Not enough original content (the automation will keep adding)
-   - Missing privacy policy or about page (we're adding these now)
-6. **CRITICAL: Never ask friends/family to click ads.** Google detects coordinated clicks from the same social circle/geography and will permanently ban your account. You get one AdSense account ever — no appeals. Let real organic visitors interact with ads naturally.
-7. **If approved**: Add to Vercel env vars:
-   - `NEXT_PUBLIC_ADSENSE_CLIENT` = `ca-pub-XXXXXXXXXX`
-7. In AdSense dashboard → Turn on **Auto Ads** (lets Google AI optimize ad placement)
+5. **If rejected**: Common reasons — site too new (wait longer), not enough content (the cron keeps adding). Reapply after 2 weeks.
+6. **CRITICAL: Never ask friends/family to click ads.** Google detects coordinated clicks from the same social circle/geography and will permanently ban your account. You get one AdSense account ever — no appeals.
+7. **If approved, give Claude the publisher ID** (starts with `ca-pub-`) — Claude will add it to Vercel env vars
+8. In AdSense dashboard → Turn on **Auto Ads** (lets Google AI optimize placement)
 
-### 7. Connect email capture (free tier available, 15 min)
-1. Sign up for [ConvertKit](https://convertkit.com) (free up to 10,000 subscribers) or [Beehiiv](https://beehiiv.com) (free up to 2,500)
-2. Create an email list/publication
-3. Get the form action URL or API key
-4. Tell Claude to connect the EmailCapture component to your email service
+### 5. Sign up for Beehiiv (free, 10 min)
+1. Go to [beehiiv.com](https://beehiiv.com) → Create a free account
+2. Create a publication (e.g. "SmallBiz Weekly")
+3. Get your publication's API key or embed form URL
+4. **Give it to Claude** — Claude will connect the EmailCapture component on the site
 
-### 8. Set up automated metrics pulling (free, 15 min)
-This makes the daily automation data-driven:
+**Why Beehiiv:** It has a built-in ad network that pays you per email open (like AdSense but for email). Once you hit ~1,000 subscribers, they auto-match you with sponsors. Also supports multiple publications if you launch more projects.
+
+### 6. Set up automated metrics pulling (free, 15 min)
+This makes the daily cron data-driven (it fixes highest-revenue pages first):
 1. Go to [console.cloud.google.com](https://console.cloud.google.com)
 2. Create a project
 3. Enable APIs: "Google Analytics Data API" and "Google Search Console API"
@@ -109,7 +103,7 @@ This makes the daily automation data-driven:
 
 This is the most important phase. Without traffic, nothing else matters.
 
-### 9. Get your first backlinks (critical, 2-4 hours over first month)
+### 7. Get your first backlinks (critical, 2-4 hours over first month)
 A new domain has zero authority. Google won't rank you without backlinks. These are FREE ways to get them:
 
 **Week 1 — Directory listings (30 min):**
@@ -136,8 +130,8 @@ A new domain has zero authority. Google won't rank you without backlinks. These 
 - When someone writes "average profit margin for restaurants," your page should come up
 - Reach out to small business bloggers: "Hey, I have detailed profit margin data for 108 industries — feel free to reference it"
 
-### 10. Apply for affiliate programs (once you have ~1,000 monthly visitors)
-Apply to these and replace the placeholder links in the tools:
+### 8. Apply for affiliate programs (once you have ~1,000 monthly visitors)
+Apply to these and **give Claude the affiliate links** — Claude will replace the placeholders in the tools:
 
 | Program | Relevant tools | Typical commission |
 |---------|---------------|-------------------|
@@ -149,16 +143,17 @@ Apply to these and replace the placeholder links in the tools:
 | [Mailchimp](https://mailchimp.com/affiliates/) | Email subject line tester | $30 per paid signup |
 | [FreshBooks](https://www.freshbooks.com/affiliate-program) | Invoice generator, expense report | $10 per trial, $200 per sale |
 
-### 11. Email list monetization (once you have 1,000+ subscribers)
-- Send a weekly "small business tip" email
+### 9. Email list monetization (once you have 1,000+ subscribers)
+- Send a weekly "small business tip" email via Beehiiv
 - Include affiliate links in emails
-- Eventually sell sponsorships ($50-200 per email to 5K+ subscribers)
+- Enable Beehiiv's ad network for automatic sponsor matching
+- Eventually $50-200 per email to 5K+ subscribers
 
 ---
 
 ## PHASE 4: SCALE (Month 6+)
 
-### 12. Add more tools based on data
+### 10. Add more tools based on data
 The automated audit will show which keywords have the most search volume. Tell Claude to build tools targeting those keywords. High-value targets:
 - Payroll calculator (100K+ searches/month)
 - Mortgage calculator (massive volume, but very competitive)
@@ -167,16 +162,29 @@ The automated audit will show which keywords have the most search volume. Tell C
 - Timesheet calculator
 - Inventory tracker
 
-### 13. Consider additional revenue streams
+### 11. Consider additional revenue streams
 - **Display ads beyond AdSense**: Once you hit 50K+ sessions/month, apply to [Mediavine](https://www.mediavine.com) ($15-30 RPM, much higher than AdSense)
 - **Sponsored tool listings**: Companies pay to be the "recommended" option in your tools
 - **Premium tools**: Gate advanced features behind a $5-10/month subscription
 - **White-label licensing**: Let other sites embed your tools for a fee
 
-### 14. Consider a YouTube channel
+### 12. Consider a YouTube channel
 - Record 2-min tutorials: "How to create a free invoice in 60 seconds"
 - Each video links to your tool
 - YouTube SEO + website SEO = double the traffic sources
+
+---
+
+## REVENUE STACK (once fully set up)
+
+| Channel | Source | Passive? | Expected |
+|---------|--------|----------|----------|
+| Google AdSense | Website visitors see/click ads | Yes | $5-15 RPM |
+| Beehiiv Ad Network | Email subscribers see sponsor ads | Yes | $10-50 CPM |
+| Affiliate links (web) | Visitors click product recommendations | Yes | $3-200 per conversion |
+| Affiliate links (email) | Subscribers click product recommendations | Yes | $3-200 per conversion |
+
+Four revenue streams from the same audience, all passive after setup.
 
 ---
 
@@ -188,7 +196,7 @@ Every morning at 9am, your Mac automatically:
 3. Finds the fix that will make the most money
 4. Makes the fix
 5. Verifies the build passes
-6. Commits and logs what it did
+6. Commits and pushes (auto-deploys to Vercel)
 
 You can check what it's doing anytime:
 - `git log --oneline -10` — see what it changed
@@ -197,12 +205,25 @@ You can check what it's doing anytime:
 
 ---
 
+## WHAT CLAUDE CAN DO FOR YOU (just ask)
+
+When you get IDs, keys, or links from the steps above, just paste them here and say what they're for. Claude will:
+- **Add env vars to Vercel** via CLI (GA ID, AdSense ID, ad slot IDs)
+- **Connect Beehiiv** to the email capture component
+- **Swap affiliate links** throughout the site
+- **Update domain URLs** across all files
+- **Add new tools** targeting keywords you want
+- **Redeploy** to Vercel after any change
+- **Build anything else** you need
+
+---
+
 ## WEEKLY TIME COMMITMENT
 
 | Phase | Your time/week | What you're doing |
 |-------|---------------|-------------------|
-| Phase 1 (setup) | 2-3 hours total, one time | Domain, Vercel, Analytics, Search Console |
-| Phase 2 (earning) | 1-2 hours total, one time | AdSense, email, metrics setup |
+| Phase 1 (setup) | 1-2 hours total, one time | Domain, Analytics, Search Console |
+| Phase 2 (earning) | 1 hour total, one time | AdSense, Beehiiv, metrics setup |
 | Phase 3 (growth) | 2-3 hours/week for first month | Posting on Reddit, directories, Quora |
 | Phase 4 (scale) | 1 hour/week | Check revenue, tell Claude what to build next |
 | Steady state | 30 min/week | Check the numbers, cash the checks |
