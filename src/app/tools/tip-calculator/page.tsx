@@ -62,6 +62,7 @@ export default function TipCalculator() {
   });
   const [showPointSettings, setShowPointSettings] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const tips = parseFloat(totalTips) || 0;
 
@@ -177,6 +178,30 @@ export default function TipCalculator() {
 
   const { shares, totalDistributed, averagePerPerson, overallPerHour } =
     calculateDistribution();
+
+  function handleCopy() {
+    let text = "TIP DISTRIBUTION\n\n";
+    text += `Total Tips: ${formatCurrency(tips)}\n`;
+    text += `Method: ${method === "equal" ? "Equal Split" : method === "hours" ? "By Hours" : "Point-Based"}\n\n`;
+    text += `${"Employee".padEnd(20)}${"Role".padEnd(14)}${"Hours".padStart(6)}${"Share".padStart(12)}${"$/Hr".padStart(10)}\n`;
+    text += `${"-".repeat(62)}\n`;
+    shares.forEach((s, i) => {
+      const name = s.employee.name || `Employee ${i + 1}`;
+      const role = ROLE_OPTIONS.find((r) => r.value === s.employee.role)?.label ?? s.employee.role;
+      const hrs = parseFloat(s.employee.hours) || 0;
+      text += `${name.padEnd(20)}${role.padEnd(14)}${(hrs > 0 ? hrs.toFixed(2) : "--").padStart(6)}${formatCurrency(s.share).padStart(12)}${(s.perHour > 0 ? formatCurrency(s.perHour) : "--").padStart(10)}\n`;
+    });
+    text += `${"-".repeat(62)}\n`;
+    text += `Total: ${formatCurrency(totalDistributed)}  |  Avg: ${formatCurrency(averagePerPerson)}  |  $/Hr: ${overallPerHour > 0 ? formatCurrency(overallPerHour) : "--"}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
   const hasResults = tips > 0 && employees.length > 0;
 
   return (
@@ -528,6 +553,22 @@ export default function TipCalculator() {
                     : "--"}
                 </p>
               </div>
+            </div>
+
+            {/* Copy & Print */}
+            <div className="flex gap-3 no-print">
+              <button
+                onClick={handleCopy}
+                className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                {copied ? "Copied!" : "Copy Results"}
+              </button>
+              <button
+                onClick={handlePrint}
+                className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+              >
+                Print
+              </button>
             </div>
           </>
         )}

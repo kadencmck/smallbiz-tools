@@ -91,4 +91,32 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 3 — 2026-12-11 (Copy/Print for 3 Calculator Tools)
+
+### Measured
+- SEO audit: 100/100 across all 35 pages
+- Tool quality audit: Average 89/100, all tools 80+
+- 12 tools at 85/100 — common suggestion: add download/print/copy functionality
+- Performance audit: No metrics data (Google credentials still not configured)
+- Pending changes: ads.txt for AdSense (pub-6648442514625032), layout.tsx hides email capture until Beehiiv connected
+
+### Actions Taken
+1. **break-even-calculator** — Added "Copy Results" and "Print" buttons. Copy formats all inputs and results as plain text for pasting into reports or spreadsheets.
+2. **meeting-cost-calculator** — Added "Copy Results" and "Print" buttons. Copy includes recurring meeting annual impact when enabled.
+3. **tip-calculator** — Added "Copy Results" and "Print" buttons. Copy formats the full distribution table with employee names, roles, hours, shares, and per-hour rates.
+
+### Why
+- Pre-data priority: improve tool quality scores (85 → 90+) on the most tools per change
+- Copy/print is the most common missing feature across 85-score tools
+- Finance tools (break-even, meeting cost) earn highest CPC — improving user engagement increases time on page and ad revenue
+- Tip calculator is a high-search-volume tool where copy is a natural workflow need (managers share tip sheets)
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling
+2. Deploy to Vercel and commit pending ads.txt + layout changes
+3. Add copy/print to remaining 85-score tools (percentage-calculator, business-structure-comparison)
+4. Connect Google Analytics + Search Console
+
+---
+
 <!-- Future cycles go above this line, newest first -->

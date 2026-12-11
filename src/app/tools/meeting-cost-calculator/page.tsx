@@ -17,6 +17,7 @@ export default function MeetingCostCalculator() {
   const [isRecurring, setIsRecurring] = useState(false);
   const [frequency, setFrequency] = useState<string>("weekly");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const totalCost = (attendees * avgSalary * durationMinutes) / 60;
   const costPerMinute = attendees > 0 && durationMinutes > 0 ? totalCost / durationMinutes : 0;
@@ -33,6 +34,31 @@ export default function MeetingCostCalculator() {
   const annualCost = isRecurring ? totalCost * (frequencyMultiplier[frequency] || 52) : 0;
   const annualMeetings = isRecurring ? frequencyMultiplier[frequency] || 52 : 0;
   const annualHours = isRecurring ? (annualMeetings * durationMinutes * attendees) / 60 : 0;
+
+  function handleCopy() {
+    let text = "MEETING COST ANALYSIS\n\n";
+    text += `Attendees: ${attendees}\n`;
+    text += `Average Hourly Salary: ${formatCurrency(avgSalary)}\n`;
+    text += `Duration: ${durationMinutes} minutes\n\n`;
+    text += `Total Meeting Cost: ${formatCurrency(totalCost)}\n`;
+    text += `Cost Per Minute: ${formatCurrency(costPerMinute)}\n`;
+    text += `Cost Per Attendee: ${formatCurrency(costPerAttendee)}\n`;
+    text += `Total Person-Hours: ${((attendees * durationMinutes) / 60).toFixed(1)} hrs\n`;
+    if (isRecurring) {
+      text += `\nRECURRING (${frequency})\n`;
+      text += `Annual Cost: ${formatCurrency(annualCost)}\n`;
+      text += `Meetings Per Year: ${annualMeetings}\n`;
+      text += `Total Person-Hours Per Year: ${annualHours.toFixed(0)} hrs\n`;
+    }
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -219,6 +245,22 @@ export default function MeetingCostCalculator() {
                 <span className="font-semibold text-red-600">{formatCurrency(costPerMinute * 15)}</span>
               </div>
             </div>
+          </div>
+
+          {/* Copy & Print */}
+          <div className="flex gap-3 no-print">
+            <button
+              onClick={handleCopy}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy Results"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
           </div>
         </div>
       </div>

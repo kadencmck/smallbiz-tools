@@ -28,6 +28,7 @@ export default function BreakEvenCalculator() {
   const [fixedCosts, setFixedCosts] = useState<number>(0);
   const [variableCostPerUnit, setVariableCostPerUnit] = useState<number>(0);
   const [sellingPricePerUnit, setSellingPricePerUnit] = useState<number>(0);
+  const [copied, setCopied] = useState(false);
 
   const contributionMargin = sellingPricePerUnit - variableCostPerUnit;
   const contributionMarginPercent =
@@ -57,6 +58,25 @@ export default function BreakEvenCalculator() {
         ...dataPoints.map((d) => Math.max(d.totalRevenue, d.totalCost))
       )
     : 100;
+
+  function handleCopy() {
+    let text = "BREAK-EVEN ANALYSIS\n\n";
+    text += `Fixed Costs: ${formatCurrency(fixedCosts)}\n`;
+    text += `Variable Cost / Unit: ${formatCurrency(variableCostPerUnit)}\n`;
+    text += `Selling Price / Unit: ${formatCurrency(sellingPricePerUnit)}\n`;
+    text += `Contribution Margin / Unit: ${formatCurrency(contributionMargin)}\n`;
+    text += `Contribution Margin %: ${formatPercent(contributionMarginPercent)}\n\n`;
+    text += `Break-Even Units: ${isValid ? formatNumber(breakEvenUnits) : "N/A"}\n`;
+    text += `Break-Even Revenue: ${isValid ? formatCurrency(breakEvenRevenue) : "N/A"}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -396,6 +416,22 @@ export default function BreakEvenCalculator() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          {/* Copy & Print */}
+          <div className="flex gap-3 no-print">
+            <button
+              onClick={handleCopy}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy Results"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
           </div>
         </div>
       </div>
