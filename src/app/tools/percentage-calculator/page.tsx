@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 type Mode = "percent_of" | "what_percent" | "percent_change" | "is_percent_of_what";
 
@@ -378,6 +379,12 @@ export default function PercentageCalculator() {
           ))}
         </div>
       </section>
+
+      <AffiliateLink
+        href="https://quickbooks.intuit.com"
+        label="Automate your business math with QuickBooks"
+        description="QuickBooks handles invoicing, expense tracking, and financial reporting so you can focus on growing your business."
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 export default function OfferLetterGenerator() {
   const [companyName, setCompanyName] = useState("");
@@ -380,6 +381,12 @@ export default function OfferLetterGenerator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://gusto.com"
+        label="Onboard new hires with Gusto"
+        description="From offer letters to payroll setup, Gusto streamlines your entire hiring and onboarding process."
+      />
     </div>
   );
 }

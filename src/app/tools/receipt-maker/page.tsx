@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 interface ReceiptItem {
   id: string;
@@ -400,6 +401,12 @@ export default function ReceiptMaker() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://www.waveapps.com"
+        label="Manage receipts and invoicing with Wave"
+        description="Wave offers free invoicing, receipt scanning, and accounting software built for small businesses."
+      />
     </div>
   );
 }

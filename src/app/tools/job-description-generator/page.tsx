@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const BENEFIT_OPTIONS = [
   { id: "health", label: "Health Insurance" },
@@ -413,6 +414,12 @@ export default function JobDescriptionGenerator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://www.indeed.com/hire"
+        label="Post your job description on Indeed"
+        description="Reach millions of job seekers. Post your generated job description and start receiving applications."
+      />
     </div>
   );
 }

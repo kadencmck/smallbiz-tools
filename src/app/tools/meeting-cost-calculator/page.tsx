@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -380,6 +381,12 @@ export default function MeetingCostCalculator() {
           ))}
         </div>
       </section>
+
+      <AffiliateLink
+        href="https://calendly.com"
+        label="Reduce unnecessary meetings with Calendly"
+        description="Calendly helps you schedule only the meetings that matter, with automated scheduling and time zone detection."
+      />
     </div>
   );
 }

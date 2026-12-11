@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 export default function TermsOfServiceGenerator() {
   const [companyName, setCompanyName] = useState("");
@@ -386,6 +387,12 @@ export default function TermsOfServiceGenerator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://www.legalzoom.com"
+        label="Get professional legal documents from LegalZoom"
+        description="LegalZoom provides attorney-reviewed legal documents and business formation services at affordable prices."
+      />
     </div>
   );
 }

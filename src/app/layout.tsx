@@ -121,11 +121,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <Header />
         <main className="flex-1">{children}</main>
+        {/* Email capture hidden until Beehiiv is connected
         <div className="no-print">
           <Suspense fallback={null}>
             <EmailCapture />
           </Suspense>
         </div>
+        */}
         <Footer />
         <Suspense fallback={null}>
           <CookieConsent />

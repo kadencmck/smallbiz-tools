@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const STATE_TAX_RATES: Record<string, number> = {
   Alabama: 4.0,
@@ -439,6 +440,12 @@ export default function SalesTaxCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://www.taxjar.com"
+        label="Automate sales tax with TaxJar"
+        description="TaxJar automatically calculates, collects, and files sales tax across all states for your business."
+      />
     </div>
   );
 }

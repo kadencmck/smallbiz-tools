@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   if (!isFinite(n)) return "$0.00";
@@ -576,6 +577,12 @@ export default function BreakEvenCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://quickbooks.intuit.com"
+        label="Track your real break-even with QuickBooks"
+        description="QuickBooks automatically tracks revenue, expenses, and profitability so you always know where you stand."
+      />
     </div>
   );
 }

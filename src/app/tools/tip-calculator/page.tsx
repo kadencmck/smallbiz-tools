@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -764,6 +765,12 @@ export default function TipCalculator() {
           ))}
         </div>
       </section>
+
+      <AffiliateLink
+        href="https://squareup.com"
+        label="Accept tips with Square"
+        description="Square's POS system makes it easy to accept tips, split bills, and manage payments for your business."
+      />
     </div>
   );
 }

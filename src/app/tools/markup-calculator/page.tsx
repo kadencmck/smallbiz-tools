@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   if (!isFinite(n)) return "$0.00";
@@ -421,6 +422,12 @@ export default function MarkupCalculator() {
       </section>
 
       <AdPlaceholder size="rectangle" />
+
+      <AffiliateLink
+        href="https://quickbooks.intuit.com"
+        label="Track markup and margins with QuickBooks"
+        description="QuickBooks gives you real-time visibility into product costs, markups, and profit margins."
+      />
     </div>
   );
 }

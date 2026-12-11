@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
+import AffiliateLink from "@/components/AffiliateLink";
 
 function formatCurrency(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -495,6 +496,12 @@ export default function HourlyToSalaryCalculator() {
           informed career decisions.
         </p>
       </section>
+
+      <AffiliateLink
+        href="https://gusto.com"
+        label="Automate payroll with Gusto"
+        description="Gusto handles salary calculations, tax withholding, and direct deposit for your team."
+      />
     </div>
   );
 }

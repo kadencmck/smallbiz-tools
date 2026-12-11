@@ -133,11 +133,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Email capture hidden until Beehiiv is connected
       <div className="py-8">
         <Suspense fallback={null}>
           <EmailCapture />
         </Suspense>
       </div>
+      */}
     </div>
   );
 }
