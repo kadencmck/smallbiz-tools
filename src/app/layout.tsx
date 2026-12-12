@@ -84,6 +84,9 @@ function Footer() {
           <Link href="/terms" className="hover:text-[var(--foreground)]">
             Terms of Service
           </Link>
+          <Link href="/affiliate-disclosure" className="hover:text-[var(--foreground)]">
+            Affiliate Disclosure
+          </Link>
         </nav>
         <p>&copy; 2026 SmallBiz Tools. All tools are free to use. No signup required.</p>
       </div>

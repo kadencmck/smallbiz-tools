@@ -240,10 +240,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             To exercise any of these rights, please contact us at{" "}
             <a
-              href="mailto:hello@smallbiztools.com"
+              href="mailto:hello@toolsforbiz.com"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@smallbiztools.com
+              hello@toolsforbiz.com
             </a>
             .
           </p>
@@ -304,10 +304,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             To exercise your CCPA rights, contact us at{" "}
             <a
-              href="mailto:hello@smallbiztools.com"
+              href="mailto:hello@toolsforbiz.com"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@smallbiztools.com
+              hello@toolsforbiz.com
             </a>{" "}
             with the subject line &quot;CCPA Request.&quot;
           </p>
@@ -315,7 +315,122 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            8. Data Security
+            8. European Privacy Rights (GDPR)
+          </h2>
+          <p>
+            If you are located in the European Economic Area (EEA), the United
+            Kingdom, or Switzerland, the General Data Protection Regulation
+            (GDPR) provides you with additional rights regarding your personal
+            data.
+          </p>
+
+          <h3 className="text-lg font-medium mt-4 mb-2">
+            8.1 Legal Basis for Processing
+          </h3>
+          <p>We process your personal data under the following legal bases:</p>
+          <ul className="list-disc pl-6 mt-2 space-y-1 text-[var(--muted)]">
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Legitimate interest:
+              </strong>{" "}
+              For analytics and improving our Site and services
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Consent:
+              </strong>{" "}
+              For advertising cookies and personalized ads, which you may accept
+              or decline when prompted
+            </li>
+          </ul>
+
+          <h3 className="text-lg font-medium mt-4 mb-2">
+            8.2 Your Rights Under GDPR
+          </h3>
+          <p>You have the right to:</p>
+          <ul className="list-disc pl-6 mt-2 space-y-1 text-[var(--muted)]">
+            <li>
+              <strong className="text-[var(--foreground)]">Access:</strong>{" "}
+              Request a copy of the personal data we hold about you
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Rectification:
+              </strong>{" "}
+              Request correction of inaccurate or incomplete personal data
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">Erasure:</strong>{" "}
+              Request deletion of your personal data
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Restriction:
+              </strong>{" "}
+              Request that we restrict the processing of your personal data
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">
+                Portability:
+              </strong>{" "}
+              Request a copy of your data in a structured, machine-readable
+              format
+            </li>
+            <li>
+              <strong className="text-[var(--foreground)]">Objection:</strong>{" "}
+              Object to the processing of your personal data based on legitimate
+              interest
+            </li>
+          </ul>
+
+          <h3 className="text-lg font-medium mt-4 mb-2">
+            8.3 Withdrawal of Consent
+          </h3>
+          <p>
+            Where we rely on your consent to process personal data, you have the
+            right to withdraw that consent at any time. You can withdraw consent
+            for advertising cookies by declining cookies when prompted or by
+            clearing your browser cookies and declining on your next visit.
+            Withdrawal of consent does not affect the lawfulness of processing
+            carried out before the withdrawal.
+          </p>
+
+          <h3 className="text-lg font-medium mt-4 mb-2">
+            8.4 Right to Lodge a Complaint
+          </h3>
+          <p>
+            You have the right to lodge a complaint with a supervisory authority
+            in the EU/EEA member state of your habitual residence, place of work,
+            or place of the alleged infringement if you believe that our
+            processing of your personal data violates the GDPR.
+          </p>
+
+          <h3 className="text-lg font-medium mt-4 mb-2">
+            8.5 International Data Transfers
+          </h3>
+          <p>
+            Please note that your data may be transferred to and processed in the
+            United States, where our servers and service providers are located.
+            The United States may not provide the same level of data protection
+            as your home country. By using our Site, you acknowledge this
+            transfer.
+          </p>
+
+          <p className="mt-3">
+            To exercise any of your GDPR rights, please contact us at{" "}
+            <a
+              href="mailto:hello@toolsforbiz.com"
+              className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
+            >
+              hello@toolsforbiz.com
+            </a>{" "}
+            with the subject line &quot;GDPR Request.&quot;
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold mb-3">
+            9. Data Security
           </h2>
           <p>
             We take reasonable measures to protect the information collected
@@ -328,7 +443,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            9. Children&apos;s Privacy
+            10. Children&apos;s Privacy
           </h2>
           <p>
             Our Site is not directed to children under the age of 13. We do not
@@ -341,7 +456,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            10. Changes to This Policy
+            11. Changes to This Policy
           </h2>
           <p>
             We may update this Privacy Policy from time to time. We will notify
@@ -353,7 +468,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3">11. Contact Us</h2>
+          <h2 className="text-xl font-semibold mb-3">12. Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact
             us:
@@ -362,10 +477,10 @@ export default function PrivacyPolicyPage() {
             <li>
               Email:{" "}
               <a
-                href="mailto:hello@smallbiztools.com"
+                href="mailto:hello@toolsforbiz.com"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                hello@smallbiztools.com
+                hello@toolsforbiz.com
               </a>
             </li>
             <li>

@@ -3,6 +3,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+/** Returns true if the user has accepted cookies, or if no choice has been made yet. */
+export function hasConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  return localStorage.getItem("cookie-consent") !== "declined";
+}
+
 export default function CookieConsent() {
   const [show, setShow] = useState(false);
 

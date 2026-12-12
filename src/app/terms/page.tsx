@@ -165,7 +165,38 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            9. Modifications to the Service
+            9. Affiliate Disclosure
+          </h2>
+          <p>
+            Some of the links on this Site are affiliate links, meaning that
+            SmallBiz Tools may earn a commission if you click on the link or make
+            a purchase using the link. The price you pay is not affected by
+            whether you use an affiliate link or not. We only recommend products
+            and services that we believe to be useful and relevant to small
+            business owners.
+          </p>
+          <p className="mt-3">
+            Affiliate commissions help support the operation and maintenance of
+            this Site, allowing us to continue providing free tools and content.
+            This affiliate disclosure is provided in compliance with the Federal
+            Trade Commission&apos;s 16 CFR Part 255: &quot;Guides Concerning the
+            Use of Endorsements and Testimonials in Advertising.&quot;
+          </p>
+          <p className="mt-3">
+            For more details, see our{" "}
+            <Link
+              href="/affiliate-disclosure"
+              className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
+            >
+              full Affiliate Disclosure
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold mb-3">
+            10. Modifications to the Service
           </h2>
           <p>
             We reserve the right to modify, suspend, or discontinue any part of
@@ -177,7 +208,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-xl font-semibold mb-3">
-            10. Changes to These Terms
+            11. Changes to These Terms
           </h2>
           <p>
             We may revise these Terms at any time by updating this page. The
@@ -188,17 +219,17 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3">11. Governing Law</h2>
+          <h2 className="text-xl font-semibold mb-3">12. Governing Law</h2>
           <p>
             These Terms shall be governed by and construed in accordance with
-            the laws of the United States. Any disputes arising from these Terms
-            or your use of the Site shall be resolved in the courts of
-            competent jurisdiction.
+            the laws of the State of Utah, United States. Any disputes arising
+            from these Terms or your use of the Site shall be resolved in the
+            state and federal courts located in Utah.
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold mb-3">12. Contact Us</h2>
+          <h2 className="text-xl font-semibold mb-3">13. Contact Us</h2>
           <p>
             If you have any questions about these Terms, please contact us:
           </p>
@@ -206,10 +237,10 @@ export default function TermsOfServicePage() {
             <li>
               Email:{" "}
               <a
-                href="mailto:hello@smallbiztools.com"
+                href="mailto:hello@toolsforbiz.com"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                hello@smallbiztools.com
+                hello@toolsforbiz.com
               </a>
             </li>
             <li>
