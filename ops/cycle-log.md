@@ -67,6 +67,33 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 3 — 2026-12-11 (Affiliate Coverage + Cleanup)
+
+### Measured
+- SEO audit: 100/100 across all 35 pages
+- Tool quality audit: Average 90/100, all tools 85+
+- Affiliate link coverage: 23/35 (66%) — 12 tools missing
+- Download/print coverage: 25/35 (71%)
+- Site live at toolsforbiz.com with GA4, Search Console, AdSense pending
+
+### Actions Taken
+1. **Added affiliate links to 12 tools** — break-even, hourly-to-salary, job-description, logo-text, markup, meeting-cost, offer-letter, percentage, receipt-maker, sales-tax, terms-of-service, tip-calculator. All 35 tools now have affiliate links (100% coverage).
+2. **Added ads.txt** — Required for AdSense verification. Contains publisher ID ca-pub-6648442514625032.
+3. **Hidden email capture** — Commented out EmailCapture on homepage and layout until Beehiiv is connected.
+
+### Why
+- Affiliate links are zero-effort revenue once traffic arrives — adding them now means every future visitor sees a monetization opportunity
+- ads.txt was likely blocking AdSense approval (crawler returned "not found")
+- Email capture with no backend is a broken user experience
+
+### Next Priorities
+1. Wait for AdSense approval
+2. Wait for Google indexing (check Search Console in a few days)
+3. Sign up for ShareASale and swap placeholder affiliate links with tracked ones
+4. Once traffic data exists, re-run performance audit to find highest-ROI improvements
+
+---
+
 ## Cycle 2 — 2026-12-10 (W-9 PDF + Quality Bump)
 
 ### Measured
@@ -116,6 +143,34 @@ Each entry records: what was measured, what was changed, and why.
 2. Deploy to Vercel and commit pending ads.txt + layout changes
 3. Add copy/print to remaining 85-score tools (percentage-calculator, business-structure-comparison)
 4. Connect Google Analytics + Search Console
+
+---
+
+## Cycle 4 — 2026-12-12 (Copy/Print for 3 More Tools)
+
+### Measured
+- SEO audit: 100/100 across all 35 pages
+- Tool quality audit: Average 91/100, all tools 85+
+- 5 tools at 85/100: business-structure-comparison, color-palette-generator, contract-generator, nda-generator, qr-code-generator
+- 10 tools still missing download/print/copy functionality (71% coverage)
+- Performance audit: No metrics data (Google credentials not configured)
+
+### Actions Taken
+1. **business-structure-comparison** — Added "Copy Comparison" and "Print" buttons. Copy formats all selected structures with liability, tax treatment, costs, pros/cons. Also includes quiz recommendation if completed.
+2. **business-loan-calculator** — Added "Copy Results" and "Print" buttons. Copy formats loan amount, rate, term, monthly payment, total interest, and total cost.
+3. **cash-flow-forecast** — Added "Copy Forecast" and "Print" buttons. Copy formats full 12-month forecast table with starting balance, monthly figures, net cash flow, ending balance, and cash runway. Also fixed a pre-existing TypeScript implicit `any[]` typing issue.
+
+### Why
+- Pre-data priority: lift lowest-scoring tools (85 → 90+) with copy/print, the most common missing feature
+- All three are finance/legal tools — highest CPC categories ($10-50 for finance, $5-25 for legal)
+- Copy/print increases user engagement, time on page, and likelihood of return visits
+- Business structure comparison is a high-intent page (users deciding on entity formation → LegalZoom affiliate)
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling
+2. Add copy/print to remaining tools: color-palette-generator, contract-generator, nda-generator, qr-code-generator, freelance-rate-calculator, percentage-calculator, profit-margin-calculator, sales-tax-calculator
+3. Wait for AdSense approval and Search Console indexing data
+4. Once traffic data exists, switch to performance-driven prioritization
 
 ---
 

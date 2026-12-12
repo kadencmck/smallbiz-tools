@@ -72,6 +72,7 @@ export default function BusinessLoanCalculator() {
   const [startDate, setStartDate] = useState<string>("");
   const [showFullSchedule, setShowFullSchedule] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   // Set start date in useEffect to avoid SSR mismatch
   useEffect(() => {
@@ -112,6 +113,25 @@ export default function BusinessLoanCalculator() {
 
   const principalPercent = totalCost > 0 ? (amount / totalCost) * 100 : 0;
   const interestPercent = totalCost > 0 ? (totalInterest / totalCost) * 100 : 0;
+
+  const handleCopy = () => {
+    const text = [
+      "Business Loan Summary",
+      `Loan Amount: ${formatCurrency(amount)}`,
+      `Interest Rate: ${rate}%`,
+      `Loan Term: ${totalMonths} months${totalMonths >= 12 ? ` (${(totalMonths / 12).toFixed(1)} years)` : ""}`,
+      `Monthly Payment: ${formatCurrency(monthlyPayment)}`,
+      `Total Interest: ${formatCurrency(totalInterest)}`,
+      `Total Cost: ${formatCurrency(totalCost)}`,
+    ].join("\n");
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   const displaySchedule = showFullSchedule ? schedule : schedule.slice(0, 12);
 
@@ -337,6 +357,15 @@ export default function BusinessLoanCalculator() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div className="flex gap-3 mt-8 no-print">
+            <button onClick={handleCopy} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+              {copied ? "Copied!" : "Copy Results"}
+            </button>
+            <button onClick={handlePrint} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+              Print
+            </button>
           </div>
         </div>
       </div>

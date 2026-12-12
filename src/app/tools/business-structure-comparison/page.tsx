@@ -224,6 +224,7 @@ export default function BusinessStructureComparison() {
   });
   const [showResult, setShowResult] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const toggleStructure = (key: StructureKey) => {
     setSelectedStructures((prev) =>
@@ -295,6 +296,40 @@ export default function BusinessStructureComparison() {
   };
 
   const recommendation = showResult ? getRecommendation(quizAnswers) : null;
+
+  const handleCopy = () => {
+    let text = "BUSINESS STRUCTURE COMPARISON\n\n";
+
+    selectedStructures.forEach((key) => {
+      const s = structures[key];
+      text += `--- ${s.name} ---\n`;
+      text += `Liability: ${s.liability}\n`;
+      text += `Tax Treatment: ${s.taxTreatment}\n`;
+      text += `Formation Cost: ${s.formationCost}\n`;
+      text += `Complexity: ${s.complexity}\n`;
+      text += `Best For: ${s.bestFor}\n`;
+      text += `\nPros:\n`;
+      s.pros.forEach((pro) => { text += `  + ${pro}\n`; });
+      text += `\nCons:\n`;
+      s.cons.forEach((con) => { text += `  - ${con}\n`; });
+      text += "\n";
+    });
+
+    if (showResult && recommendation) {
+      text += "--- QUIZ RECOMMENDATION ---\n";
+      text += `Recommended: ${structures[recommendation.primary].name}\n`;
+      text += `Also Consider: ${structures[recommendation.secondary].name}\n`;
+      text += `Reasoning: ${recommendation.reasoning}\n`;
+    }
+
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -433,6 +468,16 @@ export default function BusinessStructureComparison() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Copy & Print Buttons */}
+          <div className="flex gap-3 mb-8 no-print">
+            <button onClick={handleCopy} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+              {copied ? "Copied!" : "Copy Comparison"}
+            </button>
+            <button onClick={handlePrint} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+              Print
+            </button>
           </div>
         </>
       )}

@@ -32,6 +32,7 @@ export default function CashFlowForecast() {
   );
   const [expandedMonth, setExpandedMonth] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const updateMonth = (index: number, field: keyof MonthData, value: number) => {
     setMonthData((prev) => {
@@ -42,7 +43,7 @@ export default function CashFlowForecast() {
   };
 
   // Calculate forecast
-  const forecast = [];
+  const forecast: { beginBalance: number; totalIncome: number; totalExpenses: number; netCashFlow: number; endBalance: number }[] = [];
   let runningBalance = startingBalance;
   for (let i = 0; i < 12; i++) {
     const beginBalance = runningBalance;
@@ -77,6 +78,35 @@ export default function CashFlowForecast() {
   const totalExpenses12 = forecast.reduce((s, m) => s + m.totalExpenses, 0);
   const netProfit12 = totalIncome12 - totalExpenses12;
   const positiveMonths = forecast.filter((m) => m.netCashFlow >= 0).length;
+
+  const handleCopy = () => {
+    const lines = [
+      "Cash Flow Forecast",
+      "==================",
+      `Starting Balance: ${formatCurrency(startingBalance)}`,
+      `Monthly Revenue: ${formatCurrency(monthlyRevenue)}`,
+      `Monthly Expenses: ${formatCurrency(monthlyExpenses)}`,
+      `12-Month Net Cash Flow: ${formatCurrency(netProfit12)}`,
+      `Ending Balance: ${formatCurrency(forecast[11].endBalance)}`,
+      `Cash Runway: ${cashRunway !== null ? `${cashRunway} month${cashRunway !== 1 ? "s" : ""}` : avgMonthlyBurn <= 0 ? "Sustainable" : "N/A"}`,
+      "",
+      "Month | Begin | Income | Expenses | Net | End",
+      "------|-------|--------|----------|-----|----",
+    ];
+    forecast.forEach((m, i) => {
+      lines.push(
+        `${MONTH_NAMES[i]}   | ${formatCurrency(m.beginBalance)} | ${formatCurrency(m.totalIncome)} | ${formatCurrency(m.totalExpenses)} | ${formatCurrency(m.netCashFlow)} | ${formatCurrency(m.endBalance)}`
+      );
+    });
+    const text = lines.join("\n");
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -308,6 +338,15 @@ export default function CashFlowForecast() {
             </tr>
           </tfoot>
         </table>
+      </div>
+
+      <div className="flex gap-3 mb-8 no-print">
+        <button onClick={handleCopy} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+          {copied ? "Copied!" : "Copy Forecast"}
+        </button>
+        <button onClick={handlePrint} className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors">
+          Print
+        </button>
       </div>
 
       <AdPlaceholder size="rectangle" />
