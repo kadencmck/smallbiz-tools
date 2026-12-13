@@ -69,6 +69,7 @@ export default function PaycheckCalculator() {
   const [allowances, setAllowances] = useState<number>(0);
   const [stateTaxRate, setStateTaxRate] = useState<number>(5);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const periodsPerYear = payPeriodsPerYear[payFrequency] || 26;
   const annualGross = grossPay * periodsPerYear;
@@ -91,6 +92,30 @@ export default function PaycheckCalculator() {
 
   const totalDeductions = federalTax + stateTax + socialSecurity + medicare;
   const netPay = grossPay - totalDeductions;
+
+  function handleCopy() {
+    let text = "PAYCHECK ESTIMATE\n\n";
+    text += `Pay Frequency: ${payFrequency}\n`;
+    text += `Filing Status: ${filingStatus}\n`;
+    text += `Allowances: ${allowances}\n\n`;
+    text += `Gross Pay: ${formatCurrency(grossPay)}\n`;
+    text += `Federal Income Tax: -${formatCurrency(federalTax)}\n`;
+    text += `State Income Tax (${stateTaxRate}%): -${formatCurrency(stateTax)}\n`;
+    text += `Social Security (6.2%): -${formatCurrency(socialSecurity)}\n`;
+    text += `Medicare (1.45%): -${formatCurrency(medicare)}\n`;
+    text += `Total Deductions: -${formatCurrency(totalDeductions)}\n`;
+    text += `Net Pay: ${formatCurrency(netPay)}\n\n`;
+    text += `Annual Gross: ${formatCurrency(annualGross)}\n`;
+    text += `Annual Net: ${formatCurrency(netPay * periodsPerYear)}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   const deductions = [
     { label: "Federal Income Tax", amount: federalTax, color: "bg-blue-500" },
@@ -319,6 +344,22 @@ export default function PaycheckCalculator() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          {/* Copy / Print */}
+          <div className="flex gap-3 no-print">
+            <button
+              onClick={handleCopy}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy Results"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
           </div>
         </div>
       </div>

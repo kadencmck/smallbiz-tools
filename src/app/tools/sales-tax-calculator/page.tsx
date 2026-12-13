@@ -69,6 +69,7 @@ function formatCurrency(n: number) {
 
 export default function SalesTaxCalculator() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const [price, setPrice] = useState<string>("");
   const [taxRate, setTaxRate] = useState<string>("");
   const [selectedState, setSelectedState] = useState<string>("");
@@ -89,6 +90,24 @@ export default function SalesTaxCalculator() {
     total = priceNum;
     subtotal = priceNum / (1 + rateNum / 100);
     taxAmount = total - subtotal;
+  }
+
+  function handleCopy() {
+    let text = "SALES TAX CALCULATION\n\n";
+    text += `Mode: ${mode === "exclusive" ? "Tax added to price" : "Tax extracted from total"}\n`;
+    if (selectedState) text += `State: ${selectedState}\n`;
+    text += `Tax Rate: ${rateNum.toFixed(3)}%\n\n`;
+    text += `Subtotal: ${formatCurrency(subtotal)}\n`;
+    text += `Sales Tax: ${formatCurrency(taxAmount)}\n`;
+    text += `Total: ${formatCurrency(total)}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
   }
 
   function handleStateChange(stateName: string) {
@@ -296,6 +315,22 @@ export default function SalesTaxCalculator() {
               </p>
             )}
           </div>
+        </div>
+
+        {/* Copy / Print */}
+        <div className="flex gap-3 no-print lg:col-span-2">
+          <button
+            onClick={handleCopy}
+            className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+          >
+            {copied ? "Copied!" : "Copy Results"}
+          </button>
+          <button
+            onClick={handlePrint}
+            className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+          >
+            Print
+          </button>
         </div>
       </div>
 
