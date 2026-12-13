@@ -240,10 +240,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             To exercise any of these rights, please contact us at{" "}
             <a
-              href="mailto:hello@royalfitapp.com"
+              href="mailto:hello@getaxon.fit"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@royalfitapp.com
+              hello@getaxon.fit
             </a>
             .
           </p>
@@ -304,10 +304,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             To exercise your CCPA rights, contact us at{" "}
             <a
-              href="mailto:hello@royalfitapp.com"
+              href="mailto:hello@getaxon.fit"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@royalfitapp.com
+              hello@getaxon.fit
             </a>{" "}
             with the subject line &quot;CCPA Request.&quot;
           </p>
@@ -419,10 +419,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">
             To exercise any of your GDPR rights, please contact us at{" "}
             <a
-              href="mailto:hello@royalfitapp.com"
+              href="mailto:hello@getaxon.fit"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@royalfitapp.com
+              hello@getaxon.fit
             </a>{" "}
             with the subject line &quot;GDPR Request.&quot;
           </p>
@@ -477,10 +477,10 @@ export default function PrivacyPolicyPage() {
             <li>
               Email:{" "}
               <a
-                href="mailto:hello@royalfitapp.com"
+                href="mailto:hello@getaxon.fit"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                hello@royalfitapp.com
+                hello@getaxon.fit
               </a>
             </li>
             <li>
