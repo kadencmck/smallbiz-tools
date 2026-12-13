@@ -19,22 +19,22 @@ export default function ContactPage() {
 
         <div className="grid sm:grid-cols-2 gap-4">
           <a
-            href="mailto:hello@smallbiztools.com"
+            href="mailto:hello@royalfitapp.com"
             className="block p-6 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
           >
             <h2 className="font-semibold mb-1">Email Us</h2>
-            <p className="text-[var(--accent)]">hello@smallbiztools.com</p>
+            <p className="text-[var(--accent)]">hello@royalfitapp.com</p>
             <p className="text-sm text-[var(--muted)] mt-2">
               General questions, partnerships, or feedback.
             </p>
           </a>
 
           <a
-            href="mailto:hello@smallbiztools.com?subject=Bug%20Report"
+            href="mailto:hello@royalfitapp.com?subject=Bug%20Report"
             className="block p-6 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
           >
             <h2 className="font-semibold mb-1">Report a Bug</h2>
-            <p className="text-[var(--accent)]">hello@smallbiztools.com</p>
+            <p className="text-[var(--accent)]">hello@royalfitapp.com</p>
             <p className="text-sm text-[var(--muted)] mt-2">
               Found something broken? Let us know and we&apos;ll fix it.
             </p>
@@ -46,10 +46,10 @@ export default function ContactPage() {
           <p className="text-[var(--muted)]">
             Is there a free tool you wish existed? Email us at{" "}
             <a
-              href="mailto:hello@smallbiztools.com?subject=Tool%20Request"
+              href="mailto:hello@royalfitapp.com?subject=Tool%20Request"
               className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
             >
-              hello@smallbiztools.com
+              hello@royalfitapp.com
             </a>{" "}
             with your idea and we&apos;ll consider building it. We&apos;re always adding new tools based on what small business owners actually need.
           </p>

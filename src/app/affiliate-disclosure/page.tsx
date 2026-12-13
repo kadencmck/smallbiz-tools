@@ -115,10 +115,10 @@ export default function AffiliateDisclosurePage() {
             <li>
               Email:{" "}
               <a
-                href="mailto:hello@toolsforbiz.com"
+                href="mailto:hello@royalfitapp.com"
                 className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline"
               >
-                hello@toolsforbiz.com
+                hello@royalfitapp.com
               </a>
             </li>
             <li>
