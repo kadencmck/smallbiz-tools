@@ -31,6 +31,7 @@ export default function FreelanceRateCalculator() {
   const [taxRate, setTaxRate] = useState<number>(30);
   const [compareRate, setCompareRate] = useState<number>(75);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   // Calculations
   const totalWeeksPerYear = 52;
@@ -60,6 +61,30 @@ export default function FreelanceRateCalculator() {
   const compareAfterTax = compareAnnualGross - compareTaxes;
   const compareTakeHome = compareAfterTax - annualExpenses;
   const compareMonthleTakeHome = compareTakeHome / 12;
+
+  function handleCopy() {
+    let text = "FREELANCE RATE ESTIMATE\n\n";
+    text += `Desired Take-Home: ${formatWhole(desiredIncome)}\n`;
+    text += `Business Expenses: ${formatWhole(annualExpenses)}\n`;
+    text += `Tax Rate: ${taxRate}%\n`;
+    text += `Vacation Days: ${vacationDays}\n`;
+    text += `Sick Days: ${sickDays}\n`;
+    text += `Non-Billable Hours/Week: ${nonBillableHours}\n\n`;
+    text += `Minimum Hourly Rate: ${formatCurrency(hourlyRate)}\n`;
+    text += `Daily Rate: ${formatWhole(dailyRateActual)}\n`;
+    text += `Weekly Rate: ${formatWhole(weeklyRate)}\n`;
+    text += `Monthly Retainer: ${formatWhole(monthlyRetainer)}\n\n`;
+    text += `Total Revenue Needed: ${formatWhole(totalNeeded)}\n`;
+    text += `Billable Hours/Year: ${Math.round(totalBillableHours)}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   // Scenario rates
   const scenarios = [50, 75, 100, 125, 150, 200];
@@ -239,6 +264,22 @@ export default function FreelanceRateCalculator() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Copy / Print */}
+          <div className="flex gap-3 no-print">
+            <button
+              onClick={handleCopy}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy Results"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
           </div>
 
           {/* Compare Section */}

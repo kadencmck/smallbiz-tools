@@ -42,6 +42,7 @@ export default function PercentageCalculator() {
   const [valA, setValA] = useState<string>("");
   const [valB, setValB] = useState<string>("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const a = parseFloat(valA);
   const b = parseFloat(valB);
@@ -109,6 +110,27 @@ export default function PercentageCalculator() {
   }
 
   const labels = getLabels();
+
+  function handleCopy() {
+    if (!hasInputs || result === null || !isFinite(result)) return;
+    let text = "PERCENTAGE CALCULATION\n\n";
+    text += `Mode: ${MODES.find((m) => m.key === mode)?.description}\n`;
+    text += `Input A: ${formatResult(a)}\n`;
+    text += `Input B: ${formatResult(b)}\n`;
+    text += `Result: ${mode === "what_percent" || mode === "percent_change" ? formatResult(result) + "%" : formatResult(result)}\n`;
+    text += `Answer: ${getResultSentence()}\n\n`;
+    text += `Formula: ${formula}\n`;
+    text += `Steps:\n`;
+    steps.forEach((s, i) => { text += `  ${i + 1}. ${s}\n`; });
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   function getResultSentence(): string {
     if (!hasInputs || result === null || !isFinite(result)) return "";
@@ -237,6 +259,24 @@ export default function PercentageCalculator() {
           </div>
         )}
       </div>
+
+      {/* Copy / Print */}
+      {hasInputs && result !== null && isFinite(result) && (
+        <div className="flex gap-3 no-print mb-6">
+          <button
+            onClick={handleCopy}
+            className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+          >
+            {copied ? "Copied!" : "Copy Results"}
+          </button>
+          <button
+            onClick={handlePrint}
+            className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+          >
+            Print
+          </button>
+        </div>
+      )}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

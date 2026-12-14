@@ -13,6 +13,7 @@ function formatCurrency(n: number) {
 
 export default function HourlyToSalaryCalculator() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<"hourly" | "salary">("hourly");
   const [hourlyRate, setHourlyRate] = useState<string>("");
   const [annualSalary, setAnnualSalary] = useState<string>("");
@@ -52,6 +53,36 @@ export default function HourlyToSalaryCalculator() {
   const otWeeklyPay = otHours * otHourlyRate;
   const otAnnualPay = otWeeklyPay * wpy;
   const totalWithOT = effectiveAnnual + otAnnualPay;
+
+  function handleCopy() {
+    let text = "HOURLY TO SALARY CONVERSION\n\n";
+    text += `Mode: ${mode === "hourly" ? "Hourly to Salary" : "Salary to Hourly"}\n`;
+    text += `${mode === "hourly" ? "Hourly Rate" : "Annual Salary"}: ${mode === "hourly" ? formatCurrency(effectiveHourly) : formatCurrency(effectiveAnnual)}\n`;
+    text += `Hours/Week: ${hpw}\n`;
+    text += `Weeks/Year: ${wpy}\n\n`;
+    text += `PAY PERIOD BREAKDOWN\n`;
+    text += `Annual: ${formatCurrency(effectiveAnnual)}\n`;
+    text += `Monthly: ${formatCurrency(monthly)}\n`;
+    text += `Biweekly: ${formatCurrency(biweekly)}\n`;
+    text += `Weekly: ${formatCurrency(weekly)}\n`;
+    text += `Daily (avg): ${formatCurrency(dailyCalc)}\n`;
+    text += `Hourly: ${formatCurrency(effectiveHourly)}\n`;
+    if (otHours > 0 && effectiveHourly > 0) {
+      text += `\nOVERTIME\n`;
+      text += `OT Hours/Week: ${otHours}\n`;
+      text += `OT Rate (${otMultiplier}x): ${formatCurrency(otHourlyRate)}/hr\n`;
+      text += `OT Annual Pay: ${formatCurrency(otAnnualPay)}\n`;
+      text += `Total With OT: ${formatCurrency(totalWithOT)}\n`;
+    }
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   const breakdowns = [
     { label: "Annual", value: effectiveAnnual },
@@ -353,6 +384,22 @@ export default function HourlyToSalaryCalculator() {
             </table>
           </div>
         </div>
+      </div>
+
+      {/* Copy / Print */}
+      <div className="flex gap-3 no-print mt-6 mb-6 max-w-6xl mx-auto">
+        <button
+          onClick={handleCopy}
+          className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+        >
+          {copied ? "Copied!" : "Copy Results"}
+        </button>
+        <button
+          onClick={handlePrint}
+          className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+        >
+          Print
+        </button>
       </div>
 
       <AdPlaceholder size="rectangle" />

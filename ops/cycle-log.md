@@ -201,4 +201,33 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 4 — 2026-12-14
+
+### Measured
+- SEO audit: 100/100 average across all 35 tools, 0 errors, 0 warnings
+- Tool quality audit: 92/100 average, all 35 tools rated "great" (80+)
+- 4 tools missing copy/print/copy: freelance-rate-calculator, percentage-calculator, hourly-to-salary-calculator, markup-calculator
+- No real traffic data yet (ops/metrics.json not populated, Google credentials not set up)
+- Pre-data priority: improve tool quality scores
+
+### Changes Made
+- Added copy/print buttons to freelance-rate-calculator (score 90 → 95)
+- Added copy/print buttons to percentage-calculator (score 90 → 95)
+- Added copy/print buttons to hourly-to-salary-calculator (score 95 → 100)
+- Added copy/print buttons to markup-calculator (score 95 → 100)
+- Build verified: all 248 static pages pass
+
+### Why
+- These were the last 4 tools flagged by the tool quality audit as missing download/print/copy functionality
+- Completing this brings the "Download/Print" coverage from 31/35 (89%) to 35/35 (100%)
+- Higher tool quality = lower bounce rate = better SEO signals and ad revenue
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling (ops/google-credentials.json)
+2. Deploy to Vercel and connect Google Analytics + Search Console
+3. Once traffic data exists, switch to performance-driven prioritization
+4. Consider adding multiple modes/tabs to lower-scoring tools (color-palette, contract, nda, qr-code at 85/100)
+
+---
+
 <!-- Future cycles go above this line, newest first -->

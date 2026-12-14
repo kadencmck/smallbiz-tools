@@ -21,6 +21,7 @@ type CalcMode = "markup" | "sellingPrice";
 
 export default function MarkupCalculator() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const [cost, setCost] = useState<number>(0);
   const [markupPercent, setMarkupPercent] = useState<number>(0);
   const [sellingPrice, setSellingPrice] = useState<number>(0);
@@ -44,6 +45,24 @@ export default function MarkupCalculator() {
     effectiveSellingPrice > 0 ? (cost / effectiveSellingPrice) * 100 : 0;
   const profitPercent =
     effectiveSellingPrice > 0 ? (profit / effectiveSellingPrice) * 100 : 0;
+
+  function handleCopy() {
+    let text = "MARKUP CALCULATION\n\n";
+    text += `Cost: ${formatCurrency(cost)}\n`;
+    text += `Markup: ${formatPercent(effectiveMarkup)}\n`;
+    text += `Selling Price: ${formatCurrency(effectiveSellingPrice)}\n`;
+    text += `Profit: ${formatCurrency(profit)}\n`;
+    text += `Margin: ${formatPercent(marginPercent)}\n`;
+    text += `Revenue (per unit): ${formatCurrency(revenue)}\n`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -289,6 +308,22 @@ export default function MarkupCalculator() {
             </table>
           </div>
         </div>
+      </div>
+
+      {/* Copy / Print */}
+      <div className="flex gap-3 no-print mt-6 mb-6 max-w-6xl mx-auto">
+        <button
+          onClick={handleCopy}
+          className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+        >
+          {copied ? "Copied!" : "Copy Results"}
+        </button>
+        <button
+          onClick={handlePrint}
+          className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
+        >
+          Print
+        </button>
       </div>
 
       {/* Tips Section */}
