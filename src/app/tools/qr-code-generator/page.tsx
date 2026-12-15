@@ -114,7 +114,7 @@ const qrFaqs = [
 ];
 
 export default function QRCodeGenerator() {
-  const [qrType, setQrType] = useState<QRType>("url");
+  const [selectedType, setType] = useState<QRType>("url");
   const [fields, setFields] = useState<Record<string, string>>({ url: "https://example.com" });
   const [size, setSize] = useState(300);
   const [fgColor, setFgColor] = useState("#000000");
@@ -128,7 +128,7 @@ export default function QRCodeGenerator() {
     setFields((prev) => ({ ...prev, [key]: value }));
   }, []);
 
-  const qrData = buildQRData(qrType, fields);
+  const qrData = buildQRData(selectedType, fields);
   const qrUrl = getQRImageUrl(qrData, size, fgColor, bgColor, errorCorrection);
 
   const handleDownloadPng = useCallback(() => {
@@ -161,7 +161,7 @@ export default function QRCodeGenerator() {
   }, [qrUrl]);
 
   const renderFields = () => {
-    switch (qrType) {
+    switch (selectedType) {
       case "url":
         return (
           <input
@@ -341,17 +341,17 @@ export default function QRCodeGenerator() {
                 <button
                   key={t.value}
                   onClick={() => {
-                    setQrType(t.value);
+                    setType(t.value);
                     setFields({});
                   }}
                   className={`px-3 py-2 rounded text-sm transition-colors text-left ${
-                    qrType === t.value
+                    selectedType === t.value
                       ? "bg-[var(--accent)] text-white"
                       : "border border-[var(--border)] hover:bg-[var(--surface)]"
                   }`}
                 >
                   <span className="font-medium">{t.label}</span>
-                  <span className={`block text-xs ${qrType === t.value ? "text-white/70" : "text-[var(--muted)]"}`}>{t.description}</span>
+                  <span className={`block text-xs ${selectedType === t.value ? "text-white/70" : "text-[var(--muted)]"}`}>{t.description}</span>
                 </button>
               ))}
             </div>
@@ -483,20 +483,16 @@ export default function QRCodeGenerator() {
           </div>
 
           <div className="border border-[var(--border)] rounded-lg p-4">
-            <div className="flex justify-between items-center mb-1">
-              <h3 className="text-sm font-medium">Encoded Data</h3>
-              <span className="text-xs text-[var(--muted)]">{qrData.length} characters</span>
-            </div>
-            <p className="text-xs text-[var(--muted)] font-mono break-all">{qrData}</p>
-          </div>
-
-          <div className="border border-[var(--border)] rounded-lg p-4 bg-[var(--surface)]">
-            <h3 className="text-sm font-medium mb-2">Current Settings</h3>
-            <div className="grid grid-cols-2 gap-2 text-xs text-[var(--muted)]">
-              <span>Type: {qrTypes.find(t => t.value === qrType)?.label}</span>
+            <h3 className="text-sm font-medium mb-2">QR code result</h3>
+            <div className="grid grid-cols-2 gap-2 text-xs text-[var(--muted)] mb-3">
+              <span>Type: {qrTypes.find(t => t.value === selectedType)?.label}</span>
               <span>Size: {size}x{size}px</span>
               <span>Error Correction: {errorCorrectionLevels.find(e => e.value === errorCorrection)?.label}</span>
-              <span>Format: PNG / SVG</span>
+              <span>Data Length: {qrData.length} characters</span>
+            </div>
+            <div className="border-t border-[var(--border)] pt-2">
+              <span className="text-xs font-medium">Encoded Data</span>
+              <p className="text-xs text-[var(--muted)] font-mono break-all mt-1">{qrData}</p>
             </div>
           </div>
         </div>

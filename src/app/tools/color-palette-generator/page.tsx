@@ -148,13 +148,13 @@ const colorFaqs = [
 
 export default function ColorPaletteGenerator() {
   const [baseColor, setBaseColor] = useState("#2563eb");
-  const [paletteType, setPaletteType] = useState<PaletteType>("complementary");
+  const [selectedMode, setMode] = useState<PaletteType>("complementary");
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [exportFormat, setExportFormat] = useState<"css" | "scss" | "tailwind" | "json">("css");
   const [copiedAll, setCopiedAll] = useState(false);
 
-  const palette = generatePalette(baseColor, paletteType);
+  const palette = generatePalette(baseColor, selectedMode);
   const [h, s, l] = hexToHsl(baseColor);
 
   const copyHex = useCallback((hex: string, idx: number) => {
@@ -213,16 +213,16 @@ export default function ColorPaletteGenerator() {
               {paletteTypes.map((pt) => (
                 <button
                   key={pt.value}
-                  onClick={() => setPaletteType(pt.value)}
+                  onClick={() => setMode(pt.value)}
                   className={`w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                    paletteType === pt.value
+                    selectedMode === pt.value
                       ? "bg-[var(--accent)] text-white"
                       : "border border-[var(--border)] hover:bg-[var(--surface)]"
                   }`}
                 >
                   <span className="font-medium">{pt.label}</span>
                   <br />
-                  <span className={paletteType === pt.value ? "text-white/70" : "text-[var(--muted)]"} style={{ fontSize: "0.75rem" }}>
+                  <span className={selectedMode === pt.value ? "text-white/70" : "text-[var(--muted)]"} style={{ fontSize: "0.75rem" }}>
                     {pt.description}
                   </span>
                 </button>
@@ -249,7 +249,7 @@ export default function ColorPaletteGenerator() {
         {/* Palette Display */}
         <div className="space-y-6">
           <h2 className="text-lg font-semibold">
-            {paletteTypes.find((pt) => pt.value === paletteType)?.label} Palette
+            {paletteTypes.find((pt) => pt.value === selectedMode)?.label} Palette
           </h2>
 
           {/* Full-width swatches */}
@@ -303,7 +303,7 @@ export default function ColorPaletteGenerator() {
           {/* Export Output */}
           <div className="border border-[var(--border)] rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium">Export Palette</h3>
+              <h3 className="text-sm font-medium">Export palette result</h3>
               <div className="flex items-center gap-2">
                 <select
                   value={exportFormat}

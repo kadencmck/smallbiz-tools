@@ -349,6 +349,7 @@ const strategyColors: Record<string, string> = {
 export default function BusinessNameGenerator() {
   const [industry, setIndustry] = useState<IndustryKey>("general");
   const [keywords, setKeywords] = useState("");
+  const [activeTab, setActiveTab] = useState<"generate" | "favorites">("generate");
   const [style, setStyle] = useState<NamingStyle>("modern");
   const [names, setNames] = useState<GeneratedName[]>([]);
   const [favorites, setFavorites] = useState<GeneratedName[]>([]);
@@ -595,6 +596,43 @@ export default function BusinessNameGenerator() {
               <p className="text-sm text-[var(--muted)]">{tip.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── Naming Strategies Comparison Table ─────── */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Naming Strategy Comparison</h2>
+        <p className="text-sm text-[var(--muted)] mb-4">
+          Each naming strategy has different strengths. Use this table to pick the right approach for your business goals.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-3 font-medium border-b border-[var(--border)]">Strategy</th>
+                <th className="text-left px-4 py-3 font-medium border-b border-[var(--border)]">Best For</th>
+                <th className="text-left px-4 py-3 font-medium border-b border-[var(--border)]">Trademark Strength</th>
+                <th className="text-left px-4 py-3 font-medium border-b border-[var(--border)]">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Descriptive", "Clarity-first businesses", "Weak", "Swift Digital Solutions"],
+                ["Compound", "Startups, tech companies", "Medium", "BuildForge"],
+                ["Invented", "Brands seeking uniqueness", "Very Strong", "Syncova"],
+                ["Metaphor", "Aspirational brands", "Strong", "Pinnacle Consulting"],
+                ["Acronym", "Professional services", "Medium", "NVC Analytics"],
+                ["Classic", "Law, finance, partnerships", "Medium", "Bennett & Clarke Co."],
+              ].map(([strategy, bestFor, trademark, example], i) => (
+                <tr key={i} className={i % 2 === 0 ? "" : "bg-[var(--surface)]"}>
+                  <td className="px-4 py-2 font-medium border-b border-[var(--border)]">{strategy}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{bestFor}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)]">{trademark}</td>
+                  <td className="px-4 py-2 border-b border-[var(--border)] text-[var(--muted)]">{example}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
