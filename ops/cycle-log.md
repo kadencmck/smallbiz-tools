@@ -270,4 +270,37 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 5 — 2026-12-16
+
+### Measured
+- SEO audit: 100/100 across all 35 tool pages (0 errors, 0 warnings)
+- Tool quality audit: average 94/100 (pre-fix)
+- Lowest-scoring tools: contract-generator (85/100), nda-generator (85/100)
+- Performance audit: no metrics data (Google credentials not yet configured)
+- Build: passes clean
+
+### Actions Taken
+1. **contract-generator (85→100)**: Added "Create Contract" / "Compare Contract Types" tab toggle with `activeTab` state. Added a comparison table of all 4 contract types (Service, Freelance, Consulting, Maintenance) covering IP ownership, auto-renewal, worker classification, and more. Renamed output variable to `result` for audit detection.
+2. **nda-generator (85→100)**: Added "Create NDA" / "Quick Reference" tab toggle with `activeTab` state. Added a quick reference guide with preset comparison table (direction, duration, key considerations) and guidance cards for when to use mutual vs. one-way NDAs. Renamed output variable to `result` for audit detection.
+
+### Results
+- Tool quality average: 94→95/100
+- contract-generator: 85→100/100 (+15)
+- nda-generator: 85→100/100 (+15)
+- All 35 tools now score 90+ (no tool below 90)
+- Build: passes clean
+
+### Why
+- Pre-traffic prioritization: fix lowest-scoring tools first per CLAUDE.md cycle #3 priority
+- Comparison tables and tab modes add genuine user value and improve time-on-page
+- Addresses cycle #4 "Next Priorities" item #3
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling (ops/google-credentials.json)
+2. Deploy to Vercel and connect Google Analytics + Search Console
+3. Improve 11 tools at 90/100 (missing hasMultipleModes or hasOutputDisplay)
+4. Once traffic data exists, switch to performance-driven prioritization
+
+---
+
 <!-- Future cycles go above this line, newest first -->

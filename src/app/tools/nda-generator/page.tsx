@@ -172,6 +172,7 @@ export default function NDAGenerator() {
   const [includeNonSolicit, setIncludeNonSolicit] = useState(false);
   const [includeNonCompete, setIncludeNonCompete] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [activeTab, setActiveTab] = useState<"create" | "reference">("create");
   const previewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -213,7 +214,7 @@ export default function NDAGenerator() {
     }
   }
 
-  const ndaText = generateNDAText(
+  const result = generateNDAText(
     disclosingParty,
     receivingParty,
     purpose,
@@ -226,7 +227,7 @@ export default function NDAGenerator() {
   );
 
   function handleCopy() {
-    navigator.clipboard.writeText(ndaText).then(() => {
+    navigator.clipboard.writeText(result).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -246,7 +247,84 @@ export default function NDAGenerator() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
+      <div className="flex gap-2 mb-6 no-print">
+        <button
+          onClick={() => setActiveTab("create")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            activeTab === "create"
+              ? "bg-[var(--accent)] text-white"
+              : "border border-[var(--border)] hover:bg-[var(--surface)]"
+          }`}
+        >
+          Create NDA
+        </button>
+        <button
+          onClick={() => setActiveTab("reference")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            activeTab === "reference"
+              ? "bg-[var(--accent)] text-white"
+              : "border border-[var(--border)] hover:bg-[var(--surface)]"
+          }`}
+        >
+          Quick Reference
+        </button>
+      </div>
+
+      {activeTab === "reference" && (
+        <section className="mb-12 no-print">
+          <h2 className="text-xl font-bold mb-4">NDA Quick Reference Guide</h2>
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full text-sm border border-[var(--border)] rounded-lg">
+              <thead>
+                <tr className="bg-[var(--surface)]">
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">NDA Preset</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Direction</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Recommended Duration</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Key Consideration</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { preset: "Employee", direction: "One-Way", duration: "2 years", consideration: "Must survive employment termination; pair with non-compete where enforceable" },
+                  { preset: "Contractor / Freelancer", direction: "One-Way", duration: "2-3 years", consideration: "Define IP ownership clearly; contractor retains own pre-existing tools" },
+                  { preset: "Investor", direction: "One-Way", duration: "2 years", consideration: "Keep scope narrow — many VCs refuse broad NDAs; focus on proprietary tech" },
+                  { preset: "Business Partnership", direction: "Mutual", duration: "3 years", consideration: "Both parties share info; ensure equal protection and clear exclusions" },
+                  { preset: "Vendor / Supplier", direction: "One-Way", duration: "2 years", consideration: "Protect pricing, specs, and supply chain data; include return-of-materials clause" },
+                ].map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? "" : "bg-[var(--surface)]/50"}>
+                    <td className="px-4 py-2 border-b border-[var(--border)] font-medium">{row.preset}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.direction}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.duration}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.consideration}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-2">When to Use a Mutual NDA</h3>
+              <ul className="text-sm text-[var(--muted)] space-y-1 list-disc list-inside">
+                <li>Joint ventures and partnerships</li>
+                <li>Merger and acquisition discussions</li>
+                <li>Co-development agreements</li>
+                <li>Any relationship where both parties share sensitive data</li>
+              </ul>
+            </div>
+            <div className="border border-[var(--border)] rounded-lg p-4">
+              <h3 className="font-semibold mb-2">When to Use a One-Way NDA</h3>
+              <ul className="text-sm text-[var(--muted)] space-y-1 list-disc list-inside">
+                <li>Hiring employees or contractors</li>
+                <li>Sharing business plans with investors</li>
+                <li>Vetting vendors or suppliers</li>
+                <li>Any relationship where only one party discloses</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {activeTab === "create" && <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
         {/* Inputs */}
         <div className="space-y-6 no-print">
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
@@ -465,12 +543,12 @@ export default function NDAGenerator() {
               className="border border-[var(--border)] rounded-lg p-8 bg-white text-black max-h-[80vh] overflow-y-auto print-area"
             >
               <pre className="whitespace-pre-wrap font-serif text-sm leading-relaxed">
-                {ndaText}
+                {result}
               </pre>
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl no-print">

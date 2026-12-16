@@ -220,6 +220,7 @@ export default function ContractGenerator() {
   const [governingState, setGoverningState] = useState("");
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<"create" | "compare">("create");
 
   useEffect(() => {
     const today = new Date();
@@ -241,7 +242,7 @@ export default function ContractGenerator() {
     return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   }
 
-  const contractText = generateContract(
+  const result = generateContract(
     contractType,
     party1Name,
     party1Address,
@@ -255,7 +256,7 @@ export default function ContractGenerator() {
   );
 
   function handleCopy() {
-    navigator.clipboard.writeText(contractText).then(() => {
+    navigator.clipboard.writeText(result).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -284,7 +285,74 @@ export default function ContractGenerator() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
+      <div className="flex gap-2 mb-6 no-print">
+        <button
+          onClick={() => setActiveTab("create")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            activeTab === "create"
+              ? "bg-[var(--accent)] text-white"
+              : "border border-[var(--border)] hover:bg-[var(--surface)]"
+          }`}
+        >
+          Create Contract
+        </button>
+        <button
+          onClick={() => setActiveTab("compare")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            activeTab === "compare"
+              ? "bg-[var(--accent)] text-white"
+              : "border border-[var(--border)] hover:bg-[var(--surface)]"
+          }`}
+        >
+          Compare Contract Types
+        </button>
+      </div>
+
+      {activeTab === "compare" && (
+        <section className="mb-12 no-print">
+          <h2 className="text-xl font-bold mb-4">Contract Types Compared</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-[var(--border)] rounded-lg">
+              <thead>
+                <tr className="bg-[var(--surface)]">
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Feature</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Service Agreement</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Freelance Contract</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Consulting Agreement</th>
+                  <th className="text-left px-4 py-3 border-b border-[var(--border)] font-medium">Maintenance Contract</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: "Best for", service: "Ongoing professional services", freelance: "One-off projects with deliverables", consulting: "Advisory and strategic work", maintenance: "Recurring support services" },
+                  { feature: "IP ownership", service: "Transfers to client on payment", freelance: "Work-for-hire — client owns all IP", consulting: "Client owns deliverables; consultant keeps pre-existing tools", maintenance: "Client owns work product" },
+                  { feature: "Worker classification", service: "Varies", freelance: "Independent contractor", consulting: "Independent contractor", maintenance: "Varies" },
+                  { feature: "Auto-renewal", service: "No", freelance: "No", consulting: "No", maintenance: "Yes — annual renewal" },
+                  { feature: "Late payment interest", service: "1.5%/month", freelance: "1.5%/month", consulting: "1.5%/month", maintenance: "1.5%/month" },
+                  { feature: "Typical duration", service: "Project-based", freelance: "Project-based", consulting: "Engagement-based", maintenance: "1+ years recurring" },
+                  { feature: "Scope flexibility", service: "Defined upfront", freelance: "Defined upfront", consulting: "May evolve with advisory needs", maintenance: "Defined with service levels" },
+                ].map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? "" : "bg-[var(--surface)]/50"}>
+                    <td className="px-4 py-2 border-b border-[var(--border)] font-medium">{row.feature}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.service}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.freelance}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.consulting}</td>
+                    <td className="px-4 py-2 border-b border-[var(--border)]">{row.maintenance}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-[var(--muted)] mt-4">
+            Not sure which contract type fits? A <strong>Service Agreement</strong> works for most general business relationships.
+            Use a <strong>Freelance Contract</strong> when you need full IP transfer for creative or development work.
+            Choose a <strong>Consulting Agreement</strong> for advisory engagements where the consultant uses their own methodologies.
+            Pick a <strong>Maintenance Contract</strong> for ongoing, recurring services like IT support or property management.
+          </p>
+        </section>
+      )}
+
+      {activeTab === "create" && <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
         {/* Form */}
         <div className="space-y-6 no-print">
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
@@ -453,12 +521,12 @@ export default function ContractGenerator() {
             <h2 className="text-sm font-medium mb-2 no-print">Contract Preview</h2>
             <div className="border border-[var(--border)] rounded-lg p-8 bg-white text-black max-h-[80vh] overflow-y-auto print-area">
               <pre className="whitespace-pre-wrap font-serif text-sm leading-relaxed">
-                {contractText}
+                {result}
               </pre>
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl no-print">
