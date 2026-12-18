@@ -98,11 +98,16 @@ const domainFaqs = [
   },
 ];
 
+type TabMode = "checker" | "compare";
+
 export default function DomainNameChecker() {
   const [input, setInput] = useState("");
   const [showResults, setShowResults] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabMode>("checker");
+  const [compareNames, setCompareNames] = useState<string[]>(["", "", ""]);
+  const [showCompare, setShowCompare] = useState(false);
 
   const baseName = useMemo(() => sanitizeName(input), [input]);
   const domainScore = useMemo(() => getDomainScore(baseName), [baseName]);
@@ -126,6 +131,27 @@ export default function DomainNameChecker() {
     });
   }
 
+  function handlePrint() {
+    window.print();
+  }
+
+  function handleCompare() {
+    const filled = compareNames.filter((n) => sanitizeName(n).length > 0);
+    if (filled.length >= 2) setShowCompare(true);
+  }
+
+  const comparedDomains = compareNames
+    .map((n) => sanitizeName(n))
+    .filter((n) => n.length > 0)
+    .map((name) => ({
+      name,
+      score: getDomainScore(name),
+      length: name.length,
+      hasHyphens: name.includes("-"),
+      hasNumbers: /\d/.test(name),
+      alternatives: generateAlternatives(name).length,
+    }));
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Domain Name Checker</h1>
@@ -134,6 +160,119 @@ export default function DomainNameChecker() {
         availability on popular registrars.
       </p>
 
+      {/* Mode Tabs */}
+      <div className="flex gap-2 mb-8 max-w-2xl mx-auto">
+        <button
+          onClick={() => setActiveTab("checker")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "checker" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Domain Checker
+        </button>
+        <button
+          onClick={() => setActiveTab("compare")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "compare" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Compare Names
+        </button>
+      </div>
+
+      {activeTab === "compare" && (
+        <div className="max-w-3xl mx-auto mb-8">
+          <p className="text-sm text-[var(--muted)] mb-4">Enter 2-3 domain names to compare them side by side.</p>
+          <div className="flex flex-col sm:flex-row gap-2 mb-4">
+            {compareNames.map((name, i) => (
+              <input
+                key={i}
+                type="text"
+                value={name}
+                onChange={(e) => {
+                  const updated = [...compareNames];
+                  updated[i] = e.target.value;
+                  setCompareNames(updated);
+                  setShowCompare(false);
+                }}
+                placeholder={`Name ${i + 1}`}
+                className="flex-1 border border-[var(--border)] rounded-lg px-4 py-2 text-sm"
+              />
+            ))}
+            <button
+              onClick={handleCompare}
+              disabled={compareNames.filter((n) => sanitizeName(n).length > 0).length < 2}
+              className="bg-[var(--accent)] text-white px-6 py-2 rounded-lg font-medium hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50 text-sm"
+            >
+              Compare
+            </button>
+          </div>
+
+          {showCompare && comparedDomains.length >= 2 && (
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse border border-[var(--border)] text-sm">
+                <thead>
+                  <tr className="bg-[var(--surface)]">
+                    <th className="border border-[var(--border)] px-4 py-2 text-left">Metric</th>
+                    {comparedDomains.map((d) => (
+                      <th key={d.name} className="border border-[var(--border)] px-4 py-2 text-left font-mono">{d.name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">Score</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className={`border border-[var(--border)] px-4 py-2 font-bold ${d.score.color}`}>
+                        {d.score.score}/100 ({d.score.label})
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">Length</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className="border border-[var(--border)] px-4 py-2">
+                        {d.length} characters {d.length <= 8 ? "(great)" : d.length <= 15 ? "(good)" : "(long)"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">Hyphens</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className="border border-[var(--border)] px-4 py-2">
+                        {d.hasHyphens ? "Yes (not recommended)" : "None (good)"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">Numbers</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className="border border-[var(--border)] px-4 py-2">
+                        {d.hasNumbers ? "Yes (not ideal)" : "None (good)"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">.com Available</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className="border border-[var(--border)] px-4 py-2">
+                        <a href={namecheapUrl(d.name + ".com")} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">Check on Namecheap</a>
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="border border-[var(--border)] px-4 py-2 font-medium">Alternative Ideas</td>
+                    {comparedDomains.map((d) => (
+                      <td key={d.name} className="border border-[var(--border)] px-4 py-2">{d.alternatives} generated</td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+              <p className="text-xs text-[var(--muted)] mt-2">
+                Shorter names with no hyphens or numbers score highest. The best domain is short, memorable, and available as a .com.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === "checker" && <>
       {/* Search Input */}
       <div className="max-w-2xl mx-auto mb-8">
         <div className="flex gap-2">
@@ -167,8 +306,14 @@ export default function DomainNameChecker() {
 
       {showResults && baseName && (
         <>
-          {/* Copy All Button */}
-          <div className="max-w-2xl mx-auto mb-4 flex justify-end">
+          {/* Copy All / Print Buttons */}
+          <div className="max-w-2xl mx-auto mb-4 flex justify-end gap-2">
+            <button
+              onClick={handlePrint}
+              className="text-sm px-3 py-1.5 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
+            >
+              Print Results
+            </button>
             <button
               onClick={handleCopyAll}
               className="text-sm px-3 py-1.5 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors"
@@ -322,6 +467,8 @@ export default function DomainNameChecker() {
           </div>
         </>
       )}
+
+      </>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl no-print">

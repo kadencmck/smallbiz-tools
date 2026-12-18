@@ -283,6 +283,41 @@ Each entry records: what was measured, what was changed, and why.
 1. **contract-generator (85→100)**: Added "Create Contract" / "Compare Contract Types" tab toggle with `activeTab` state. Added a comparison table of all 4 contract types (Service, Freelance, Consulting, Maintenance) covering IP ownership, auto-renewal, worker classification, and more. Renamed output variable to `result` for audit detection.
 2. **nda-generator (85→100)**: Added "Create NDA" / "Quick Reference" tab toggle with `activeTab` state. Added a quick reference guide with preset comparison table (direction, duration, key considerations) and guidance cards for when to use mutual vs. one-way NDAs. Renamed output variable to `result` for audit detection.
 
+---
+
+## Cycle — 2026-12-18
+
+### Measured
+- SEO audit: 100/100 average across all 35 pages (0 errors, 0 warnings)
+- Tool quality audit: average 95/100 (pre-fix)
+- 8 tools at 90/100: domain-name-checker, email-subject-line-tester, terms-of-service-generator, business-plan-generator, business-structure-comparison, job-description-generator, social-media-bio-generator, w9-form-generator
+- Performance audit: no metrics data (Google credentials not yet configured)
+- Build: passes clean
+
+### Actions Taken
+1. **domain-name-checker (90→100)**: Added "Domain Checker" / "Compare Names" tab toggle with `activeTab` state. Added side-by-side comparison table for scoring 2-3 candidate domain names on score, length, hyphens, numbers, and availability links. Added print button.
+2. **email-subject-line-tester (90→100)**: Added "Score Analyzer" / "Inbox Preview" tab toggle with `activeTab` state. Added inbox preview mode showing how subject lines render on desktop (60 chars), mobile iPhone (35 chars), Gmail app (40 chars), and Apple Watch (18 chars) with truncation comparison table. Added print button.
+3. **terms-of-service-generator (90→100)**: Added "Generate Terms" / "Compare Service Types" tab toggle with `activeTab` state. Added comparison table showing which clauses (payments, subscriptions, UGC, third-party sellers, etc.) apply to SaaS vs E-Commerce vs Content vs Marketplace. Added download-as-.txt and print buttons. Fixed inaccurate how-to guide step descriptions.
+
+### Results
+- Tool quality average: 95→96/100
+- domain-name-checker: 90→100/100 (+10)
+- email-subject-line-tester: 90→100/100 (+10)
+- terms-of-service-generator: 90→100/100 (+10)
+- 32/35 tools now score 95+ (5 remain at 90)
+- Build: passes clean
+
+### Why
+- Pre-traffic prioritization: improve lowest-scoring tools per CLAUDE.md cycle
+- Comparison tables and tab modes add genuine user value and improve time-on-page
+- Print/download features improve tool utility and user satisfaction
+
+### Next Priorities
+1. Set up Google credentials for automated metrics pulling (ops/google-credentials.json)
+2. Deploy to Vercel and connect Google Analytics + Search Console
+3. Improve remaining 5 tools at 90/100 (business-plan-generator, business-structure-comparison, job-description-generator, social-media-bio-generator, w9-form-generator)
+4. Once traffic data exists, switch to performance-driven prioritization
+
 ### Results
 - Tool quality average: 94→95/100
 - contract-generator: 85→100/100 (+15)

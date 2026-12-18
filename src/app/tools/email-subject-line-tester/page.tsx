@@ -250,11 +250,15 @@ function ScoreRow({ label, score, tip }: { label: string; score: number; tip: st
   );
 }
 
+type TabMode = "analyzer" | "preview";
+
 export default function EmailSubjectLineTester() {
   const [input, setInput] = useState("");
   const [results, setResults] = useState<SubjectAnalysis[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [copiedResults, setCopiedResults] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabMode>("analyzer");
+  const [previewSubject, setPreviewSubject] = useState("");
 
   function handleAnalyze() {
     const trimmed = input.trim();
@@ -286,6 +290,10 @@ export default function EmailSubjectLineTester() {
     });
   }, [results]);
 
+  function handlePrint() {
+    window.print();
+  }
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -296,6 +304,104 @@ export default function EmailSubjectLineTester() {
         </p>
       </div>
 
+      {/* Mode Tabs */}
+      <div className="flex gap-2 mb-8">
+        <button
+          onClick={() => setActiveTab("analyzer")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "analyzer" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Score Analyzer
+        </button>
+        <button
+          onClick={() => setActiveTab("preview")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "preview" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Inbox Preview
+        </button>
+      </div>
+
+      {activeTab === "preview" && (
+        <div className="mb-8">
+          <div className="border border-[var(--border)] rounded-lg p-4 mb-4">
+            <label className="text-sm font-medium mb-2 block">Enter a subject line to preview</label>
+            <input
+              type="text"
+              value={previewSubject}
+              onChange={(e) => setPreviewSubject(e.target.value)}
+              placeholder="e.g. Your exclusive offer expires tonight!"
+              className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+              maxLength={200}
+            />
+          </div>
+          {previewSubject.trim() && (
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-sm font-medium mb-2">Desktop Email Client (up to 60 characters visible)</h3>
+                <div className="border border-[var(--border)] rounded-lg p-4 bg-white">
+                  <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs font-bold flex-shrink-0">YB</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline">
+                        <span className="font-semibold text-sm">Your Business</span>
+                        <span className="text-xs text-[var(--muted)]">10:30 AM</span>
+                      </div>
+                      <p className="text-sm font-medium truncate">{previewSubject.trim().length > 60 ? previewSubject.trim().slice(0, 60) + "..." : previewSubject.trim()}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[var(--muted)] mt-2">{previewSubject.trim().length}/60 characters visible on desktop</p>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-sm font-medium mb-2">Mobile Email Client (up to 35 characters visible)</h3>
+                <div className="border border-[var(--border)] rounded-lg p-4 bg-white max-w-sm">
+                  <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs font-bold flex-shrink-0">YB</div>
+                    <div className="flex-1 min-w-0">
+                      <span className="font-semibold text-sm block">Your Business</span>
+                      <p className="text-sm font-medium truncate">{previewSubject.trim().length > 35 ? previewSubject.trim().slice(0, 35) + "..." : previewSubject.trim()}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[var(--muted)] mt-2">{Math.min(previewSubject.trim().length, 35)}/35 characters visible on mobile</p>
+                </div>
+              </div>
+              <table className="w-full border-collapse border border-[var(--border)] text-sm">
+                <thead>
+                  <tr className="bg-[var(--surface)]">
+                    <th className="border border-[var(--border)] px-4 py-2 text-left">Platform</th>
+                    <th className="border border-[var(--border)] px-4 py-2 text-left">Characters Shown</th>
+                    <th className="border border-[var(--border)] px-4 py-2 text-left">Truncated?</th>
+                    <th className="border border-[var(--border)] px-4 py-2 text-left">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { platform: "Desktop (Gmail/Outlook)", limit: 60 },
+                    { platform: "Mobile (iPhone Mail)", limit: 35 },
+                    { platform: "Mobile (Gmail App)", limit: 40 },
+                    { platform: "Apple Watch", limit: 18 },
+                  ].map(({ platform, limit }) => {
+                    const truncated = previewSubject.trim().length > limit;
+                    return (
+                      <tr key={platform}>
+                        <td className="border border-[var(--border)] px-4 py-2">{platform}</td>
+                        <td className="border border-[var(--border)] px-4 py-2">{Math.min(previewSubject.trim().length, limit)}/{limit}</td>
+                        <td className={`border border-[var(--border)] px-4 py-2 ${truncated ? "text-orange-600" : "text-green-600"}`}>
+                          {truncated ? "Yes" : "No"}
+                        </td>
+                        <td className={`border border-[var(--border)] px-4 py-2 ${truncated ? "text-orange-600" : "text-green-600"}`}>
+                          {truncated ? "Key info may be cut off" : "Fully visible"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === "analyzer" && <>
       {/* Input */}
       <div className="border border-[var(--border)] rounded-lg p-4 mb-8">
         <label className="text-sm font-medium mb-2 block">
@@ -332,6 +438,12 @@ export default function EmailSubjectLineTester() {
               Results ({results.length} tested)
             </h2>
             <div className="flex gap-3">
+              <button
+                onClick={handlePrint}
+                className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+              >
+                Print
+              </button>
               <button
                 onClick={handleCopyResults}
                 className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
@@ -387,6 +499,8 @@ export default function EmailSubjectLineTester() {
           </div>
         </div>
       )}
+
+      </>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

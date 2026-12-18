@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
 
+type ActiveTab = "generator" | "comparison";
+
 export default function TermsOfServiceGenerator() {
   const [companyName, setCompanyName] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
@@ -13,6 +15,7 @@ export default function TermsOfServiceGenerator() {
   const [copied, setCopied] = useState(false);
   const [effectiveDate, setEffectiveDate] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<ActiveTab>("generator");
 
   useEffect(() => {
     setEffectiveDate(new Date().toLocaleDateString("en-US", {
@@ -154,6 +157,20 @@ export default function TermsOfServiceGenerator() {
     });
   }
 
+  function handlePrint() {
+    window.print();
+  }
+
+  function handleDownload() {
+    const blob = new Blob([buildTerms()], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `terms-of-service-${(companyName || "company").toLowerCase().replace(/\s+/g, "-")}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -164,6 +181,70 @@ export default function TermsOfServiceGenerator() {
         </p>
       </div>
 
+      {/* Mode Tabs */}
+      <div className="flex gap-2 mb-8">
+        <button
+          onClick={() => setActiveTab("generator")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "generator" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Generate Terms
+        </button>
+        <button
+          onClick={() => setActiveTab("comparison")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "comparison" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Compare Service Types
+        </button>
+      </div>
+
+      {activeTab === "comparison" && (
+        <div className="mb-8 overflow-x-auto">
+          <p className="text-sm text-[var(--muted)] mb-4">
+            Different business types require different Terms of Service clauses. Use this comparison to understand which sections apply to your business.
+          </p>
+          <table className="w-full border-collapse border border-[var(--border)] text-sm">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="border border-[var(--border)] px-4 py-2 text-left">Clause</th>
+                <th className="border border-[var(--border)] px-4 py-2 text-center">SaaS</th>
+                <th className="border border-[var(--border)] px-4 py-2 text-center">E-Commerce</th>
+                <th className="border border-[var(--border)] px-4 py-2 text-center">Content / Media</th>
+                <th className="border border-[var(--border)] px-4 py-2 text-center">Marketplace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { clause: "Acceptance of Terms", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "Service Description", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "User Accounts", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "Payments & Billing", saas: true, ecommerce: true, content: false, marketplace: true },
+                { clause: "Subscription Terms", saas: true, ecommerce: false, content: false, marketplace: false },
+                { clause: "Refund/Return Policy", saas: false, ecommerce: true, content: false, marketplace: true },
+                { clause: "Intellectual Property", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "User-Generated Content", saas: false, ecommerce: false, content: true, marketplace: true },
+                { clause: "Third-Party Sellers", saas: false, ecommerce: false, content: false, marketplace: true },
+                { clause: "Limitation of Liability", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "Disclaimer of Warranties", saas: true, ecommerce: true, content: true, marketplace: true },
+                { clause: "Governing Law", saas: true, ecommerce: true, content: true, marketplace: true },
+              ].map((row) => (
+                <tr key={row.clause}>
+                  <td className="border border-[var(--border)] px-4 py-2 font-medium">{row.clause}</td>
+                  {[row.saas, row.ecommerce, row.content, row.marketplace].map((included, i) => (
+                    <td key={i} className={`border border-[var(--border)] px-4 py-2 text-center ${included ? "text-green-600" : "text-gray-300"}`}>
+                      {included ? "Included" : "N/A"}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-xs text-[var(--muted)] mt-3">
+            Switch to the &ldquo;Generate Terms&rdquo; tab to create a customized Terms of Service for your selected business type.
+          </p>
+        </div>
+      )}
+
+      {activeTab === "generator" && <>
       {/* Disclaimer Banner */}
       <div className="border border-amber-300 bg-amber-50 rounded-lg p-4 mb-8 text-sm text-amber-900">
         <strong>Disclaimer:</strong> This tool generates a template Terms of Service
@@ -230,12 +311,26 @@ export default function TermsOfServiceGenerator() {
             </div>
           </fieldset>
 
-          <button
-            onClick={handleCopy}
-            className="w-full bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors"
-          >
-            {copied ? "Copied to Clipboard!" : "Copy to Clipboard"}
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={handleCopy}
+              className="flex-1 bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy"}
+            </button>
+            <button
+              onClick={handleDownload}
+              className="flex-1 border border-[var(--border)] rounded-lg py-3 font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Download .txt
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg py-3 font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
+          </div>
         </div>
 
         {/* Preview Side */}
@@ -247,6 +342,8 @@ export default function TermsOfServiceGenerator() {
           </div>
         </div>
       </div>
+
+      </>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">
@@ -320,9 +417,9 @@ export default function TermsOfServiceGenerator() {
         <ol className="space-y-3">
           {[
             { step: "Enter your business details", desc: "Provide your company name, website URL, and the type of service or product you offer. This personalizes the generated terms." },
-            { step: "Select applicable clauses", desc: "Choose which sections to include: user accounts, payments, refunds, intellectual property, privacy, and dispute resolution." },
-            { step: "Customize key terms", desc: "Set your refund policy window, governing jurisdiction, and any specific restrictions on how your service may be used." },
-            { step: "Generate your Terms of Service", desc: "The tool produces a complete, formatted document. Review each section and adjust language to fit your specific business." },
+            { step: "Select your service type", desc: "Choose between SaaS, E-Commerce, Content/Media, or Marketplace. Each type generates different clauses. Use the Compare Service Types tab to see which clauses apply." },
+            { step: "Set your jurisdiction", desc: "Enter the governing law jurisdiction (e.g., State of Delaware). This determines which legal framework applies to your terms." },
+            { step: "Review the live preview", desc: "The tool generates a complete, formatted document in real time. Review each section and copy, download, or print when ready." },
             { step: "Publish and get consent", desc: "Add the terms to your website with a \"Last Updated\" date. Implement a clickwrap agreement at signup for maximum enforceability." },
           ].map((item, i) => (
             <li key={i} className="flex gap-3">
