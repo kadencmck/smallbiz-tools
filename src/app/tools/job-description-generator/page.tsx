@@ -1,8 +1,77 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
+
+type TabMode = "generator" | "templates";
+
+interface JobTemplate {
+  title: string;
+  department: string;
+  employmentType: string;
+  experienceLevel: string;
+  responsibilities: string;
+  requirements: string;
+  benefits: string[];
+}
+
+const JOB_TEMPLATES: Record<string, JobTemplate> = {
+  "Marketing Manager": {
+    title: "Marketing Manager",
+    department: "Marketing",
+    employmentType: "full-time",
+    experienceLevel: "senior",
+    responsibilities: "Develop and execute marketing strategies across digital and traditional channels\nManage marketing budget and allocate resources effectively\nLead a team of marketing coordinators and content creators\nAnalyze campaign performance and optimize for ROI\nCollaborate with sales team to align marketing efforts with revenue goals\nOversee brand messaging and ensure consistency across all touchpoints",
+    requirements: "Bachelor's degree in Marketing, Business, or related field\n5+ years of marketing experience with at least 2 years in a leadership role\nExperience with marketing automation tools (HubSpot, Marketo, etc.)\nStrong analytical skills and proficiency with Google Analytics\nExcellent written and verbal communication skills\nProven track record of driving measurable results",
+    benefits: ["health", "dental", "401k", "pto", "remote"],
+  },
+  "Software Engineer": {
+    title: "Software Engineer",
+    department: "Engineering",
+    employmentType: "full-time",
+    experienceLevel: "mid",
+    responsibilities: "Design, develop, and maintain scalable web applications\nWrite clean, well-tested, and documented code\nParticipate in code reviews and provide constructive feedback\nCollaborate with product managers and designers to define features\nTroubleshoot and debug production issues\nContribute to architecture decisions and technical documentation",
+    requirements: "Bachelor's degree in Computer Science or equivalent experience\n3+ years of professional software development experience\nProficiency in at least one modern language (TypeScript, Python, Go, Java)\nExperience with cloud platforms (AWS, GCP, or Azure)\nFamiliarity with CI/CD pipelines and version control (Git)\nStrong problem-solving and communication skills",
+    benefits: ["health", "dental", "vision", "401k", "pto", "remote", "flexible"],
+  },
+  "Sales Representative": {
+    title: "Sales Representative",
+    department: "Sales",
+    employmentType: "full-time",
+    experienceLevel: "entry",
+    responsibilities: "Prospect and qualify new sales leads through outbound outreach\nConduct product demonstrations and presentations to potential clients\nManage and maintain a healthy sales pipeline in CRM\nNegotiate contracts and close deals to meet monthly quotas\nBuild and maintain long-term relationships with clients\nCollaborate with marketing team on lead generation campaigns",
+    requirements: "Bachelor's degree or equivalent work experience\n1+ years of sales or customer-facing experience preferred\nExcellent verbal and written communication skills\nSelf-motivated with a results-driven mindset\nComfortable with cold calling and outbound prospecting\nExperience with CRM software (Salesforce, HubSpot) is a plus",
+    benefits: ["health", "dental", "401k", "pto", "commuter"],
+  },
+  "Customer Support Specialist": {
+    title: "Customer Support Specialist",
+    department: "Customer Success",
+    employmentType: "full-time",
+    experienceLevel: "entry",
+    responsibilities: "Respond to customer inquiries via email, chat, and phone\nTroubleshoot product issues and escalate complex problems to engineering\nCreate and maintain help center articles and documentation\nTrack customer feedback and report trends to product team\nMeet or exceed response time and customer satisfaction targets\nOnboard new customers and conduct training sessions",
+    requirements: "1+ years of customer support or service experience\nExcellent written communication with attention to detail\nAbility to explain technical concepts in simple terms\nExperience with support tools (Zendesk, Intercom, Freshdesk)\nPatience, empathy, and a customer-first mindset\nAbility to work in a fast-paced environment and manage multiple conversations",
+    benefits: ["health", "pto", "remote", "flexible", "wellness"],
+  },
+  "Office Manager": {
+    title: "Office Manager",
+    department: "Operations",
+    employmentType: "full-time",
+    experienceLevel: "mid",
+    responsibilities: "Manage day-to-day office operations and administrative functions\nCoordinate meetings, events, and travel arrangements\nMaintain office supplies inventory and vendor relationships\nSupport onboarding of new employees and manage office space\nHandle correspondence and serve as point of contact for facilities\nAssist with budget tracking and expense reporting",
+    requirements: "2+ years of office management or administrative experience\nStrong organizational skills and attention to detail\nProficiency in Microsoft Office or Google Workspace\nExcellent interpersonal and communication skills\nAbility to multitask and prioritize in a dynamic environment\nExperience with budgeting and vendor management preferred",
+    benefits: ["health", "dental", "401k", "pto", "commuter"],
+  },
+  "Graphic Designer": {
+    title: "Graphic Designer",
+    department: "Creative",
+    employmentType: "full-time",
+    experienceLevel: "mid",
+    responsibilities: "Create visual designs for digital and print marketing materials\nDevelop brand assets including logos, icons, and style guides\nDesign social media graphics, email templates, and landing pages\nCollaborate with marketing and product teams on creative briefs\nMaintain consistency across all visual brand touchpoints\nStay current with design trends and present new creative ideas",
+    requirements: "Bachelor's degree in Graphic Design or related field\n3+ years of professional design experience\nExpert proficiency in Adobe Creative Suite (Photoshop, Illustrator, InDesign)\nExperience with Figma or Sketch for UI/UX design\nStrong portfolio demonstrating range and creativity\nAbility to manage multiple projects and meet deadlines",
+    benefits: ["health", "dental", "pto", "remote", "flexible", "tuition"],
+  },
+};
 
 const BENEFIT_OPTIONS = [
   { id: "health", label: "Health Insurance" },
@@ -20,6 +89,7 @@ const BENEFIT_OPTIONS = [
 ];
 
 export default function JobDescriptionGenerator() {
+  const [activeTab, setActiveTab] = useState<TabMode>("generator");
   const [jobTitle, setJobTitle] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [department, setDepartment] = useState("");
@@ -118,6 +188,32 @@ export default function JobDescriptionGenerator() {
     });
   }
 
+  function handlePrint() {
+    window.print();
+  }
+
+  const handleDownload = useCallback(() => {
+    const text = buildDescription();
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(jobTitle || "job-description").replace(/\s+/g, "-").toLowerCase()}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [jobTitle]);
+
+  function loadTemplate(template: JobTemplate) {
+    setJobTitle(template.title);
+    setDepartment(template.department);
+    setEmploymentType(template.employmentType);
+    setExperienceLevel(template.experienceLevel);
+    setResponsibilities(template.responsibilities);
+    setRequirements(template.requirements);
+    setBenefits(template.benefits);
+    setActiveTab("generator");
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -128,7 +224,46 @@ export default function JobDescriptionGenerator() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
+      {/* Tab Switcher */}
+      <div className="flex gap-2 mb-6 no-print">
+        <button
+          onClick={() => setActiveTab("generator")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "generator" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Generator
+        </button>
+        <button
+          onClick={() => setActiveTab("templates")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "templates" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Templates
+        </button>
+      </div>
+
+      {/* Templates Tab */}
+      {activeTab === "templates" && (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          {Object.entries(JOB_TEMPLATES).map(([name, template]) => (
+            <div key={name} className="border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)] transition-colors">
+              <h3 className="font-semibold mb-1">{name}</h3>
+              <p className="text-xs text-[var(--muted)] mb-3">
+                {template.department} &middot; {template.employmentType === "full-time" ? "Full-Time" : template.employmentType} &middot; {template.experienceLevel === "entry" ? "Entry Level" : template.experienceLevel === "mid" ? "Mid Level" : template.experienceLevel === "senior" ? "Senior Level" : "Lead"}
+              </p>
+              <p className="text-sm text-[var(--muted)] mb-4 line-clamp-3">
+                {template.responsibilities.split("\n")[0]}
+              </p>
+              <button
+                onClick={() => loadTemplate(template)}
+                className="w-full bg-[var(--accent)] text-white rounded px-3 py-2 text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
+              >
+                Use Template
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === "generator" && <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
         {/* Form Side */}
         <div className="space-y-6">
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
@@ -259,12 +394,26 @@ export default function JobDescriptionGenerator() {
             </div>
           </fieldset>
 
-          <button
-            onClick={handleCopy}
-            className="w-full bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors"
-          >
-            {copied ? "Copied to Clipboard!" : "Copy to Clipboard"}
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={handleCopy}
+              className="flex-1 bg-[var(--accent)] text-white rounded-lg py-3 font-medium hover:bg-[var(--accent-hover)] transition-colors"
+            >
+              {copied ? "Copied!" : "Copy"}
+            </button>
+            <button
+              onClick={handlePrint}
+              className="flex-1 border border-[var(--border)] rounded-lg py-3 font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Print
+            </button>
+            <button
+              onClick={handleDownload}
+              className="flex-1 border border-[var(--border)] rounded-lg py-3 font-medium hover:bg-[var(--surface)] transition-colors"
+            >
+              Download
+            </button>
+          </div>
         </div>
 
         {/* Preview Side */}
@@ -275,7 +424,7 @@ export default function JobDescriptionGenerator() {
             </pre>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">
@@ -338,6 +487,41 @@ export default function JobDescriptionGenerator() {
               <p className="text-sm text-[var(--muted)]">{tip.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Job Posting Platform Comparison */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Where to Post Your Job Description</h2>
+        <p className="text-sm text-[var(--muted)] mb-4">Compare the top job posting platforms to find the best fit for your hiring needs:</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Platform</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Free Posting?</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Best For</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Reach</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { platform: "Indeed", free: "Yes (basic)", best: "All roles, high volume", reach: "250M+ monthly visitors" },
+                { platform: "LinkedIn", free: "1 free post", best: "Professional & white-collar roles", reach: "1B+ members" },
+                { platform: "Google for Jobs", free: "Yes (via schema)", best: "SEO-driven passive candidates", reach: "Aggregates from many boards" },
+                { platform: "ZipRecruiter", free: "Trial only", best: "SMB hiring, AI matching", reach: "25M+ monthly visitors" },
+                { platform: "Glassdoor", free: "Yes (basic)", best: "Employer branding + hiring", reach: "55M+ monthly visitors" },
+                { platform: "Handshake", free: "Free for employers", best: "Entry-level & internships", reach: "10M+ students & grads" },
+              ].map((row) => (
+                <tr key={row.platform} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">{row.platform}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.free}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.best}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.reach}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

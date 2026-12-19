@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
+
+type TabMode = "form" | "calculator";
 
 const w9Faqs = [
   {
@@ -32,7 +34,31 @@ const w9Faqs = [
 ];
 
 export default function W9FormGenerator() {
+  const [activeTab, setActiveTab] = useState<TabMode>("form");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  // 1099 Threshold Calculator state
+  const [clientCount, setClientCount] = useState(1);
+  const [clients, setClients] = useState([{ name: "", amount: "" }]);
+
+  const updateClient = useCallback((idx: number, field: "name" | "amount", value: string) => {
+    setClients((prev) => {
+      const next = [...prev];
+      next[idx] = { ...next[idx], [field]: value };
+      return next;
+    });
+  }, []);
+
+  function addClient() {
+    setClients((prev) => [...prev, { name: "", amount: "" }]);
+    setClientCount((c) => c + 1);
+  }
+
+  function removeClient(idx: number) {
+    if (clients.length <= 1) return;
+    setClients((prev) => prev.filter((_, i) => i !== idx));
+    setClientCount((c) => c - 1);
+  }
 
   function handleDownload() {
     const a = document.createElement("a");
@@ -43,6 +69,12 @@ export default function W9FormGenerator() {
     document.body.removeChild(a);
   }
 
+  const totalIncome = clients.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
+  const selfEmploymentTaxRate = 0.153;
+  const selfEmploymentTax = totalIncome * 0.9235 * selfEmploymentTaxRate;
+  const clientsOver600 = clients.filter((c) => (parseFloat(c.amount) || 0) >= 600);
+  const quarterlyEstimate = (selfEmploymentTax + totalIncome * 0.12) / 4; // rough estimate with 12% income tax
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">W-9 Form Generator</h1>
@@ -50,6 +82,111 @@ export default function W9FormGenerator() {
         Fill out the official IRS W-9 form directly below. This is the real fillable PDF from IRS.gov — type your information, then download or print.
       </p>
 
+      {/* Tab Switcher */}
+      <div className="flex gap-2 mb-6 no-print">
+        <button
+          onClick={() => setActiveTab("form")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "form" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          W-9 Form
+        </button>
+        <button
+          onClick={() => setActiveTab("calculator")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "calculator" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          1099 Tax Estimator
+        </button>
+      </div>
+
+      {/* 1099 Tax Estimator Tab */}
+      {activeTab === "calculator" && (
+        <div className="mb-8">
+          <p className="text-[var(--muted)] mb-4">
+            Estimate your self-employment tax burden and see which clients will send you a 1099. Enter your expected income from each client below.
+          </p>
+          <div className="border border-[var(--border)] rounded-lg p-5 space-y-4 mb-4">
+            <h3 className="font-semibold">Client Income</h3>
+            {clients.map((client, i) => (
+              <div key={i} className="flex gap-3 items-center">
+                <input
+                  type="text"
+                  placeholder={`Client ${i + 1} name`}
+                  value={client.name}
+                  onChange={(e) => updateClient(i, "name", e.target.value)}
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                />
+                <div className="flex items-center gap-1">
+                  <span className="text-[var(--muted)]">$</span>
+                  <input
+                    type="number"
+                    placeholder="Amount"
+                    value={client.amount}
+                    onChange={(e) => updateClient(i, "amount", e.target.value)}
+                    className="w-32 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                    min={0}
+                  />
+                </div>
+                {clients.length > 1 && (
+                  <button onClick={() => removeClient(i)} className="text-red-500 text-sm hover:underline">Remove</button>
+                )}
+              </div>
+            ))}
+            <button
+              onClick={addClient}
+              className="text-sm text-[var(--accent)] hover:underline font-medium"
+            >
+              + Add another client
+            </button>
+          </div>
+
+          {totalIncome > 0 && (
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="border border-[var(--border)] rounded-lg p-4">
+                <p className="text-sm text-[var(--muted)]">Total Contractor Income</p>
+                <p className="text-2xl font-bold">${totalIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+              </div>
+              <div className="border border-[var(--border)] rounded-lg p-4">
+                <p className="text-sm text-[var(--muted)]">Est. Self-Employment Tax (15.3%)</p>
+                <p className="text-2xl font-bold">${selfEmploymentTax.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+              </div>
+              <div className="border border-[var(--border)] rounded-lg p-4">
+                <p className="text-sm text-[var(--muted)]">Est. Quarterly Payment</p>
+                <p className="text-2xl font-bold">${quarterlyEstimate.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                <p className="text-xs text-[var(--muted)] mt-1">SE tax + est. 12% income tax, divided by 4</p>
+              </div>
+              <div className="border border-[var(--border)] rounded-lg p-4">
+                <p className="text-sm text-[var(--muted)]">Clients Issuing 1099s</p>
+                <p className="text-2xl font-bold">{clientsOver600.length} of {clients.length}</p>
+                <p className="text-xs text-[var(--muted)] mt-1">Clients paying you $600+ must send a 1099-NEC</p>
+              </div>
+            </div>
+          )}
+
+          {clientsOver600.length > 0 && (
+            <div className="mt-4 border border-[var(--border)] rounded-lg overflow-hidden">
+              <div className="px-4 py-2 bg-[var(--surface)] border-b border-[var(--border)]">
+                <h4 className="text-sm font-semibold">Clients That Will Send a 1099-NEC</h4>
+              </div>
+              <div className="divide-y divide-[var(--border)]">
+                {clientsOver600.map((c, i) => (
+                  <div key={i} className="px-4 py-2 flex justify-between text-sm">
+                    <span>{c.name || `Client ${clients.indexOf(c) + 1}`}</span>
+                    <span className="font-medium">${parseFloat(c.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="border border-amber-300 bg-amber-50 rounded-lg p-3 mt-4">
+            <p className="text-xs text-amber-700">
+              These are rough estimates for illustration purposes only. Actual tax liability depends on deductions, filing status, state taxes, and other income. Consult a tax professional for accurate calculations.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {activeTab === "form" && <>
       {/* Action buttons */}
       <div className="flex flex-wrap gap-3 mb-6">
         <button
@@ -100,6 +237,7 @@ export default function W9FormGenerator() {
           tax professional for guidance specific to your situation.
         </p>
       </div>
+      </>}
 
       <AdPlaceholder size="banner" className="no-print" category="finance" />
 
@@ -237,6 +375,7 @@ export default function W9FormGenerator() {
             { title: "Only Send W-9s to Legitimate Requesters", text: "Businesses that pay you $600+ are required to collect a W-9. Be wary of requests from unfamiliar parties -- this is a common phishing vector." },
             { title: "Check Your Tax Classification Carefully", text: "Sole proprietor, LLC, S-Corp, and C-Corp have different tax implications. Selecting the wrong classification can cause withholding errors and IRS notices." },
             { title: "Keep It Updated", text: "Submit a new W-9 whenever your business name, address, entity type, or TIN changes. Outdated W-9s lead to mismatched 1099s and IRS penalties." },
+            { title: "Get an EIN for Free", text: "You can apply for an Employer Identification Number online at IRS.gov in minutes at no cost. Having an EIN is free, protects your SSN, and makes your business look more professional to clients." },
           ].map((tip, i) => (
             <div key={i} className="border border-[var(--border)] rounded-lg p-4">
               <h3 className="font-semibold mb-1">{tip.title}</h3>
@@ -293,9 +432,9 @@ export default function W9FormGenerator() {
 
       <AdPlaceholder size="rectangle" />
       <AffiliateLink
-        href="https://www.irs.gov/forms-pubs/about-form-w-9"
-        label="Official IRS W-9 Information"
-        description="View instructions, recent updates, and related forms for Form W-9 directly on the IRS website."
+        href="https://quickbooks.intuit.com/self-employed/"
+        label="Track your 1099 income with QuickBooks Self-Employed"
+        description="Automatically separate business and personal expenses, estimate quarterly taxes, and maximize deductions. Free trial available."
       />
     </div>
   );

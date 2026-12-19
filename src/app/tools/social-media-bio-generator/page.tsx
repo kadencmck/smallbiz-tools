@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateLink from "@/components/AffiliateLink";
 
+type TabMode = "generator" | "guide";
 type Tone = "professional" | "casual" | "fun" | "bold";
 
 interface BioResult {
@@ -189,7 +190,89 @@ const bioFaqs = [
   },
 ];
 
+const PLATFORM_GUIDE = [
+  {
+    platform: "Instagram",
+    icon: "IG",
+    charLimit: 150,
+    tips: [
+      "Use line breaks for scannability",
+      "Include searchable keywords in your name field",
+      "Add a branded hashtag",
+      "Use emojis as visual bullet points",
+    ],
+    example: "Bright Studio | Digital Marketing\nHelping brands grow online\nFree audit below",
+    audience: "Visual-first consumers, millennials, Gen Z, lifestyle and retail brands",
+  },
+  {
+    platform: "LinkedIn",
+    icon: "in",
+    charLimit: 300,
+    tips: [
+      "Lead with credentials and expertise",
+      "Use industry keywords for search",
+      "Mention measurable results",
+      "Keep the tone professional but personable",
+    ],
+    example: "Bright Studio | Digital marketing agency specializing in SEO and paid media for B2B SaaS companies. We've helped 200+ startups increase organic traffic by an average of 3x. Let's connect.",
+    audience: "Professionals, B2B decision-makers, recruiters, thought leaders",
+  },
+  {
+    platform: "Twitter/X",
+    icon: "X",
+    charLimit: 160,
+    tips: [
+      "Be punchy and personality-driven",
+      "Use 1-2 relevant hashtags max",
+      "Show your brand voice immediately",
+      "Keep it under 120 chars for best impact",
+    ],
+    example: "We make brands impossible to ignore. SEO, ads, strategy. DM us.",
+    audience: "News followers, thought leaders, tech-savvy professionals, real-time engagement",
+  },
+  {
+    platform: "TikTok",
+    icon: "TT",
+    charLimit: 80,
+    tips: [
+      "Be ultra-concise, every character counts",
+      "Use emojis to save space",
+      "Focus on what makes you entertaining or useful",
+      "Link to your Linktree or main offer",
+    ],
+    example: "Marketing tips that actually work",
+    audience: "Gen Z, younger millennials, entertainment-seekers, trend-followers",
+  },
+  {
+    platform: "Facebook",
+    icon: "fb",
+    charLimit: 255,
+    tips: [
+      "Describe your business clearly for local discovery",
+      "Include location if you serve a local area",
+      "Add business hours or contact info",
+      "Use a welcoming, community-oriented tone",
+    ],
+    example: "Welcome to Bright Studio! We help small businesses grow with SEO, social media marketing, and paid advertising. Serving the Austin, TX area since 2019. Book a free consultation today!",
+    audience: "Local communities, older demographics, families, small business networks",
+  },
+  {
+    platform: "YouTube",
+    icon: "YT",
+    charLimit: 200,
+    tips: [
+      "Tell viewers what content to expect",
+      "Include an upload schedule if consistent",
+      "Add a subscribe CTA",
+      "Mention your niche clearly for search",
+    ],
+    example: "Digital marketing tips for small businesses. New videos every Tuesday. Subscribe for SEO, social media, and advertising strategies that actually work.",
+    audience: "Content consumers, learners, how-to seekers, all age groups",
+  },
+];
+
 export default function SocialMediaBioGenerator() {
+  const [activeTab, setActiveTab] = useState<TabMode>("generator");
   const [businessName, setBusinessName] = useState("");
   const [industry, setIndustry] = useState("");
   const [offerings, setOfferings] = useState(["", "", ""]);
@@ -222,6 +305,21 @@ export default function SocialMediaBioGenerator() {
     });
   }, []);
 
+  function handlePrint() {
+    window.print();
+  }
+
+  const handleDownload = useCallback(() => {
+    const text = bios.map((b) => `--- ${b.platform} (${b.charLimit} chars) ---\n${b.bio}\n`).join("\n");
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "social-media-bios.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [bios]);
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -231,7 +329,57 @@ export default function SocialMediaBioGenerator() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8">
+      {/* Tab Switcher */}
+      <div className="flex gap-2 mb-6 no-print">
+        <button
+          onClick={() => setActiveTab("generator")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "generator" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Bio Generator
+        </button>
+        <button
+          onClick={() => setActiveTab("guide")}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "guide" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)] hover:bg-[var(--surface)]"}`}
+        >
+          Platform Guide
+        </button>
+      </div>
+
+      {/* Platform Guide Tab */}
+      {activeTab === "guide" && (
+        <div className="space-y-4 mb-8">
+          <p className="text-[var(--muted)] mb-4">Character limits, audience breakdown, and best practices for every major social platform.</p>
+          {PLATFORM_GUIDE.map((p) => (
+            <div key={p.platform} className="border border-[var(--border)] rounded-lg overflow-hidden">
+              <div className="flex items-center gap-3 px-4 py-3 bg-[var(--surface)] border-b border-[var(--border)]">
+                <span className="text-xs font-bold bg-[var(--accent)] text-white px-2 py-0.5 rounded">{p.icon}</span>
+                <span className="font-semibold">{p.platform}</span>
+                <span className="text-xs text-[var(--muted)] ml-auto">{p.charLimit} character limit</span>
+              </div>
+              <div className="p-4 grid md:grid-cols-2 gap-4">
+                <div>
+                  <h4 className="text-sm font-semibold mb-2">Best Practices</h4>
+                  <ul className="space-y-1">
+                    {p.tips.map((tip, j) => (
+                      <li key={j} className="text-sm text-[var(--muted)] flex gap-2">
+                        <span className="text-[var(--accent)]">&bull;</span>
+                        {tip}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-[var(--muted)] mt-3"><strong>Audience:</strong> {p.audience}</p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold mb-2">Example Bio</h4>
+                  <div className="bg-[var(--surface)] rounded p-3 text-sm whitespace-pre-line">{p.example}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === "generator" && <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8">
         {/* Form */}
         <div className="space-y-5">
           <fieldset className="border border-[var(--border)] rounded-lg p-4">
@@ -383,10 +531,24 @@ export default function SocialMediaBioGenerator() {
                   </div>
                 );
               })}
+              <div className="flex gap-2 no-print">
+                <button
+                  onClick={handlePrint}
+                  className="flex-1 border border-[var(--border)] rounded-lg py-2.5 font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+                >
+                  Print All
+                </button>
+                <button
+                  onClick={handleDownload}
+                  className="flex-1 border border-[var(--border)] rounded-lg py-2.5 font-medium text-sm hover:bg-[var(--surface)] transition-colors"
+                >
+                  Download All
+                </button>
+              </div>
             </div>
           )}
         </div>
-      </div>
+      </div>}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">
@@ -431,6 +593,43 @@ export default function SocialMediaBioGenerator() {
               <p className="text-sm text-[var(--muted)]">{tip.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Platform Comparison Table */}
+      <section className="max-w-4xl mx-auto px-4 py-8 no-print">
+        <h2 className="text-xl font-bold mb-4">Social Media Platform Comparison</h2>
+        <p className="text-sm text-[var(--muted)] mb-4">Quick reference for bio character limits, formatting, and audience demographics:</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Platform</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Bio Limit</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Link in Bio?</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Hashtags?</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)]">Best Content Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { platform: "Instagram", limit: "150 chars", link: "1 link (use Linktree for more)", hashtags: "No (use in name field)", content: "Visual, lifestyle, behind-the-scenes" },
+                { platform: "LinkedIn", limit: "300 chars", link: "Yes (profile section)", hashtags: "Optional (3 max)", content: "Professional, thought leadership" },
+                { platform: "Twitter/X", limit: "160 chars", link: "1 link", hashtags: "1-2 relevant", content: "News, opinions, quick updates" },
+                { platform: "TikTok", limit: "80 chars", link: "1 link (1K+ followers)", hashtags: "No", content: "Short-form video, trends" },
+                { platform: "Facebook", limit: "255 chars", link: "Yes (about section)", hashtags: "No", content: "Community, events, local business" },
+                { platform: "YouTube", limit: "200 chars", link: "Yes (about section)", hashtags: "No", content: "Long-form video, tutorials" },
+              ].map((row) => (
+                <tr key={row.platform} className="border-b border-[var(--border)] last:border-b-0">
+                  <td className="px-4 py-2 font-medium">{row.platform}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.limit}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.link}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.hashtags}</td>
+                  <td className="px-4 py-2 text-[var(--muted)]">{row.content}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
