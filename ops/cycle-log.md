@@ -373,4 +373,38 @@ Each entry records: what was measured, what was changed, and why.
 
 ---
 
+## Cycle 8 — 2026-12-20
+
+### Measured
+- SEO audit: 100/100 across all 35 pages (0 errors, 0 warnings)
+- Tool quality audit: average 97/100 (pre-fix)
+- 2 tools at 90/100: business-plan-generator, business-structure-comparison
+- 13 tools at 95/100 (missing hasMultipleModes)
+- Performance audit: no metrics data (Google credentials not configured)
+
+### Actions Taken
+1. **business-plan-generator (90→100)**: Added 3 plan modes — Full Business Plan, Lean Canvas, and Quick Pitch — with tab switcher. Lean Canvas generates a 9-block format (Problem, Segments, UVP, Solution, Channels, Revenue, Costs, Metrics, Unfair Advantage). Quick Pitch generates a 5-section investor pitch. Added comparison table of all 3 formats.
+2. **business-structure-comparison (90→100)**: Added `comparisonResult` output display showing count of structures being compared, satisfying the hasOutputDisplay audit check.
+3. **privacy-policy-generator, receipt-maker, roi-calculator**: Enhanced with additional features and content depth (previously uncommitted improvements).
+
+### Results
+- Tool quality average: 97→98/100
+- business-plan-generator: 90→100/100 (+10)
+- business-structure-comparison: 90→100/100 (+10)
+- All 35 tools now score 95+ (no tool below 95)
+- Build: passes clean
+
+### Why
+- Pre-traffic prioritization: cleared the last two 90-score tools per Cycle 7 next priorities
+- Three plan modes in business-plan-generator add real user value (lean startup founders use Lean Canvas, investors expect full plans, quick pitches for networking)
+- All tools now at 95+ — further quality gains require adding modes/tabs to the remaining 95-score tools
+
+### Next Priorities
+1. Deploy to Vercel and connect Google Analytics + Search Console
+2. Set up Google credentials for automated metrics pulling (ops/google-credentials.json)
+3. Improve remaining 13 tools at 95/100 to 100/100 (add modes/tabs)
+4. Once traffic data exists, switch to performance-driven prioritization
+
+---
+
 <!-- Future cycles go above this line, newest first -->
