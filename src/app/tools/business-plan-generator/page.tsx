@@ -563,9 +563,64 @@ ${fin.startupCost <= 10000 ? "- Personal savings or bootstrapping is realistic a
 
 // ── Component ────────────────────────────────────────────────────────────
 
+type PlanMode = "full" | "lean-canvas" | "quick-pitch";
+
+const PLAN_MODES: { id: PlanMode; label: string; description: string }[] = [
+  { id: "full", label: "Full Business Plan", description: "Complete 7-9 section plan with financial projections" },
+  { id: "lean-canvas", label: "Lean Canvas", description: "One-page business model canvas for rapid validation" },
+  { id: "quick-pitch", label: "Quick Pitch", description: "Concise investor pitch summary in 60 seconds" },
+];
+
+function generateLeanCanvas(data: FormData): { title: string; content: string }[] {
+  const name = data.businessName || "Your Business";
+  const indData = getIndustryData(data.industry);
+  const target = data.targetCustomer || "your target customers";
+  const diff = data.differentiator || "a unique value proposition";
+  const challenge = data.biggestChallenge || "scaling efficiently";
+  const streams = data.revenueStreams.length > 0 ? data.revenueStreams : ["Service fees"];
+  const competitors = [data.competitor1, data.competitor2, data.competitor3].filter(Boolean);
+
+  return [
+    { title: "Problem", content: `Top 3 problems ${name} solves for ${target}:\n\n1. ${challenge}\n2. ${indData.challenges[0]}\n3. ${indData.challenges[1]}\n\nExisting alternatives: ${competitors.length > 0 ? competitors.join(", ") : "Generic solutions that don't specifically address the needs of " + target}` },
+    { title: "Customer Segments", content: `Primary: ${target}\n\nGeographic focus: ${data.geoFocus}\nBusiness model: ${data.businessModel}\nStage: ${data.stage === "idea" ? "Concept validation" : data.stage === "startup" ? "Early traction" : "Growth scaling"}\n\nEarly adopters: The subset of ${target} who are most frustrated with current solutions and willing to try something new.` },
+    { title: "Unique Value Proposition", content: `${diff}\n\nHigh-level concept: ${name} is the ${data.businessModel}-based solution purpose-built for ${target} in the ${data.industry} space.` },
+    { title: "Solution", content: `Core offering that addresses each problem:\n\n1. ${data.businessModel === "product" ? "A product designed specifically for " + target : data.businessModel === "service" ? "Expert services tailored to " + target : data.businessModel === "subscription" ? "Ongoing access to tools and resources for " + target : data.businessModel === "marketplace" ? "A platform connecting " + target + " with providers" : "A proven franchise system for " + target}\n2. Leveraging industry trends: ${indData.trends[0]}\n3. Built to overcome: ${challenge}` },
+    { title: "Channels", content: `How ${name} reaches ${target}:\n\n${data.geoFocus === "online" ? "- Content marketing & SEO\n- Social media advertising\n- Email marketing\n- Partnerships & integrations" : data.geoFocus === "local" ? "- Local SEO & Google Business Profile\n- Community networking & referrals\n- Direct outreach\n- Local events & partnerships" : "- Digital advertising (geo-targeted)\n- Industry partnerships\n- Content marketing\n- PR & media outreach"}` },
+    { title: "Revenue Streams", content: `${streams.map(s => "- " + s).join("\n")}\n\nTarget: ${fmt(data.monthlyRevenueTarget)}/month by end of Year 1\nMarket size: ${data.marketSize}` },
+    { title: "Cost Structure", content: `Key costs:\n- Cost of goods/delivery: ~${Math.round(indData.cogsPercent * 100)}% of revenue\n- Marketing & acquisition: ~${Math.round(indData.marketingPercent * 100)}% of revenue\n- Payroll: ${fmt(indData.avgPayroll)}/month per employee (${data.employeesPlanned} planned)\n- Rent/workspace: ${fmt(indData.rentMonthly)}/month\n- Software & tools: ~$500/month\n\nStartup budget: ${data.budgetRange}` },
+    { title: "Key Metrics", content: `Metrics to track:\n- Monthly recurring revenue (target: ${fmt(data.monthlyRevenueTarget)})\n- Customer acquisition cost\n- Customer lifetime value\n- Monthly churn rate (target: <5%)\n- Break-even timeline\n- Gross margin (target: ${Math.round((1 - indData.cogsPercent) * 100)}%)` },
+    { title: "Unfair Advantage", content: `What cannot be easily copied or bought:\n\n${diff}\n\nThis advantage is rooted in deep understanding of ${target} and the specific dynamics of the ${data.industry} market. While competitors may replicate features, the combination of ${name}'s focus, expertise, and customer relationships creates a defensible position.` },
+  ];
+}
+
+function generateQuickPitch(data: FormData): { title: string; content: string }[] {
+  const name = data.businessName || "Your Business";
+  const indData = getIndustryData(data.industry);
+  const target = data.targetCustomer || "your target customers";
+  const diff = data.differentiator || "a unique value proposition";
+  const challenge = data.biggestChallenge || "scaling efficiently";
+  const fin = computeFinancials(data);
+  const streams = data.revenueStreams.length > 0 ? data.revenueStreams : ["Service fees"];
+  const competitors = [data.competitor1, data.competitor2, data.competitor3].filter(Boolean);
+
+  const modelLabel: Record<BusinessModel, string> = {
+    product: "product-based", service: "service-based", marketplace: "marketplace",
+    subscription: "subscription-based", franchise: "franchise",
+  };
+
+  return [
+    { title: "The Elevator Pitch", content: `${name} is a ${modelLabel[data.businessModel]} company in the ${data.industry} space that helps ${target} by offering ${diff}.\n\nWe're targeting ${fmt(data.monthlyRevenueTarget)}/month in revenue within 12 months, growing to ${fmt(fin.year3Revenue)} annually by Year 3.\n\nOur startup budget is ${data.budgetRange}${fin.breakEvenMonth ? `, and we project break-even by Month ${fin.breakEvenMonth}` : ""}.` },
+    { title: "The Problem", content: `${target} face a critical challenge: ${challenge}.\n\nThis problem is compounded by industry-wide pressures:\n- ${indData.challenges[0]}\n- ${indData.challenges[1]}${competitors.length > 0 ? `\n\nCurrent solutions from ${competitors.join(", ")} don't adequately address these pain points for our specific segment.` : ""}` },
+    { title: "Our Solution", content: `${name} solves this with ${diff}.\n\nRevenue model: ${streams.join(", ")}\nTarget market size: ${data.marketSize}\nGeographic focus: ${data.geoFocus}` },
+    { title: "Why Now", content: `Market timing is favorable:\n- ${indData.trends[0]}\n- ${indData.trends[1]}\n- ${indData.opportunities[0]}` },
+    { title: "The Ask", content: `${fin.startupCost > 0 ? `We're seeking ${fmt(fin.startupCost)} to fund initial operations, marketing, and ${data.businessModel === "product" ? "inventory" : data.businessModel === "marketplace" || data.businessModel === "subscription" ? "platform development" : "service setup"}.\n\nProjected Year 1 revenue: ${fmt(fin.year1Revenue)}\nProjected Year 3 revenue: ${fmt(fin.year3Revenue)}\nTeam size: ${data.employeesPlanned}` : `We're bootstrapping this business and reinvesting revenue for growth.\n\nProjected Year 1 revenue: ${fmt(fin.year1Revenue)}\nProjected Year 3 revenue: ${fmt(fin.year3Revenue)}`}` },
+  ];
+}
+
 export default function BusinessPlanGenerator() {
   const [formData, setFormData] = useState<FormData>(DEFAULT_FORM);
   const [step, setStep] = useState(1);
+  const [activeTab, setActiveTab] = useState<PlanMode>("full");
   const [generated, setGenerated] = useState(false);
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -576,7 +631,13 @@ export default function BusinessPlanGenerator() {
     setCurrentDate(new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }));
   }, []);
 
-  const plan = generated ? generatePlan(formData, currentDate) : [];
+  const plan = generated
+    ? activeTab === "lean-canvas"
+      ? generateLeanCanvas(formData)
+      : activeTab === "quick-pitch"
+      ? generateQuickPitch(formData)
+      : generatePlan(formData, currentDate)
+    : [];
 
   const handleChange = useCallback(<K extends keyof FormData>(field: K, value: FormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -636,6 +697,24 @@ export default function BusinessPlanGenerator() {
           professional business plan — with actual financial projections, market analysis,
           and strategic recommendations tailored to your inputs.
         </p>
+      </div>
+
+      {/* Plan Mode Tabs */}
+      <div className="flex flex-wrap gap-2 mb-6">
+        {PLAN_MODES.map((mode) => (
+          <button
+            key={mode.id}
+            onClick={() => { setActiveTab(mode.id); if (generated) { setGenerated(false); setTimeout(() => setGenerated(true), 0); } }}
+            className={`flex-1 min-w-[140px] border rounded-lg px-4 py-3 text-left transition-colors ${
+              activeTab === mode.id
+                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]"
+            }`}
+          >
+            <div className="text-sm font-semibold">{mode.label}</div>
+            <div className={`text-xs mt-0.5 ${activeTab === mode.id ? "text-white/80" : "text-[var(--muted)]"}`}>{mode.description}</div>
+          </button>
+        ))}
       </div>
 
       {/* Step indicator */}
@@ -973,7 +1052,7 @@ export default function BusinessPlanGenerator() {
           <div className="border border-[var(--border)] rounded-lg overflow-hidden">
             <div className="bg-[var(--surface)] px-6 py-4 border-b border-[var(--border)]">
               <h2 className="text-xl font-bold">
-                {formData.businessName || "Your Business"} — Business Plan
+                {formData.businessName || "Your Business"} — {activeTab === "lean-canvas" ? "Lean Canvas" : activeTab === "quick-pitch" ? "Quick Pitch" : "Business Plan"}
               </h2>
               <p className="text-sm text-[var(--muted)] mt-1">
                 {formData.industry} | {formData.businessModel.charAt(0).toUpperCase() + formData.businessModel.slice(1)} Model | {formData.geoFocus.charAt(0).toUpperCase() + formData.geoFocus.slice(1)} Focus | Target: {formData.targetCustomer || "TBD"}
@@ -1048,6 +1127,33 @@ export default function BusinessPlanGenerator() {
           summary should be compelling enough to stand alone, because it is often the only
           section investors read in full.
         </p>
+
+        <h3 className="text-lg font-semibold text-[var(--foreground)]">
+          Comparing Plan Formats
+        </h3>
+        <p>
+          This tool offers three distinct output modes, each suited to a different stage and audience.
+          Use the table below to decide which format is right for your situation.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr className="bg-[var(--surface)]">
+                <th className="text-left px-4 py-2 border-b border-[var(--border)] font-semibold">Feature</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)] font-semibold">Full Business Plan</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)] font-semibold">Lean Canvas</th>
+                <th className="text-left px-4 py-2 border-b border-[var(--border)] font-semibold">Quick Pitch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="px-4 py-2 border-b border-[var(--border)]">Sections</td><td className="px-4 py-2 border-b border-[var(--border)]">7-9 detailed sections</td><td className="px-4 py-2 border-b border-[var(--border)]">9 canvas blocks</td><td className="px-4 py-2 border-b border-[var(--border)]">5 concise sections</td></tr>
+              <tr><td className="px-4 py-2 border-b border-[var(--border)]">Financial Detail</td><td className="px-4 py-2 border-b border-[var(--border)]">Monthly projections, 3-year forecast</td><td className="px-4 py-2 border-b border-[var(--border)]">Cost structure overview</td><td className="px-4 py-2 border-b border-[var(--border)]">Key revenue targets</td></tr>
+              <tr><td className="px-4 py-2 border-b border-[var(--border)]">Best For</td><td className="px-4 py-2 border-b border-[var(--border)]">Bank loans, SBA applications</td><td className="px-4 py-2 border-b border-[var(--border)]">Early-stage validation</td><td className="px-4 py-2 border-b border-[var(--border)]">Investor introductions</td></tr>
+              <tr><td className="px-4 py-2 border-b border-[var(--border)]">Time to Read</td><td className="px-4 py-2 border-b border-[var(--border)]">15-20 minutes</td><td className="px-4 py-2 border-b border-[var(--border)]">5 minutes</td><td className="px-4 py-2 border-b border-[var(--border)]">60 seconds</td></tr>
+              <tr><td className="px-4 py-2">Audience</td><td className="px-4 py-2">Lenders, partners, internal teams</td><td className="px-4 py-2">Founders, co-founders, advisors</td><td className="px-4 py-2">Angel investors, pitch events</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3 className="text-lg font-semibold text-[var(--foreground)]">
           How the Financial Projections Work

@@ -30,7 +30,14 @@ const THIRD_PARTY_OPTIONS = [
   { id: "hubspot", label: "HubSpot" },
 ];
 
+const POLICY_TABS = [
+  { id: "standard", label: "Standard Privacy Policy" },
+  { id: "gdpr", label: "GDPR-Compliant" },
+  { id: "ccpa", label: "California / CCPA" },
+];
+
 export default function PrivacyPolicyGenerator() {
+  const [activeTab, setActiveTab] = useState<string>("standard");
   const [companyName, setCompanyName] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -40,6 +47,7 @@ export default function PrivacyPolicyGenerator() {
   const [copied, setCopied] = useState(false);
   const [effectiveDate, setEffectiveDate] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [dpoEmail, setDpoEmail] = useState("");
 
   useEffect(() => {
     setEffectiveDate(new Date().toLocaleDateString("en-US", {
@@ -57,6 +65,7 @@ export default function PrivacyPolicyGenerator() {
     const company = companyName || "[Company Name]";
     const url = websiteUrl || "[Website URL]";
     const email = contactEmail || "[Contact Email]";
+    const dpo = dpoEmail || email;
     const dataLabels = dataCollected.map(
       (id) => DATA_OPTIONS.find((o) => o.id === id)?.label || id
     );
@@ -64,40 +73,93 @@ export default function PrivacyPolicyGenerator() {
       (id) => THIRD_PARTY_OPTIONS.find((o) => o.id === id)?.label || id
     );
 
-    let p = `PRIVACY POLICY\n${"=".repeat(14)}\n\n`;
+    let sectionNum = 0;
+    function nextSection(): number {
+      sectionNum += 1;
+      return sectionNum;
+    }
+
+    let p = "";
+
+    if (activeTab === "gdpr") {
+      p += `PRIVACY POLICY (GDPR-COMPLIANT)\n${"=".repeat(31)}\n\n`;
+    } else if (activeTab === "ccpa") {
+      p += `PRIVACY POLICY (CCPA-COMPLIANT)\n${"=".repeat(31)}\n\n`;
+    } else {
+      p += `PRIVACY POLICY\n${"=".repeat(14)}\n\n`;
+    }
+
     p += `Effective Date: ${effectiveDate || "[Date]"}\n\n`;
     p += `This Privacy Policy describes how ${company} ("we," "us," or "our") collects, uses, and shares information when you visit ${url} (the "Website").\n\n`;
 
-    p += `1. INFORMATION WE COLLECT\n`;
-    p += `------------------------\n`;
-    if (dataLabels.length > 0) {
-      p += `We may collect the following types of information:\n`;
-      dataLabels.forEach((label) => {
-        p += `  - ${label}\n`;
-      });
-    } else {
-      p += `We may collect personal and non-personal information as described in this policy.\n`;
+    // GDPR: Legal Basis for Processing
+    if (activeTab === "gdpr") {
+      const n = nextSection();
+      p += `${n}. LEGAL BASIS FOR PROCESSING\n`;
+      p += `${"−".repeat(29)}\n`;
+      p += `Under the General Data Protection Regulation (GDPR), we process your personal data only when we have a lawful basis to do so. The legal bases we rely on include:\n`;
+      p += `  - Consent: You have given clear consent for us to process your personal data for a specific purpose.\n`;
+      p += `  - Contract: Processing is necessary for a contract we have with you, or because you have asked us to take specific steps before entering into a contract.\n`;
+      p += `  - Legal obligation: Processing is necessary for us to comply with the law.\n`;
+      p += `  - Legitimate interests: Processing is necessary for our legitimate interests or the legitimate interests of a third party, unless there is a good reason to protect your personal data which overrides those interests.\n\n`;
     }
-    p += `\n`;
 
-    p += `2. HOW WE USE YOUR INFORMATION\n`;
-    p += `------------------------------\n`;
-    p += `We use the information we collect to:\n`;
-    p += `  - Provide, maintain, and improve our services\n`;
-    p += `  - Communicate with you about our services\n`;
-    p += `  - Process transactions and send related information\n`;
-    p += `  - Send promotional communications (with your consent)\n`;
-    p += `  - Monitor and analyze usage trends\n`;
-    p += `  - Detect, investigate, and prevent fraudulent or unauthorized activity\n\n`;
+    // Section: Information We Collect
+    {
+      const n = nextSection();
+      p += `${n}. INFORMATION WE COLLECT\n`;
+      p += `------------------------\n`;
+      if (dataLabels.length > 0) {
+        p += `We may collect the following types of information:\n`;
+        dataLabels.forEach((label) => {
+          p += `  - ${label}\n`;
+        });
+      } else {
+        p += `We may collect personal and non-personal information as described in this policy.\n`;
+      }
+      p += `\n`;
+    }
 
+    // CCPA: Categories of Personal Information
+    if (activeTab === "ccpa") {
+      const n = nextSection();
+      p += `${n}. CATEGORIES OF PERSONAL INFORMATION COLLECTED\n`;
+      p += `${"−".repeat(48)}\n`;
+      p += `Under the California Consumer Privacy Act (CCPA), we are required to disclose the categories of personal information we collect. In the preceding 12 months, we have collected the following categories:\n`;
+      p += `  - Identifiers (e.g., name, email address, IP address)\n`;
+      p += `  - Commercial information (e.g., transaction history, purchase records)\n`;
+      p += `  - Internet or electronic network activity (e.g., browsing history, search history, interaction with our Website)\n`;
+      p += `  - Geolocation data\n`;
+      p += `  - Professional or employment-related information (if applicable)\n`;
+      p += `  - Inferences drawn from the above to create a profile about you\n\n`;
+    }
+
+    // Section: How We Use Your Information
+    {
+      const n = nextSection();
+      p += `${n}. HOW WE USE YOUR INFORMATION\n`;
+      p += `------------------------------\n`;
+      p += `We use the information we collect to:\n`;
+      p += `  - Provide, maintain, and improve our services\n`;
+      p += `  - Communicate with you about our services\n`;
+      p += `  - Process transactions and send related information\n`;
+      p += `  - Send promotional communications (with your consent)\n`;
+      p += `  - Monitor and analyze usage trends\n`;
+      p += `  - Detect, investigate, and prevent fraudulent or unauthorized activity\n\n`;
+    }
+
+    // Section: Cookies
     if (dataCollected.includes("cookies")) {
-      p += `3. COOKIES AND TRACKING TECHNOLOGIES\n`;
+      const n = nextSection();
+      p += `${n}. COOKIES AND TRACKING TECHNOLOGIES\n`;
       p += `------------------------------------\n`;
       p += `We use cookies and similar tracking technologies to track activity on our Website and hold certain information. Cookies are files with a small amount of data that are sent to your browser from a website and stored on your device. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Website.\n\n`;
     }
 
+    // Section: Third-Party Services
     if (tpLabels.length > 0) {
-      p += `${dataCollected.includes("cookies") ? "4" : "3"}. THIRD-PARTY SERVICES\n`;
+      const n = nextSection();
+      p += `${n}. THIRD-PARTY SERVICES\n`;
       p += `----------------------\n`;
       p += `We may use the following third-party services that may collect information about you:\n`;
       tpLabels.forEach((label) => {
@@ -106,45 +168,133 @@ export default function PrivacyPolicyGenerator() {
       p += `\nThese third-party services have their own privacy policies. We encourage you to review their policies to understand how they handle your information.\n\n`;
     }
 
-    const nextNum = (dataCollected.includes("cookies") ? 4 : 3) + (tpLabels.length > 0 ? 1 : 0);
-
-    p += `${nextNum}. DATA SHARING AND DISCLOSURE\n`;
-    p += `-------------------------------\n`;
-    p += `We do not sell your personal information. We may share your information in the following circumstances:\n`;
-    p += `  - With service providers who assist in operating our Website\n`;
-    p += `  - To comply with legal obligations\n`;
-    p += `  - To protect and defend our rights and property\n`;
-    p += `  - With your consent or at your direction\n\n`;
-
-    p += `${nextNum + 1}. DATA SECURITY\n`;
-    p += `---------------\n`;
-    p += `We implement reasonable security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.\n\n`;
-
-    p += `${nextNum + 2}. YOUR RIGHTS\n`;
-    p += `-------------\n`;
-    if (jurisdiction.toLowerCase().includes("europe") || jurisdiction.toLowerCase().includes("eu") || jurisdiction.toLowerCase().includes("uk") || jurisdiction.toLowerCase().includes("united kingdom")) {
-      p += `Under the General Data Protection Regulation (GDPR), you have the right to access, rectify, port, and erase your data, as well as the right to restrict and object to certain processing of your data. To exercise these rights, please contact us at ${email}.\n\n`;
-    } else if (jurisdiction.toLowerCase().includes("california")) {
-      p += `If you are a California resident, you have specific rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information we collect, the right to request deletion, and the right to opt out of the sale of your personal information. To exercise these rights, please contact us at ${email}.\n\n`;
-    } else {
-      p += `Depending on your location, you may have certain rights regarding your personal information, including the right to access, correct, or delete your data. To exercise any of these rights, please contact us at ${email}.\n\n`;
+    // Section: Data Sharing
+    {
+      const n = nextSection();
+      p += `${n}. DATA SHARING AND DISCLOSURE\n`;
+      p += `-------------------------------\n`;
+      p += `We do not sell your personal information. We may share your information in the following circumstances:\n`;
+      p += `  - With service providers who assist in operating our Website\n`;
+      p += `  - To comply with legal obligations\n`;
+      p += `  - To protect and defend our rights and property\n`;
+      p += `  - With your consent or at your direction\n\n`;
     }
 
-    p += `${nextNum + 3}. CHILDREN'S PRIVACY\n`;
-    p += `--------------------\n`;
-    p += `Our Website is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If we become aware that we have collected personal information from a child under 13, we will take steps to delete that information.\n\n`;
+    // GDPR: International Data Transfers
+    if (activeTab === "gdpr") {
+      const n = nextSection();
+      p += `${n}. INTERNATIONAL DATA TRANSFERS\n`;
+      p += `${"−".repeat(31)}\n`;
+      p += `Your personal data may be transferred to and processed in countries outside the European Economic Area (EEA). When we transfer your data outside the EEA, we ensure adequate safeguards are in place, including:\n`;
+      p += `  - Standard Contractual Clauses (SCCs) approved by the European Commission\n`;
+      p += `  - Transfers to countries with an adequacy decision from the European Commission\n`;
+      p += `  - Binding Corporate Rules where applicable\n`;
+      p += `  - Your explicit consent for specific transfers\n\n`;
+      p += `You may request a copy of the safeguards in place by contacting us at ${dpo}.\n\n`;
+    }
 
-    p += `${nextNum + 4}. CHANGES TO THIS POLICY\n`;
-    p += `------------------------\n`;
-    p += `We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the effective date. We encourage you to review this Privacy Policy periodically.\n\n`;
+    // Section: Data Security
+    {
+      const n = nextSection();
+      p += `${n}. DATA SECURITY\n`;
+      p += `---------------\n`;
+      p += `We implement reasonable security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.\n\n`;
+    }
 
-    p += `${nextNum + 5}. CONTACT US\n`;
-    p += `------------\n`;
-    p += `If you have any questions about this Privacy Policy, please contact us at:\n\n`;
-    p += `${company}\n`;
-    p += `Email: ${email}\n`;
-    p += `Website: ${url}\n`;
-    p += `Jurisdiction: ${jurisdiction}\n`;
+    // GDPR: Data Retention
+    if (activeTab === "gdpr") {
+      const n = nextSection();
+      p += `${n}. DATA RETENTION\n`;
+      p += `${"−".repeat(16)}\n`;
+      p += `We retain your personal data only for as long as necessary to fulfill the purposes for which it was collected, including to satisfy any legal, accounting, or reporting requirements. To determine the appropriate retention period, we consider the amount, nature, and sensitivity of the data, the potential risk of harm from unauthorized use or disclosure, the purposes for which we process it, and applicable legal requirements.\n\n`;
+    }
+
+    // Section: Your Rights (varies by mode)
+    {
+      const n = nextSection();
+      if (activeTab === "gdpr") {
+        p += `${n}. DATA SUBJECT RIGHTS (GDPR)\n`;
+        p += `${"−".repeat(29)}\n`;
+        p += `Under the GDPR, you have the following rights regarding your personal data:\n`;
+        p += `  - Right of access: You can request a copy of the personal data we hold about you.\n`;
+        p += `  - Right to rectification: You can request that we correct inaccurate or incomplete personal data.\n`;
+        p += `  - Right to erasure ("right to be forgotten"): You can request that we delete your personal data under certain circumstances.\n`;
+        p += `  - Right to restrict processing: You can request that we limit how we use your data.\n`;
+        p += `  - Right to data portability: You can request to receive your personal data in a structured, commonly used, machine-readable format.\n`;
+        p += `  - Right to object: You can object to our processing of your personal data based on legitimate interests or for direct marketing purposes.\n`;
+        p += `  - Right to withdraw consent: Where processing is based on consent, you can withdraw it at any time without affecting the lawfulness of processing before withdrawal.\n`;
+        p += `  - Right to lodge a complaint: You have the right to lodge a complaint with a supervisory authority in your EU member state.\n\n`;
+        p += `To exercise any of these rights, please contact our Data Protection Officer at ${dpo}. We will respond to your request within 30 days.\n\n`;
+      } else if (activeTab === "ccpa") {
+        p += `${n}. YOUR RIGHTS UNDER THE CCPA\n`;
+        p += `${"−".repeat(29)}\n`;
+        p += `If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA):\n\n`;
+        p += `  - Right to Know: You have the right to request that we disclose the categories and specific pieces of personal information we have collected about you, the categories of sources from which your personal information was collected, the business or commercial purpose for collecting your personal information, and the categories of third parties with whom we share your personal information.\n\n`;
+        p += `  - Right to Delete: You have the right to request that we delete any personal information we have collected from you, subject to certain exceptions (such as completing a transaction, detecting security incidents, or complying with legal obligations).\n\n`;
+        p += `  - Right to Opt-Out of Sale: You have the right to opt out of the "sale" of your personal information. We do not sell personal information in the traditional sense, but under the CCPA's broad definition, certain data sharing practices may qualify as a "sale."\n\n`;
+        p += `  - Right to Non-Discrimination: We will not discriminate against you for exercising any of your CCPA rights. We will not deny you goods or services, charge you different prices, or provide a different quality of service because you exercised your rights.\n\n`;
+        p += `To exercise any of these rights, please contact us at ${email}. We will verify your identity before processing your request and respond within 45 days.\n\n`;
+
+        const dn = nextSection();
+        p += `${dn}. DO NOT SELL MY PERSONAL INFORMATION\n`;
+        p += `${"−".repeat(39)}\n`;
+        p += `We do not sell your personal information as defined under the CCPA. If our practices change in the future, we will update this policy and provide a "Do Not Sell My Personal Information" link on our Website where you can submit an opt-out request.\n\n`;
+
+        const fn = nextSection();
+        p += `${fn}. CALIFORNIA "SHINE THE LIGHT" LAW\n`;
+        p += `${"−".repeat(35)}\n`;
+        p += `Under California Civil Code Section 1798.83, California residents may request information about our disclosure of personal information to third parties for their direct marketing purposes. To make such a request, please contact us at ${email}.\n\n`;
+      } else {
+        p += `${n}. YOUR RIGHTS\n`;
+        p += `-------------\n`;
+        p += `Depending on your location, you may have certain rights regarding your personal information, including the right to access, correct, or delete your data. To exercise any of these rights, please contact us at ${email}.\n\n`;
+      }
+    }
+
+    // GDPR: Data Protection Officer
+    if (activeTab === "gdpr") {
+      const n = nextSection();
+      p += `${n}. DATA PROTECTION OFFICER\n`;
+      p += `${"−".repeat(25)}\n`;
+      p += `We have appointed a Data Protection Officer (DPO) who is responsible for overseeing questions in relation to this Privacy Policy. If you have any questions about this Privacy Policy or our data practices, or if you would like to exercise your data subject rights, please contact our DPO at:\n\n`;
+      p += `Email: ${dpo}\n`;
+      p += `${company}\n\n`;
+    }
+
+    // Section: Children's Privacy
+    {
+      const n = nextSection();
+      p += `${n}. CHILDREN'S PRIVACY\n`;
+      p += `--------------------\n`;
+      p += `Our Website is not intended for children under the age of ${activeTab === "gdpr" ? "16" : "13"}. We do not knowingly collect personal information from children under ${activeTab === "gdpr" ? "16" : "13"}. If we become aware that we have collected personal information from a child under ${activeTab === "gdpr" ? "16" : "13"}, we will take steps to delete that information.\n\n`;
+    }
+
+    // Section: Changes
+    {
+      const n = nextSection();
+      p += `${n}. CHANGES TO THIS POLICY\n`;
+      p += `------------------------\n`;
+      p += `We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the effective date.`;
+      if (activeTab === "gdpr") {
+        p += ` Where required by law, we will obtain your consent for any material changes to how we process your personal data.`;
+      }
+      p += ` We encourage you to review this Privacy Policy periodically.\n\n`;
+    }
+
+    // Section: Contact Us
+    {
+      const n = nextSection();
+      p += `${n}. CONTACT US\n`;
+      p += `------------\n`;
+      p += `If you have any questions about this Privacy Policy, please contact us at:\n\n`;
+      p += `${company}\n`;
+      p += `Email: ${email}\n`;
+      if (activeTab === "gdpr" && dpoEmail) {
+        p += `DPO Email: ${dpo}\n`;
+      }
+      p += `Website: ${url}\n`;
+      p += `Jurisdiction: ${jurisdiction}\n`;
+    }
 
     return p;
   }
@@ -165,6 +315,34 @@ export default function PrivacyPolicyGenerator() {
           below and copy the result.
         </p>
       </div>
+
+      {/* Tab Switcher */}
+      <div className="flex border-b border-[var(--border)] mb-8">
+        {POLICY_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === tab.id
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border)]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "gdpr" && (
+        <div className="mb-6 p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--foreground)]">
+          <strong>GDPR Mode:</strong> Your policy will include sections on legal basis for processing, data subject rights, Data Protection Officer contact, international data transfers, and data retention as required by the EU General Data Protection Regulation.
+        </div>
+      )}
+      {activeTab === "ccpa" && (
+        <div className="mb-6 p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--foreground)]">
+          <strong>CCPA Mode:</strong> Your policy will include California-specific sections on the right to know, right to delete, right to opt-out of sale, do-not-sell provisions, and the Shine the Light law as required by the California Consumer Privacy Act.
+        </div>
+      )}
 
       <div className="grid lg:grid-cols-[1fr,1fr] gap-8">
         {/* Form Side */}
@@ -203,6 +381,18 @@ export default function PrivacyPolicyGenerator() {
                   className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
                 />
               </div>
+              {activeTab === "gdpr" && (
+                <div>
+                  <label className="text-xs text-[var(--muted)]">Data Protection Officer (DPO) Email</label>
+                  <input
+                    type="email"
+                    placeholder="dpo@example.com (defaults to contact email)"
+                    value={dpoEmail}
+                    onChange={(e) => setDpoEmail(e.target.value)}
+                    className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  />
+                </div>
+              )}
             </div>
           </fieldset>
 

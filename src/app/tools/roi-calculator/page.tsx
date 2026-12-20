@@ -41,11 +41,30 @@ function calcAnnualizedROI(initial: number, final: number, years: number) {
 }
 
 export default function ROICalculator() {
+  const [activeTab, setActiveTab] = useState<string>("basic");
   const [investments, setInvestments] = useState<Investment[]>([
     { id: "inv-default", name: "Investment 1", initialInvestment: 0, finalValue: 0, timePeriodYears: 1 },
   ]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [copiedResults, setCopiedResults] = useState(false);
+
+  // Marketing ROI state
+  const [mktAdSpend, setMktAdSpend] = useState<number>(0);
+  const [mktCreativeCost, setMktCreativeCost] = useState<number>(0);
+  const [mktStaffCost, setMktStaffCost] = useState<number>(0);
+  const [mktRevenue, setMktRevenue] = useState<number>(0);
+  const [mktConversions, setMktConversions] = useState<number>(0);
+  const [copiedMarketing, setCopiedMarketing] = useState(false);
+
+  // Real Estate ROI state
+  const [rePurchasePrice, setRePurchasePrice] = useState<number>(0);
+  const [reClosingCosts, setReClosingCosts] = useState<number>(0);
+  const [reRenovationCost, setReRenovationCost] = useState<number>(0);
+  const [reMonthlyRent, setReMonthlyRent] = useState<number>(0);
+  const [reMonthlyExpenses, setReMonthlyExpenses] = useState<number>(0);
+  const [reAnnualAppreciation, setReAnnualAppreciation] = useState<number>(3);
+  const [reHoldingYears, setReHoldingYears] = useState<number>(5);
+  const [copiedRealEstate, setCopiedRealEstate] = useState(false);
 
   const handleCopyResults = useCallback(() => {
     const lines = investments.map((inv) => {
@@ -59,6 +78,41 @@ export default function ROICalculator() {
       setTimeout(() => setCopiedResults(false), 2000);
     });
   }, [investments]);
+
+  const handleCopyMarketing = useCallback(() => {
+    const totalCost = mktAdSpend + mktCreativeCost + mktStaffCost;
+    const netProfit = mktRevenue - totalCost;
+    const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+    const cpa = mktConversions > 0 ? totalCost / mktConversions : 0;
+    const roas = mktAdSpend > 0 ? mktRevenue / mktAdSpend : 0;
+    const text = `Marketing ROI Report\n  Ad Spend: ${formatCurrency(mktAdSpend)} | Creative: ${formatCurrency(mktCreativeCost)} | Staff: ${formatCurrency(mktStaffCost)}\n  Total Cost: ${formatCurrency(totalCost)} | Revenue: ${formatCurrency(mktRevenue)}\n  ROI: ${formatPercent(roi)} | Net Profit: ${formatCurrency(netProfit)}\n  CPA: ${formatCurrency(cpa)} | ROAS: ${roas.toFixed(2)}x | Conversions: ${mktConversions}`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedMarketing(true);
+      setTimeout(() => setCopiedMarketing(false), 2000);
+    });
+  }, [mktAdSpend, mktCreativeCost, mktStaffCost, mktRevenue, mktConversions]);
+
+  const handleCopyRealEstate = useCallback(() => {
+    const totalInvestment = rePurchasePrice + reClosingCosts + reRenovationCost;
+    const annualRent = reMonthlyRent * 12;
+    const annualExpenses = reMonthlyExpenses * 12;
+    const annualCashFlow = annualRent - annualExpenses;
+    const totalCashFlow = annualCashFlow * reHoldingYears;
+    const futureValue = rePurchasePrice * Math.pow(1 + reAnnualAppreciation / 100, reHoldingYears);
+    const appreciationGain = futureValue - rePurchasePrice;
+    const totalReturn = totalCashFlow + appreciationGain;
+    const totalROI = totalInvestment > 0 ? (totalReturn / totalInvestment) * 100 : 0;
+    const annROI = totalInvestment > 0 && reHoldingYears > 0
+      ? (Math.pow((totalInvestment + totalReturn) / totalInvestment, 1 / reHoldingYears) - 1) * 100
+      : 0;
+    const capRate = rePurchasePrice > 0 ? (annualCashFlow / rePurchasePrice) * 100 : 0;
+    const cashOnCash = totalInvestment > 0 ? (annualCashFlow / totalInvestment) * 100 : 0;
+    const text = `Real Estate ROI Report\n  Purchase: ${formatCurrency(rePurchasePrice)} | Closing: ${formatCurrency(reClosingCosts)} | Renovation: ${formatCurrency(reRenovationCost)}\n  Total Investment: ${formatCurrency(totalInvestment)}\n  Monthly Rent: ${formatCurrency(reMonthlyRent)} | Monthly Expenses: ${formatCurrency(reMonthlyExpenses)}\n  Annual Cash Flow: ${formatCurrency(annualCashFlow)} | Holding: ${reHoldingYears} years\n  Appreciation Gain: ${formatCurrency(appreciationGain)} | Total Cash Flow: ${formatCurrency(totalCashFlow)}\n  Total Return: ${formatCurrency(totalReturn)} | Total ROI: ${formatPercent(totalROI)}\n  Annualized ROI: ${formatPercent(annROI)} | Cap Rate: ${formatPercent(capRate)} | Cash-on-Cash: ${formatPercent(cashOnCash)}`;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedRealEstate(true);
+      setTimeout(() => setCopiedRealEstate(false), 2000);
+    });
+  }, [rePurchasePrice, reClosingCosts, reRenovationCost, reMonthlyRent, reMonthlyExpenses, reAnnualAppreciation, reHoldingYears]);
 
   function addInvestment() {
     setInvestments((prev) => [
@@ -84,6 +138,36 @@ export default function ROICalculator() {
     );
   }
 
+  // Marketing ROI calculations
+  const mktTotalCost = mktAdSpend + mktCreativeCost + mktStaffCost;
+  const mktNetProfit = mktRevenue - mktTotalCost;
+  const mktROI = mktTotalCost > 0 ? (mktNetProfit / mktTotalCost) * 100 : 0;
+  const mktCPA = mktConversions > 0 ? mktTotalCost / mktConversions : 0;
+  const mktROAS = mktAdSpend > 0 ? mktRevenue / mktAdSpend : 0;
+  const mktRevenuePerConversion = mktConversions > 0 ? mktRevenue / mktConversions : 0;
+
+  // Real Estate ROI calculations
+  const reTotalInvestment = rePurchasePrice + reClosingCosts + reRenovationCost;
+  const reAnnualRent = reMonthlyRent * 12;
+  const reAnnualExpenses = reMonthlyExpenses * 12;
+  const reAnnualCashFlow = reAnnualRent - reAnnualExpenses;
+  const reTotalCashFlow = reAnnualCashFlow * reHoldingYears;
+  const reFutureValue = rePurchasePrice * Math.pow(1 + reAnnualAppreciation / 100, reHoldingYears);
+  const reAppreciationGain = reFutureValue - rePurchasePrice;
+  const reTotalReturn = reTotalCashFlow + reAppreciationGain;
+  const reTotalROI = reTotalInvestment > 0 ? (reTotalReturn / reTotalInvestment) * 100 : 0;
+  const reAnnualizedROI = reTotalInvestment > 0 && reHoldingYears > 0
+    ? (Math.pow((reTotalInvestment + reTotalReturn) / reTotalInvestment, 1 / reHoldingYears) - 1) * 100
+    : 0;
+  const reCapRate = rePurchasePrice > 0 ? (reAnnualCashFlow / rePurchasePrice) * 100 : 0;
+  const reCashOnCash = reTotalInvestment > 0 ? (reAnnualCashFlow / reTotalInvestment) * 100 : 0;
+
+  const tabs = [
+    { id: "basic", label: "Basic ROI" },
+    { id: "marketing", label: "Marketing ROI" },
+    { id: "realestate", label: "Real Estate ROI" },
+  ];
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -93,6 +177,25 @@ export default function ROICalculator() {
         </p>
       </div>
 
+      {/* Tab Switcher */}
+      <div className="flex border-b border-[var(--border)] mb-6">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-4 py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${
+              activeTab === tab.id
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border)]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Basic ROI Tab */}
+      {activeTab === "basic" && (
       <div className="space-y-6">
         {/* Investment inputs */}
         <div className={`grid gap-6 ${investments.length > 1 ? "lg:grid-cols-2" : "lg:grid-cols-[1fr,1fr]"}`}>
@@ -254,6 +357,331 @@ export default function ROICalculator() {
           </div>
         )}
       </div>
+      )}
+
+      {/* Marketing ROI Tab */}
+      {activeTab === "marketing" && (
+      <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Inputs */}
+          <div className="border border-[var(--border)] rounded-lg p-6 space-y-4">
+            <h3 className="text-lg font-semibold">Campaign Costs</h3>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Ad Spend</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={mktAdSpend || ""}
+                  onChange={(e) => setMktAdSpend(Number(e.target.value))}
+                  placeholder="5000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={0.01}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Creative / Production Cost</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={mktCreativeCost || ""}
+                  onChange={(e) => setMktCreativeCost(Number(e.target.value))}
+                  placeholder="1000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={0.01}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Staff / Agency Cost</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={mktStaffCost || ""}
+                  onChange={(e) => setMktStaffCost(Number(e.target.value))}
+                  placeholder="2000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={0.01}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Revenue Generated</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={mktRevenue || ""}
+                  onChange={(e) => setMktRevenue(Number(e.target.value))}
+                  placeholder="20000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={0.01}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Number of Conversions (sales, leads, etc.)</label>
+              <input
+                type="number"
+                value={mktConversions || ""}
+                onChange={(e) => setMktConversions(Number(e.target.value))}
+                placeholder="50"
+                className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+                min={0}
+                step={1}
+              />
+            </div>
+          </div>
+
+          {/* Results */}
+          <div className="border border-[var(--border)] rounded-lg p-6 space-y-4">
+            <h3 className="text-lg font-semibold">Campaign Results</h3>
+            <div className="bg-[var(--surface)] rounded-lg p-4 space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-[var(--muted)]">Marketing ROI</span>
+                <span className={`text-2xl font-bold ${mktROI >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatPercent(mktROI)}
+                </span>
+              </div>
+              <div className="w-full bg-gray-100 rounded-full h-2">
+                <div
+                  className={`h-2 rounded-full transition-all ${mktROI >= 0 ? "bg-green-500" : "bg-red-400"}`}
+                  style={{ width: `${Math.max(0, Math.min(100, Math.abs(mktROI) / 5))}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Total Campaign Cost</span>
+                <span className="font-semibold">{formatCurrency(mktTotalCost)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Net Profit</span>
+                <span className={`font-semibold ${mktNetProfit >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatCurrency(mktNetProfit)}
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Cost Per Acquisition (CPA)</span>
+                <span className="font-semibold">{formatCurrency(mktCPA)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Return on Ad Spend (ROAS)</span>
+                <span className="font-semibold">{mktROAS.toFixed(2)}x</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Revenue Per Conversion</span>
+                <span className="font-semibold">{formatCurrency(mktRevenuePerConversion)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex gap-3">
+          <button
+            onClick={handleCopyMarketing}
+            className="px-4 py-2 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors text-sm"
+          >
+            {copiedMarketing ? "Copied!" : "Copy Results"}
+          </button>
+        </div>
+      </div>
+      )}
+
+      {/* Real Estate ROI Tab */}
+      {activeTab === "realestate" && (
+      <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Inputs */}
+          <div className="border border-[var(--border)] rounded-lg p-6 space-y-4">
+            <h3 className="text-lg font-semibold">Property Investment</h3>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Purchase Price</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={rePurchasePrice || ""}
+                  onChange={(e) => setRePurchasePrice(Number(e.target.value))}
+                  placeholder="250000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={1000}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Closing Costs</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={reClosingCosts || ""}
+                  onChange={(e) => setReClosingCosts(Number(e.target.value))}
+                  placeholder="8000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={100}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Renovation / Repair Cost</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={reRenovationCost || ""}
+                  onChange={(e) => setReRenovationCost(Number(e.target.value))}
+                  placeholder="15000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={100}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Monthly Rental Income</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={reMonthlyRent || ""}
+                  onChange={(e) => setReMonthlyRent(Number(e.target.value))}
+                  placeholder="2000"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={50}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Monthly Expenses (mortgage, taxes, insurance, maintenance)</label>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--muted)]">$</span>
+                <input
+                  type="number"
+                  value={reMonthlyExpenses || ""}
+                  onChange={(e) => setReMonthlyExpenses(Number(e.target.value))}
+                  placeholder="1400"
+                  className="flex-1 border border-[var(--border)] rounded px-3 py-2 text-sm"
+                  min={0}
+                  step={50}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Annual Appreciation Rate (%)</label>
+              <input
+                type="number"
+                value={reAnnualAppreciation || ""}
+                onChange={(e) => setReAnnualAppreciation(Number(e.target.value))}
+                placeholder="3"
+                className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+                min={-20}
+                max={50}
+                step={0.5}
+              />
+            </div>
+            <div>
+              <label className="text-xs text-[var(--muted)]">Holding Period (years)</label>
+              <input
+                type="number"
+                value={reHoldingYears || ""}
+                onChange={(e) => setReHoldingYears(Number(e.target.value))}
+                placeholder="5"
+                className="w-full border border-[var(--border)] rounded px-3 py-2 text-sm"
+                min={1}
+                max={50}
+                step={1}
+              />
+            </div>
+          </div>
+
+          {/* Results */}
+          <div className="border border-[var(--border)] rounded-lg p-6 space-y-4">
+            <h3 className="text-lg font-semibold">Investment Returns</h3>
+            <div className="bg-[var(--surface)] rounded-lg p-4 space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-[var(--muted)]">Total ROI</span>
+                <span className={`text-2xl font-bold ${reTotalROI >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatPercent(reTotalROI)}
+                </span>
+              </div>
+              <div className="w-full bg-gray-100 rounded-full h-2">
+                <div
+                  className={`h-2 rounded-full transition-all ${reTotalROI >= 0 ? "bg-green-500" : "bg-red-400"}`}
+                  style={{ width: `${Math.max(0, Math.min(100, Math.abs(reTotalROI) / 3))}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Annualized ROI</span>
+                <span className={`font-semibold ${reAnnualizedROI >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatPercent(reAnnualizedROI)}
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Total Investment</span>
+                <span className="font-semibold">{formatCurrency(reTotalInvestment)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Annual Cash Flow</span>
+                <span className={`font-semibold ${reAnnualCashFlow >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatCurrency(reAnnualCashFlow)}
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Total Cash Flow ({reHoldingYears} yr)</span>
+                <span className={`font-semibold ${reTotalCashFlow >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatCurrency(reTotalCashFlow)}
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Appreciation Gain</span>
+                <span className={`font-semibold ${reAppreciationGain >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatCurrency(reAppreciationGain)}
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Estimated Future Value</span>
+                <span className="font-semibold">{formatCurrency(reFutureValue)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Total Return</span>
+                <span className={`font-semibold ${reTotalReturn >= 0 ? "text-green-600" : "text-red-600"}`}>
+                  {formatCurrency(reTotalReturn)}
+                </span>
+              </div>
+            </div>
+            <div className="bg-[var(--surface)] rounded-lg p-4 space-y-3">
+              <h4 className="text-sm font-semibold">Key Ratios</h4>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Cap Rate</span>
+                <span className="font-semibold">{formatPercent(reCapRate)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-[var(--muted)]">Cash-on-Cash Return</span>
+                <span className="font-semibold">{formatPercent(reCashOnCash)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex gap-3">
+          <button
+            onClick={handleCopyRealEstate}
+            className="px-4 py-2 border border-[var(--border)] rounded hover:bg-[var(--surface)] transition-colors text-sm"
+          >
+            {copiedRealEstate ? "Copied!" : "Copy Results"}
+          </button>
+        </div>
+      </div>
+      )}
 
       {/* SEO Content */}
       <section className="mt-16 max-w-3xl">

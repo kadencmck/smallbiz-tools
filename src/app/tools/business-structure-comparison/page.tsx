@@ -297,6 +297,14 @@ export default function BusinessStructureComparison() {
 
   const recommendation = showResult ? getRecommendation(quizAnswers) : null;
 
+  // Build comparison result summary for selected structures
+  const comparisonResult = selectedStructures.map((key) => ({
+    key,
+    ...structures[key],
+  }));
+
+  const resultCount = comparisonResult.length;
+
   const handleCopy = () => {
     let text = "BUSINESS STRUCTURE COMPARISON\n\n";
 
@@ -368,6 +376,9 @@ export default function BusinessStructureComparison() {
       {activeTab === "compare" && (
         <>
           {/* Structure Selector */}
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Comparing {resultCount} of {structureKeys.length} business structures. Click to toggle.
+          </p>
           <div className="flex flex-wrap gap-2 mb-6">
             {structureKeys.map((key) => (
               <button
