@@ -13,6 +13,7 @@
     "metrics:pull": "npx tsx ops/pull-metrics.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "googleapis": "^191.0.0",
     "html2pdf.js": "^0.14.0",
     "next": "16.5.1",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Analytics from "@/components/Analytics";
 import CookieConsent from "@/components/CookieConsent";
 import EmailCapture from "@/components/EmailCapture";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </head>
       )}
       <body className="min-h-full flex flex-col">
+        <VercelAnalytics />
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
